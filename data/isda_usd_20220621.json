@@ -1,0 +1,213 @@
+{
+  "source": {
+    "page": "https://www.cdsmodel.com/rfr-test-grids.html",
+    "archive": "https://www.cdsmodel.com/assets/cds-model/rfr-test-grids/USD/USD_SOFR_20220621.zip",
+    "archive_sha256": "4ecf867697c1a6b4e0966743727820bf8b81f9db60e0e4fe55c1c804f4b981da",
+    "workbook": "USD_SOFR_20220621.xlsx",
+    "output_cells": "Test Grid, columns A:M",
+    "ois_input_cells": "RFR Curve, rows 3:21",
+    "selection": "Cross shortest/longest maturities with lowest/highest conventional spreads and both fixed running coupons at 40% recovery; all share the NYM holiday-sensitive accrual boundary.",
+    "calendar": "https://www.cdsmodel.com/assets/cds-model/csv/NYM.csv"
+  },
+  "notional_usd": 10000000,
+  "sofr_quotes_months_decimal": [
+    [
+      1,
+      0.014901
+    ],
+    [
+      2,
+      0.018366
+    ],
+    [
+      3,
+      0.020059
+    ],
+    [
+      6,
+      0.026083
+    ],
+    [
+      12,
+      0.031705
+    ],
+    [
+      24,
+      0.033876
+    ],
+    [
+      36,
+      0.033071
+    ],
+    [
+      48,
+      0.031688
+    ],
+    [
+      60,
+      0.03104
+    ],
+    [
+      72,
+      0.030563
+    ],
+    [
+      84,
+      0.030342
+    ],
+    [
+      96,
+      0.030103
+    ],
+    [
+      108,
+      0.029994
+    ],
+    [
+      120,
+      0.029936
+    ],
+    [
+      144,
+      0.029794
+    ],
+    [
+      180,
+      0.029495
+    ],
+    [
+      240,
+      0.029173
+    ],
+    [
+      300,
+      0.028195
+    ],
+    [
+      360,
+      0.026938
+    ]
+  ],
+  "cases": [
+    {
+      "row": 4,
+      "trade": "2022-06-21",
+      "maturity": "2023-06-20",
+      "coupon": 100,
+      "spread": 10,
+      "recovery": 0.4,
+      "upfront": -0.008931921549450984,
+      "cash": -89596.99327228761,
+      "price": 100.8931921549451,
+      "days": 1,
+      "accrued": 277.777777777781,
+      "settle": "2022-06-24",
+      "start": "2022-06-22"
+    },
+    {
+      "row": 598,
+      "trade": "2022-06-21",
+      "maturity": "2023-06-20",
+      "coupon": 100,
+      "spread": 1000,
+      "recovery": 0.4,
+      "upfront": 0.08235455892656911,
+      "cash": 823267.8114879132,
+      "price": 91.76454410734308,
+      "days": 1,
+      "accrued": 277.7777777778683,
+      "settle": "2022-06-24",
+      "start": "2022-06-22"
+    },
+    {
+      "row": 601,
+      "trade": "2022-06-21",
+      "maturity": "2023-06-20",
+      "coupon": 500,
+      "spread": 10,
+      "recovery": 0.4,
+      "upfront": -0.04862935065812204,
+      "cash": -487682.3954701093,
+      "price": 104.86293506581221,
+      "days": 1,
+      "accrued": 1388.8888888889342,
+      "settle": "2022-06-24",
+      "start": "2022-06-22"
+    },
+    {
+      "row": 1195,
+      "trade": "2022-06-21",
+      "maturity": "2023-06-20",
+      "coupon": 500,
+      "spread": 1000,
+      "recovery": 0.4,
+      "upfront": 0.04575253273698279,
+      "cash": 456136.438480939,
+      "price": 95.42474672630172,
+      "days": 1,
+      "accrued": 1388.8888888889342,
+      "settle": "2022-06-24",
+      "start": "2022-06-22"
+    },
+    {
+      "row": 5974,
+      "trade": "2022-06-21",
+      "maturity": "2032-06-20",
+      "coupon": 100,
+      "spread": 10,
+      "recovery": 0.4,
+      "upfront": -0.07773420659750373,
+      "cash": -777619.843752815,
+      "price": 107.77342065975037,
+      "days": 1,
+      "accrued": 277.7777777777519,
+      "settle": "2022-06-24",
+      "start": "2022-06-22"
+    },
+    {
+      "row": 6568,
+      "trade": "2022-06-21",
+      "maturity": "2032-06-20",
+      "coupon": 100,
+      "spread": 1000,
+      "recovery": 0.4,
+      "upfront": 0.3940894209912326,
+      "cash": 3940616.432134548,
+      "price": 60.59105790087674,
+      "days": 1,
+      "accrued": 277.77777777798474,
+      "settle": "2022-06-24",
+      "start": "2022-06-22"
+    },
+    {
+      "row": 6571,
+      "trade": "2022-06-21",
+      "maturity": "2032-06-20",
+      "coupon": 500,
+      "spread": 10,
+      "recovery": 0.4,
+      "upfront": -0.42321956925307586,
+      "cash": -4233584.581419648,
+      "price": 142.32195692530757,
+      "days": 1,
+      "accrued": 1388.8888888889924,
+      "settle": "2022-06-24",
+      "start": "2022-06-22"
+    },
+    {
+      "row": 7165,
+      "trade": "2022-06-21",
+      "maturity": "2032-06-20",
+      "coupon": 500,
+      "spread": 1000,
+      "recovery": 0.4,
+      "upfront": 0.21893856721735153,
+      "cash": 2187996.7832846264,
+      "price": 78.10614327826485,
+      "days": 1,
+      "accrued": 1388.8888888889924,
+      "settle": "2022-06-24",
+      "start": "2022-06-22"
+    }
+  ]
+}

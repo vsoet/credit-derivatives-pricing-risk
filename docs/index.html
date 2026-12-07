@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A reproducible credit derivatives case study: CDS pricing, hazard calibration, historical ISDA checks, and a paired hedge experiment.">
+<title>Credit Derivatives Pricing &amp; Risk</title>
+<style>
+:root{color-scheme:light;--ink:#14282a;--muted:#496365;--line:#cedbd8;--paper:#f6f8f3;--white:#fff;--accent:#005f51;--light:#dcf0e8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 system-ui,sans-serif}
+main{width:min(70rem,calc(100% - 2rem));margin:auto;padding:clamp(2rem,8vw,6rem) 0 3rem}
+a{color:var(--accent);text-underline-offset:.2em}a:focus-visible{outline:3px solid #ac5804;outline-offset:4px}
+header{padding-bottom:2rem;border-bottom:1px solid var(--line)}.tag{color:var(--accent);font:700 .78rem/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em}
+h1,h2{font-family:Georgia,serif;line-height:1.08;font-weight:normal}h1{font-size:clamp(2.7rem,7.4vw,5.6rem);letter-spacing:-.055em;max-width:13ch;margin:.22em 0}h2{font-size:clamp(1.8rem,4.5vw,3rem);margin:.25em 0 .6em}h3{font-size:1rem;margin:0 0 .3rem}p{max-width:69ch}.lede{color:var(--muted);font-size:1.13rem}
+nav{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem}.button{display:inline-block;padding:.6rem .85rem;border:1px solid var(--accent);border-radius:.35rem;font-weight:650;text-decoration:none}.button:first-child{background:var(--accent);color:white}
+section{margin-top:2.6rem}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}.grid article{padding:1rem;background:white;border:1px solid var(--line);border-radius:.45rem}.value{display:block;font-size:clamp(1.55rem,3.6vw,2.45rem);line-height:1.15;font-weight:650;font-variant-numeric:tabular-nums;color:var(--accent)}.label,.note,footer{color:var(--muted)}.label{font-size:.91rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:white}th,td{padding:.65rem;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}thead{background:var(--light)}caption{text-align:left;margin-bottom:.5rem;color:var(--muted)}
+ol{padding-left:1.35rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2.7rem}li{padding-left:.2rem}li::marker{color:var(--accent);font-weight:700}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.92rem}
+@media(max-width:650px){.grid,ol{grid-template-columns:1fr}th,td{padding:.5rem .45rem}.value{font-size:1.85rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="tag">Quantitative finance · portfolio project</p>
+<h1>Credit Derivatives Pricing &amp; Risk</h1>
+<p class="lede">From CDS quotes to a calibrated default curve, a five-year credit-linked note, and a fixed hedge tested on identical shocks.</p>
+<nav aria-label="Project links"><a class="button" href="https://github.com/vsoet/credit-derivatives-pricing-risk">Code and methods</a><a class="button" href="https://github.com/vsoet/credit-derivatives-pricing-risk#reproduce-everything">Reproduce the results</a></nav>
+</header>
+<section aria-labelledby="results">
+<p class="tag">Validation and pricing</p>
+<h2 id="results">What checked out</h2>
+<div class="grid">
+<article><strong class="value">8 / 8</strong><span class="label">historical USD SOFR cases matched</span></article>
+<article><strong class="value">74.962041 bp</strong><span class="label">par spread for the omitted two-year CDS, verified by independent quadrature</span></article>
+<article><strong class="value">3.968839%</strong><span class="label">par coupon for the synthetic USD 1 million note</span></article>
+</div>
+</section>
+<section aria-labelledby="hedge">
+<p class="tag">Matched scenario experiment</p>
+<h2 id="hedge">Spread risk is not default risk</h2>
+<p>USD 1,008,239.36 of same-name, five-year CDS protection almost neutralized spread risk in this synthetic setup. The hedge was sized once and held fixed. Immediate covered default was valued from the contractual cash flows, not by extrapolating spread sensitivity.</p>
+<table><caption>Selected instantaneous shocks, P&amp;L in USD</caption>
+<thead><tr><th scope="col">Scenario</th><th scope="col">Note alone</th><th scope="col">Note + CDS</th></tr></thead>
+<tbody><tr><th scope="row">+25 bp parallel</th><td>−11,160.92</td><td>+0.02</td></tr>
+<tr><th scope="row">+50 bp parallel</th><td>−22,100.73</td><td>+0.06</td></tr>
+<tr><th scope="row">Immediate default</th><td>−600,000.00</td><td>+4,943.62</td></tr></tbody></table>
+<p><a href="https://github.com/vsoet/credit-derivatives-pricing-risk/blob/main/results/step_6_scenarios.csv">See all paired scenarios</a></p>
+</section>
+<section aria-labelledby="milestones">
+<p class="tag">From model to evidence</p>
+<h2 id="milestones">Six milestones</h2>
+<ol>
+<li><h3>Specify contracts</h3>Freeze cash flows, recovery, discounting and the default model.</li>
+<li><h3>Derive quarterly CDS PV</h3>Check scheduled premium, default accrual and protection with independent formulas.</li>
+<li><h3>Bootstrap the hazard curve</h3>Recover four known intensities; test identification and a maturity omitted from the fit.</li>
+<li><h3>Reconcile historical benchmarks</h3>Check selected dated USD SOFR cases, including the New York holiday accrual boundary.</li>
+<li><h3>Price the credit-linked note</h3>Set its par coupon and independently check expected principal loss.</li>
+<li><h3>Size and stress the hedge</h3>Match local spread sensitivity; reconcile scenario P&amp;L and price the default jump separately.</li>
+</ol>
+</section>
+<footer>Academic portfolio work. The portfolio is fictional, issuer and counterparty default are excluded, and the historical checks do not establish general ISDA compliance. Not affiliated with UBS.</footer>
+</main>
+</body>
+</html>

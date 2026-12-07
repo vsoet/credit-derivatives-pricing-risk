@@ -1,0 +1,514 @@
+{
+  "benchmark": {
+    "page": "https://www.cdsmodel.com/rfr-test-grids.html",
+    "archive": "https://www.cdsmodel.com/assets/cds-model/rfr-test-grids/USD/USD_SOFR_20220621.zip",
+    "archive_sha256": "4ecf867697c1a6b4e0966743727820bf8b81f9db60e0e4fe55c1c804f4b981da",
+    "workbook": "USD_SOFR_20220621.xlsx",
+    "output_cells": "Test Grid, columns A:M",
+    "ois_input_cells": "RFR Curve, rows 3:21",
+    "selection": "Cross shortest/longest maturities with lowest/highest conventional spreads and both fixed running coupons at 40% recovery; all share the NYM holiday-sensitive accrual boundary.",
+    "calendar": "https://www.cdsmodel.com/assets/cds-model/csv/NYM.csv"
+  },
+  "notional_usd": 10000000,
+  "scope": "Selected June 21, 2022 USD SOFR cases; not a general ISDA compliance claim.",
+  "case_count": 8,
+  "absolute_amount_tolerance_per_unit_notional": 1e-08,
+  "trade_date": "2022-06-21",
+  "spot_date": "2022-06-23",
+  "ois_reprices": [
+    {
+      "months": 1,
+      "maturity": "2022-07-25",
+      "input": 0.014901,
+      "par_reprice": 0.014901000000000766,
+      "error": 7.667477763817487e-16,
+      "discount_factor_trade_basis": 0.9985946030266626
+    },
+    {
+      "months": 2,
+      "maturity": "2022-08-23",
+      "input": 0.018366,
+      "par_reprice": 0.01836600000000053,
+      "error": 5.30825383648903e-16,
+      "discount_factor_trade_basis": 0.9968151694439624
+    },
+    {
+      "months": 3,
+      "maturity": "2022-09-23",
+      "input": 0.020059,
+      "par_reprice": 0.02005900000000014,
+      "error": 1.3877787807814457e-16,
+      "discount_factor_trade_basis": 0.9948176516723847
+    },
+    {
+      "months": 6,
+      "maturity": "2022-12-23",
+      "input": 0.026083,
+      "par_reprice": 0.026082999999999763,
+      "error": -2.3592239273284576e-16,
+      "discount_factor_trade_basis": 0.9868329959725988
+    },
+    {
+      "months": 12,
+      "maturity": "2023-06-23",
+      "input": 0.031705,
+      "par_reprice": 0.03170499999999995,
+      "error": -4.85722573273506e-17,
+      "discount_factor_trade_basis": 0.9687756453641939
+    },
+    {
+      "months": 24,
+      "maturity": "2024-06-24",
+      "input": 0.033876,
+      "par_reprice": 0.033876,
+      "error": 0.0,
+      "discount_factor_trade_basis": 0.9343748664606001
+    },
+    {
+      "months": 36,
+      "maturity": "2025-06-23",
+      "input": 0.033071,
+      "par_reprice": 0.03307099999999999,
+      "error": -1.3877787807814457e-17,
+      "discount_factor_trade_basis": 0.9056488604650874
+    },
+    {
+      "months": 48,
+      "maturity": "2026-06-23",
+      "input": 0.031688,
+      "par_reprice": 0.03168800000000001,
+      "error": 6.938893903907228e-18,
+      "discount_factor_trade_basis": 0.8812773070243141
+    },
+    {
+      "months": 60,
+      "maturity": "2027-06-23",
+      "input": 0.03104,
+      "par_reprice": 0.03103999999999999,
+      "error": -1.0408340855860843e-17,
+      "discount_factor_trade_basis": 0.8567408349733224
+    },
+    {
+      "months": 72,
+      "maturity": "2028-06-23",
+      "input": 0.030563,
+      "par_reprice": 0.030563000000000007,
+      "error": 6.938893903907228e-18,
+      "discount_factor_trade_basis": 0.8330560294181019
+    },
+    {
+      "months": 84,
+      "maturity": "2029-06-25",
+      "input": 0.030342,
+      "par_reprice": 0.03034199999999999,
+      "error": -1.0408340855860843e-17,
+      "discount_factor_trade_basis": 0.8092314632024006
+    },
+    {
+      "months": 96,
+      "maturity": "2030-06-24",
+      "input": 0.030103,
+      "par_reprice": 0.030103000000000026,
+      "error": 2.42861286636753e-17,
+      "discount_factor_trade_basis": 0.7867856984063304
+    },
+    {
+      "months": 108,
+      "maturity": "2031-06-23",
+      "input": 0.029994,
+      "par_reprice": 0.029993999999999996,
+      "error": -3.469446951953614e-18,
+      "discount_factor_trade_basis": 0.7643759923139148
+    },
+    {
+      "months": 120,
+      "maturity": "2032-06-23",
+      "input": 0.029936,
+      "par_reprice": 0.029936,
+      "error": 0.0,
+      "discount_factor_trade_basis": 0.7422413958219468
+    },
+    {
+      "months": 144,
+      "maturity": "2034-06-23",
+      "input": 0.029794,
+      "par_reprice": 0.029794,
+      "error": 0.0,
+      "discount_factor_trade_basis": 0.7005202702462239
+    },
+    {
+      "months": 180,
+      "maturity": "2037-06-23",
+      "input": 0.029495,
+      "par_reprice": 0.02949500000000001,
+      "error": 1.0408340855860843e-17,
+      "discount_factor_trade_basis": 0.6440341679285869
+    },
+    {
+      "months": 240,
+      "maturity": "2042-06-23",
+      "input": 0.029173,
+      "par_reprice": 0.029172999999999998,
+      "error": -3.469446951953614e-18,
+      "discount_factor_trade_basis": 0.5602017265319462
+    },
+    {
+      "months": 300,
+      "maturity": "2047-06-24",
+      "input": 0.028195,
+      "par_reprice": 0.028195000000000008,
+      "error": 6.938893903907228e-18,
+      "discount_factor_trade_basis": 0.5000281599782597
+    },
+    {
+      "months": 360,
+      "maturity": "2052-06-24",
+      "input": 0.026938,
+      "par_reprice": 0.026938000000000007,
+      "error": 6.938893903907228e-18,
+      "discount_factor_trade_basis": 0.45748627346243737
+    }
+  ],
+  "max_abs_errors_per_unit_notional": {
+    "cash": 1.3969838619232177e-16,
+    "accrued": 2.06966888072202e-17,
+    "upfront": 1.1102230246251565e-16,
+    "price": 2.842170943040401e-16
+  },
+  "cases": [
+    {
+      "row": 4,
+      "maturity": "2023-06-20",
+      "coupon_bp": 100,
+      "conventional_spread_bp": 10,
+      "recovery": 0.4,
+      "date_count_matches": {
+        "step_in": true,
+        "settlement": true,
+        "accrued_days": true
+      },
+      "signed_error_per_unit_notional": {
+        "cash": 4.365574568510055e-18,
+        "accrued": -3.2400748750660566e-19,
+        "upfront": 5.204170427930421e-18,
+        "price": 0.0
+      },
+      "computed": {
+        "step_in": "2022-06-22",
+        "settlement": "2022-06-24",
+        "accrued_days": 1,
+        "accrued": 277.77777777777777,
+        "cash": -89596.99327228757,
+        "upfront": -0.008931921549450978,
+        "price": 100.8931921549451,
+        "flat_hazard": 0.0016829318054945937
+      },
+      "expected": {
+        "start": "2022-06-22",
+        "settle": "2022-06-24",
+        "days": 1,
+        "cash": -89596.99327228761,
+        "accrued": 277.777777777781,
+        "upfront": -0.008931921549450984,
+        "price": 100.8931921549451
+      },
+      "first_accrual_boundary": "2022-06-21",
+      "weekday_only_first_accrual_boundary": "2022-06-20",
+      "weekday_only_days_accrued": 2,
+      "weekday_only_accrued_usd": 555.5555555555555
+    },
+    {
+      "row": 598,
+      "maturity": "2023-06-20",
+      "coupon_bp": 100,
+      "conventional_spread_bp": 1000,
+      "recovery": 0.4,
+      "date_count_matches": {
+        "step_in": true,
+        "settlement": true,
+        "accrued_days": true
+      },
+      "signed_error_per_unit_notional": {
+        "cash": 1.0477378964424133e-16,
+        "accrued": -9.055156624526717e-18,
+        "upfront": 9.71445146547012e-17,
+        "price": 0.0
+      },
+      "computed": {
+        "step_in": "2022-06-22",
+        "settlement": "2022-06-24",
+        "accrued_days": 1,
+        "accrued": 277.77777777777777,
+        "cash": 823267.8114879143,
+        "upfront": 0.0823545589265692,
+        "price": 91.76454410734308,
+        "flat_hazard": 0.16834224065107734
+      },
+      "expected": {
+        "start": "2022-06-22",
+        "settle": "2022-06-24",
+        "days": 1,
+        "cash": 823267.8114879132,
+        "accrued": 277.7777777778683,
+        "upfront": 0.08235455892656911,
+        "price": 91.76454410734308
+      },
+      "first_accrual_boundary": "2022-06-21",
+      "weekday_only_first_accrual_boundary": "2022-06-20",
+      "weekday_only_days_accrued": 2,
+      "weekday_only_accrued_usd": 555.5555555555555
+    },
+    {
+      "row": 601,
+      "maturity": "2023-06-20",
+      "coupon_bp": 500,
+      "conventional_spread_bp": 10,
+      "recovery": 0.4,
+      "date_count_matches": {
+        "step_in": true,
+        "settlement": true,
+        "accrued_days": true
+      },
+      "signed_error_per_unit_notional": {
+        "cash": 5.2386894822120664e-17,
+        "accrued": -4.524736141320318e-18,
+        "upfront": 4.85722573273506e-17,
+        "price": -1.4210854715202004e-16
+      },
+      "computed": {
+        "step_in": "2022-06-22",
+        "settlement": "2022-06-24",
+        "accrued_days": 1,
+        "accrued": 1388.888888888889,
+        "cash": -487682.3954701088,
+        "upfront": -0.04862935065812199,
+        "price": 104.8629350658122,
+        "flat_hazard": 0.0016829318054945937
+      },
+      "expected": {
+        "start": "2022-06-22",
+        "settle": "2022-06-24",
+        "days": 1,
+        "cash": -487682.3954701093,
+        "accrued": 1388.8888888889342,
+        "upfront": -0.04862935065812204,
+        "price": 104.86293506581221
+      },
+      "first_accrual_boundary": "2022-06-21",
+      "weekday_only_first_accrual_boundary": "2022-06-20",
+      "weekday_only_days_accrued": 2,
+      "weekday_only_accrued_usd": 2777.777777777778
+    },
+    {
+      "row": 1195,
+      "maturity": "2023-06-20",
+      "coupon_bp": 500,
+      "conventional_spread_bp": 1000,
+      "recovery": 0.4,
+      "date_count_matches": {
+        "step_in": true,
+        "settlement": true,
+        "accrued_days": true
+      },
+      "signed_error_per_unit_notional": {
+        "cash": 8.731149137020111e-17,
+        "accrued": -4.524736141320318e-18,
+        "upfront": 8.326672684688674e-17,
+        "price": -1.4210854715202004e-16
+      },
+      "computed": {
+        "step_in": "2022-06-22",
+        "settlement": "2022-06-24",
+        "accrued_days": 1,
+        "accrued": 1388.888888888889,
+        "cash": 456136.4384809399,
+        "upfront": 0.045752532736982876,
+        "price": 95.4247467263017,
+        "flat_hazard": 0.16834224065107734
+      },
+      "expected": {
+        "start": "2022-06-22",
+        "settle": "2022-06-24",
+        "days": 1,
+        "cash": 456136.438480939,
+        "accrued": 1388.8888888889342,
+        "upfront": 0.04575253273698279,
+        "price": 95.42474672630172
+      },
+      "first_accrual_boundary": "2022-06-21",
+      "weekday_only_first_accrual_boundary": "2022-06-20",
+      "weekday_only_days_accrued": 2,
+      "weekday_only_accrued_usd": 2777.777777777778
+    },
+    {
+      "row": 5974,
+      "maturity": "2032-06-20",
+      "coupon_bp": 100,
+      "conventional_spread_bp": 10,
+      "recovery": 0.4,
+      "date_count_matches": {
+        "step_in": true,
+        "settlement": true,
+        "accrued_days": true
+      },
+      "signed_error_per_unit_notional": {
+        "cash": -1.1641532182693481e-17,
+        "accrued": 2.5863755581667648e-18,
+        "upfront": -1.3877787807814457e-17,
+        "price": 0.0
+      },
+      "computed": {
+        "step_in": "2022-06-22",
+        "settlement": "2022-06-24",
+        "accrued_days": 1,
+        "accrued": 277.77777777777777,
+        "cash": -777619.8437528152,
+        "upfront": -0.07773420659750374,
+        "price": 107.77342065975037,
+        "flat_hazard": 0.0016833548883642062
+      },
+      "expected": {
+        "start": "2022-06-22",
+        "settle": "2022-06-24",
+        "days": 1,
+        "cash": -777619.843752815,
+        "accrued": 277.7777777777519,
+        "upfront": -0.07773420659750373,
+        "price": 107.77342065975037
+      },
+      "first_accrual_boundary": "2022-06-21",
+      "weekday_only_first_accrual_boundary": "2022-06-20",
+      "weekday_only_days_accrued": 2,
+      "weekday_only_accrued_usd": 555.5555555555555
+    },
+    {
+      "row": 6568,
+      "maturity": "2032-06-20",
+      "coupon_bp": 100,
+      "conventional_spread_bp": 1000,
+      "recovery": 0.4,
+      "date_count_matches": {
+        "step_in": true,
+        "settlement": true,
+        "accrued_days": true
+      },
+      "signed_error_per_unit_notional": {
+        "cash": 1.3969838619232177e-16,
+        "accrued": -2.06966888072202e-17,
+        "upfront": 1.1102230246251565e-16,
+        "price": -7.105427357601002e-17
+      },
+      "computed": {
+        "step_in": "2022-06-22",
+        "settlement": "2022-06-24",
+        "accrued_days": 1,
+        "accrued": 277.77777777777777,
+        "cash": 3940616.4321345496,
+        "upfront": 0.39408942099123273,
+        "price": 60.591057900876734,
+        "flat_hazard": 0.16836264741917556
+      },
+      "expected": {
+        "start": "2022-06-22",
+        "settle": "2022-06-24",
+        "days": 1,
+        "cash": 3940616.432134548,
+        "accrued": 277.77777777798474,
+        "upfront": 0.3940894209912326,
+        "price": 60.59105790087674
+      },
+      "first_accrual_boundary": "2022-06-21",
+      "weekday_only_first_accrual_boundary": "2022-06-20",
+      "weekday_only_days_accrued": 2,
+      "weekday_only_accrued_usd": 555.5555555555555
+    },
+    {
+      "row": 6571,
+      "maturity": "2032-06-20",
+      "coupon_bp": 500,
+      "conventional_spread_bp": 10,
+      "recovery": 0.4,
+      "date_count_matches": {
+        "step_in": true,
+        "settlement": true,
+        "accrued_days": true
+      },
+      "signed_error_per_unit_notional": {
+        "cash": -9.313225746154785e-17,
+        "accrued": -1.0345502232667059e-17,
+        "upfront": -1.1102230246251565e-16,
+        "price": 2.842170943040401e-16
+      },
+      "computed": {
+        "step_in": "2022-06-22",
+        "settlement": "2022-06-24",
+        "accrued_days": 1,
+        "accrued": 1388.888888888889,
+        "cash": -4233584.581419649,
+        "upfront": -0.42321956925307597,
+        "price": 142.3219569253076,
+        "flat_hazard": 0.0016833548883642062
+      },
+      "expected": {
+        "start": "2022-06-22",
+        "settle": "2022-06-24",
+        "days": 1,
+        "cash": -4233584.581419648,
+        "accrued": 1388.8888888889924,
+        "upfront": -0.42321956925307586,
+        "price": 142.32195692530757
+      },
+      "first_accrual_boundary": "2022-06-21",
+      "weekday_only_first_accrual_boundary": "2022-06-20",
+      "weekday_only_days_accrued": 2,
+      "weekday_only_accrued_usd": 2777.777777777778
+    },
+    {
+      "row": 7165,
+      "maturity": "2032-06-20",
+      "coupon_bp": 500,
+      "conventional_spread_bp": 1000,
+      "recovery": 0.4,
+      "date_count_matches": {
+        "step_in": true,
+        "settlement": true,
+        "accrued_days": true
+      },
+      "signed_error_per_unit_notional": {
+        "cash": -4.6566128730773924e-17,
+        "accrued": -1.0345502232667059e-17,
+        "upfront": -2.7755575615628914e-17,
+        "price": 0.0
+      },
+      "computed": {
+        "step_in": "2022-06-22",
+        "settlement": "2022-06-24",
+        "accrued_days": 1,
+        "accrued": 1388.888888888889,
+        "cash": 2187996.783284626,
+        "upfront": 0.2189385672173515,
+        "price": 78.10614327826485,
+        "flat_hazard": 0.16836264741917556
+      },
+      "expected": {
+        "start": "2022-06-22",
+        "settle": "2022-06-24",
+        "days": 1,
+        "cash": 2187996.7832846264,
+        "accrued": 1388.8888888889924,
+        "upfront": 0.21893856721735153,
+        "price": 78.10614327826485
+      },
+      "first_accrual_boundary": "2022-06-21",
+      "weekday_only_first_accrual_boundary": "2022-06-20",
+      "weekday_only_days_accrued": 2,
+      "weekday_only_accrued_usd": 2777.777777777778
+    }
+  ],
+  "gates": {
+    "ois_par_repricing": true,
+    "all_dates_and_day_counts_exact": true,
+    "all_amounts_within_tolerance": true,
+    "holiday_changes_accrual_boundary": true
+  }
+}

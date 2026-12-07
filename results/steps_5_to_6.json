@@ -1,0 +1,468 @@
+{
+  "scope": "Fictional synthetic quarterly CDS and CLN; no actual trade or risk distribution.",
+  "note_issue_coupon": 0.03968839150186111,
+  "note_initial_pv": 1000000.0,
+  "note_notional": 1000000.0,
+  "cds_fixed_coupon": 0.009497309205246994,
+  "protection_notional": 1008239.3595798471,
+  "cds_initial_pv": -3.523918416933676e-08,
+  "initial_cash": 3.523918416933676e-08,
+  "flat_validation_error_usd": 1.1641532182693481e-10,
+  "no_default_error_usd": 0.0,
+  "curve": [
+    {
+      "start_year": 0.0,
+      "end_year": 1.0,
+      "annual_hazard": 0.009999999999854493,
+      "conditional_default": 0.009950166250687887,
+      "survival": 0.9900498337493121,
+      "cumulative_default": 0.009950166250687887
+    },
+    {
+      "start_year": 1.0,
+      "end_year": 3.0,
+      "annual_hazard": 0.015000000000145508,
+      "conditional_default": 0.029554466451774238,
+      "survival": 0.9607894391521834,
+      "cumulative_default": 0.03921056084781659
+    },
+    {
+      "start_year": 3.0,
+      "end_year": 5.0,
+      "annual_hazard": 0.019999999999890886,
+      "conditional_default": 0.039210560847467116,
+      "survival": 0.9231163463867029,
+      "cumulative_default": 0.07688365361329709
+    },
+    {
+      "start_year": 5.0,
+      "end_year": 7.0,
+      "annual_hazard": 0.025,
+      "conditional_default": 0.048770575499286,
+      "survival": 0.8780954309206251,
+      "cumulative_default": 0.12190456907937482
+    }
+  ],
+  "expected_undiscounted_5y_principal_loss": 46130.192167978246,
+  "independent_undiscounted_5y_principal_loss": 46130.192167978275,
+  "hedge_sizing": [
+    {
+      "bump_bp": 1.0,
+      "note_pv_per_bp": -450.9192759770085,
+      "cds_pv_per_bp_per_notional": 0.00044723435133061165,
+      "protection_notional": 1008239.3596006959
+    },
+    {
+      "bump_bp": 0.5,
+      "note_pv_per_bp": -450.91923896758817,
+      "cds_pv_per_bp_per_notional": 0.0004472343146313326,
+      "protection_notional": 1008239.3595833386
+    },
+    {
+      "bump_bp": 0.25,
+      "note_pv_per_bp": -450.9192297854461,
+      "cds_pv_per_bp_per_notional": 0.00044723430552577603,
+      "protection_notional": 1008239.3595798471
+    }
+  ],
+  "bucket_sensitivities": [
+    {
+      "tenor_years": 1.0,
+      "note_usd_per_bp": -0.0003375033847987652,
+      "hedge_usd_per_bp": 2.615129450565432e-08,
+      "net_usd_per_bp": -0.00033747723350425953
+    },
+    {
+      "tenor_years": 3.0,
+      "note_usd_per_bp": -0.0009656173642724752,
+      "hedge_usd_per_bp": 6.32164518868626e-08,
+      "net_usd_per_bp": -0.0009655541478205884
+    },
+    {
+      "tenor_years": 5.0,
+      "note_usd_per_bp": -450.9179240183439,
+      "hedge_usd_per_bp": 450.9192270507539,
+      "net_usd_per_bp": 0.001303032409964544
+    },
+    {
+      "tenor_years": 7.0,
+      "note_usd_per_bp": 0.0,
+      "hedge_usd_per_bp": 0.0,
+      "net_usd_per_bp": 0.0
+    }
+  ],
+  "scenario_pnl": [
+    {
+      "label": "parallel_-50bp",
+      "shock_bp": [
+        -50.0,
+        -50.0,
+        -50.0,
+        -50.0
+      ],
+      "status": "priced",
+      "note_pnl": 23003.45435297687,
+      "cds_pnl": -23003.389093281177,
+      "hedged_pnl": 0.06525969575159252,
+      "absolute_move_reduction": 23003.38909328112,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": -5.143198480647704e-08,
+      "linear_residual": 0.06525974718357733,
+      "reconciliation_error": 5.820766091346741e-11
+    },
+    {
+      "label": "parallel_-25bp",
+      "shock_bp": [
+        -25.0,
+        -25.0,
+        -25.0,
+        -25.0
+      ],
+      "status": "priced",
+      "note_pnl": 11386.575472153607,
+      "cds_pnl": -11386.559320556195,
+      "hedged_pnl": 0.016151597490534186,
+      "absolute_move_reduction": 11386.559320556116,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": -2.571599240323852e-08,
+      "linear_residual": 0.01615162320652659,
+      "reconciliation_error": 7.821654435247183e-11
+    },
+    {
+      "label": "parallel_-10bp",
+      "shock_bp": [
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0
+      ],
+      "status": "priced",
+      "note_pnl": 4527.293318073382,
+      "cds_pnl": -4527.290749331571,
+      "hedged_pnl": 0.0025687417946755886,
+      "absolute_move_reduction": 4527.290749331587,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": -1.028639696077499e-08,
+      "linear_residual": 0.0025687520810725494,
+      "reconciliation_error": -1.6370904631912708e-11
+    },
+    {
+      "label": "parallel_-1bp",
+      "shock_bp": [
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "status": "priced",
+      "note_pnl": 451.099794895621,
+      "cds_pnl": -451.099769301489,
+      "hedged_pnl": 2.5594141334295273e-05,
+      "absolute_move_reduction": 451.0997693014797,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": -1.028639696099183e-09,
+      "linear_residual": 2.5595169973991372e-05,
+      "reconciliation_error": 9.322320693172514e-12
+    },
+    {
+      "label": "parallel_-0.5bp",
+      "shock_bp": [
+        -0.5,
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "status": "priced",
+      "note_pnl": 225.50474918819964,
+      "cds_pnl": -225.50474279112038,
+      "hedged_pnl": 6.397138349711895e-06,
+      "absolute_move_reduction": 225.5047427910613,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": -5.143198480495915e-10,
+      "linear_residual": 6.397652669559945e-06,
+      "reconciliation_error": 5.908873390580993e-11
+    },
+    {
+      "label": "parallel_-0.25bp",
+      "shock_bp": [
+        -0.25,
+        -0.25,
+        -0.25,
+        -0.25
+      ],
+      "status": "priced",
+      "note_pnl": 112.7410898313392,
+      "cds_pnl": -112.741088232338,
+      "hedged_pnl": 1.5990808606147766e-06,
+      "absolute_move_reduction": 112.74108823225833,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": -2.571599240247958e-10,
+      "linear_residual": 1.5993380205388014e-06,
+      "reconciliation_error": 7.966605153342243e-11
+    },
+    {
+      "label": "parallel_-0.125bp",
+      "shock_bp": [
+        -0.125,
+        -0.125,
+        -0.125,
+        -0.125
+      ],
+      "status": "priced",
+      "note_pnl": 56.36772405146621,
+      "cds_pnl": -56.36772365200452,
+      "hedged_pnl": 3.995373845100403e-07,
+      "absolute_move_reduction": 56.36772365192883,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": -1.285799620123979e-10,
+      "linear_residual": 3.996659644720527e-07,
+      "reconciliation_error": 7.569411764052347e-11
+    },
+    {
+      "label": "parallel_+0.125bp",
+      "shock_bp": [
+        0.125,
+        0.125,
+        0.125,
+        0.125
+      ],
+      "status": "priced",
+      "note_pnl": -56.36208291212097,
+      "cds_pnl": 56.36208331193278,
+      "hedged_pnl": 3.998866304755211e-07,
+      "absolute_move_reduction": 56.36208251223434,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": 1.285799620123979e-10,
+      "linear_residual": 3.997580505135087e-07,
+      "reconciliation_error": 7.482015007553855e-11
+    },
+    {
+      "label": "parallel_+0.25bp",
+      "shock_bp": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "status": "priced",
+      "note_pnl": -112.71852506138384,
+      "cds_pnl": 112.71852666038505,
+      "hedged_pnl": 1.5990808606147766e-06,
+      "absolute_move_reduction": 112.71852346230298,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": 2.571599240247958e-10,
+      "linear_residual": 1.5988237006907518e-06,
+      "reconciliation_error": 7.965184067870723e-11
+    },
+    {
+      "label": "parallel_+0.5bp",
+      "shock_bp": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "status": "priced",
+      "note_pnl": -225.41448977938853,
+      "cds_pnl": 225.41449617490625,
+      "hedged_pnl": 6.395508535206318e-06,
+      "absolute_move_reduction": 225.41448338388,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": 5.143198480495915e-10,
+      "linear_residual": 6.394994215358268e-06,
+      "reconciliation_error": -9.180212146020494e-12
+    },
+    {
+      "label": "parallel_+1bp",
+      "shock_bp": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "status": "priced",
+      "note_pnl": -450.738757058396,
+      "cds_pnl": 450.73878263387945,
+      "hedged_pnl": 2.5575514882802963e-05,
+      "absolute_move_reduction": 450.7387314828811,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": 1.028639696099183e-09,
+      "linear_residual": 2.5574486243106864e-05,
+      "reconciliation_error": 3.143441063002683e-11
+    },
+    {
+      "label": "parallel_+10bp",
+      "shock_bp": [
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "status": "priced",
+      "note_pnl": -4491.189336266718,
+      "cds_pnl": 4491.191884544104,
+      "hedged_pnl": 0.0025482773780822754,
+      "absolute_move_reduction": 4491.18678798934,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": 1.028639696077499e-08,
+      "linear_residual": 0.0025482670916853146,
+      "reconciliation_error": -8.185452315956354e-12
+    },
+    {
+      "label": "parallel_+25bp",
+      "shock_bp": [
+        25.0,
+        25.0,
+        25.0,
+        25.0
+      ],
+      "status": "priced",
+      "note_pnl": -11160.918975311331,
+      "cds_pnl": 11160.934806909872,
+      "hedged_pnl": 0.015831598546355963,
+      "absolute_move_reduction": 11160.903143712785,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": 2.571599240323852e-08,
+      "linear_residual": 0.015831572830363558,
+      "reconciliation_error": 5.4569682106375694e-12
+    },
+    {
+      "label": "parallel_+50bp",
+      "shock_bp": [
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "status": "priced",
+      "note_pnl": -22100.733941985294,
+      "cds_pnl": 22100.79664115914,
+      "hedged_pnl": 0.0626991739263758,
+      "absolute_move_reduction": 22100.671242811368,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": 5.143198480647704e-08,
+      "linear_residual": 0.062699122494391,
+      "reconciliation_error": 8.003553375601768e-11
+    },
+    {
+      "label": "steepener",
+      "shock_bp": [
+        -15.0,
+        -5.0,
+        10.0,
+        20.0
+      ],
+      "status": "priced",
+      "note_pnl": -4509.159626066568,
+      "cds_pnl": 4509.195830480699,
+      "hedged_pnl": 0.036204414209350944,
+      "absolute_move_reduction": 4509.123421652359,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": 0.022920253341312275,
+      "linear_residual": 0.013284160868038668,
+      "reconciliation_error": 7.821654435247183e-11
+    },
+    {
+      "label": "flattener",
+      "shock_bp": [
+        15.0,
+        5.0,
+        -10.0,
+        -20.0
+      ],
+      "status": "priced",
+      "note_pnl": 4509.1661443115445,
+      "cds_pnl": -4509.175888206509,
+      "hedged_pnl": -0.009743894916027784,
+      "absolute_move_reduction": 4509.1564004166285,
+      "hedge_increased_loss": true,
+      "linear_bucket_prediction": -0.022920253341312275,
+      "linear_residual": 0.01317635842528449,
+      "reconciliation_error": 4.8203219193965197e-11
+    },
+    {
+      "label": "curvature",
+      "shock_bp": [
+        10.0,
+        -15.0,
+        -10.0,
+        20.0
+      ],
+      "status": "priced",
+      "note_pnl": 4527.43457405048,
+      "cds_pnl": -4527.427505604572,
+      "hedged_pnl": 0.007068445906043053,
+      "absolute_move_reduction": 4527.4275056045735,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": -0.0019217842173792085,
+      "linear_residual": 0.00899023012342226,
+      "reconciliation_error": -1.8189894035458565e-12
+    },
+    {
+      "label": "seven_year_only",
+      "shock_bp": [
+        0.0,
+        0.0,
+        0.0,
+        25.0
+      ],
+      "status": "priced",
+      "note_pnl": 0.0,
+      "cds_pnl": 0.0,
+      "hedged_pnl": 0.0,
+      "absolute_move_reduction": 0.0,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": 0.0,
+      "linear_residual": 0.0,
+      "reconciliation_error": 0.0
+    },
+    {
+      "label": "inadmissible_short_end",
+      "shock_bp": [
+        100.0,
+        -79.0,
+        0.0,
+        0.0
+      ],
+      "status": "inadmissible",
+      "reason": "3y: quote below attainable minimum at zero segment hazard."
+    }
+  ],
+  "immediate_default": {
+    "event": "covered reference default at 0+",
+    "years_accrued": 0.0,
+    "note_recovery_cash": 400000.0,
+    "protection_cash": 604943.6157479082,
+    "cds_accrued_premium": -0.0,
+    "note_pnl": -600000.0,
+    "cds_pnl": 604943.6157479435,
+    "hedged_pnl": 4943.615747943521,
+    "absolute_move_reduction": 595056.3842520565,
+    "hedge_increased_loss": false,
+    "reconciliation_error": 0.0
+  },
+  "local_even_residual": {
+    "1.0": 2.5584828108549118e-05,
+    "0.5": 6.3963234424591064e-06,
+    "0.25": 1.5990808606147766e-06,
+    "0.125": 3.997120074927807e-07
+  },
+  "residual_halving_ratios": [
+    3.9999271986022134,
+    4.0,
+    4.00058249599534
+  ],
+  "gates": {
+    "issue_at_par": true,
+    "flat_and_default_free": true,
+    "principal_loss_identity": true,
+    "conditional_probabilities_recombine": true,
+    "fixed_hedge_and_equal_initial_capital": true,
+    "paired_pnl_reconciles": true,
+    "local_even_residual_quadratic": true,
+    "parallel_neutral_at_hedge_bump": true,
+    "seven_year_quote_has_no_effect": true,
+    "inadmissible_scenario_visible": true,
+    "nonzero_accrual_reduces_cds_cash": true
+  }
+}
