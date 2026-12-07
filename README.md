@@ -4,6 +4,8 @@ How much of a five-year credit-linked note's risk can one credit default swap he
 
 **Start here:** [Note and hedge results](CLN_Hedge_Report.md) · [Model and calibration](MODEL_AND_CALIBRATION.md) · [Reproduce the experiments](#reproduce-everything)
 
+**Final evaluation:** [Frozen baseline, all stress cases, and limits](FINAL_EVALUATION.md) · [Live project page](https://vsoet.github.io/credit-derivatives-pricing-risk/)
+
 ## What the experiments found
 
 | Check | Result |
@@ -11,11 +13,13 @@ How much of a five-year credit-linked note's risk can one credit default swap he
 | Quarterly CDS pricing vs. independent flat-curve formulas | 8 cases; max component error 2.78 × 10⁻¹⁷ |
 | Four-node hazard calibration | Max absolute PV error 8.56 × 10⁻¹⁴ per dollar of notional |
 | Independent 2-year CDS, excluded from calibration | 74.962041 bp par spread |
-| Dated USD SOFR converter | 8/8 selected ISDA/S&P Global cases passed, including the New York holiday boundary |
+| Dated USD SOFR converter | 16/16 selected ISDA/S&P Global cases passed across two trade dates, including holiday and weekend boundaries |
 | Five-year synthetic CLN at par | USD 1,000,000 principal at a **3.968839%** annual coupon |
 | Fixed five-year CDS hedge | **USD 1,008,239.36** bought protection |
 | +25 bp parallel spread shock | **−USD 11,160.92 unhedged; +USD 0.02 hedged** |
 | Immediate covered reference default | **−USD 600,000.00 unhedged; +USD 4,943.62 hedged** |
+| +100 bp rate shock, hazard curve refitted | **−USD 43,992.75 hedged** |
+| Default halfway through the first quarter, versus same-date live marks | **−USD 7.27 hedged**, including USD 1,196.95 of CDS accrued premium |
 
 The same-name, same-maturity CDS almost neutralizes spread sensitivity under these assumptions. It does **not** exactly replicate the note’s cash flows: the sensitivity-sized hedge over-offsets the immediate default loss. The [paired scenario CSV](results/step_6_scenarios.csv) separates the note P&L, CDS contribution and hedged P&L on every row.
 
@@ -51,17 +55,21 @@ Let C be the five-year CDS buyer PV per dollar of protection. With D∥ the deri
 
 ## Reproduce everything
 
-Run from the repository root with Python 3.10+ and NumPy. The pricing modules use the standard library; NumPy supports the independent numerical validation. The commands below use the checked-in compact historical fixture, not an external download. After installing dependencies the checks run offline. The last three commands regenerate the checked-in audits; small floating-point differences can occur across platforms.
+Run from the repository root with Python 3.10+ and NumPy. The pricing modules use the standard library; NumPy supports the independent numerical validation. The commands below use the checked-in compact historical fixture, not an external download. After installing dependencies the checks run offline. The five audit commands regenerate the checked-in JSON outputs and both scenario CSVs. Final verification used Python 3.13.5 and NumPy 2.1.3. Small platform-dependent differences are acceptable when the per-audit gates pass (1e-10 unit PV for synthetic curve repricing, 1e-8 unit amounts and exact dates/day counts for the official grids, and 1e-7 USD for paired stress reconciliation).
 
 ~~~sh
 python -m pip install -r python/requirements.txt
 python -B -m unittest discover -s python -v
 python -B python/validate.py results/steps_1_to_3.json
 python -B python/isda_audit.py results/step_4_isda.json
+python -B python/isda_audit_second_date.py results/isda_usd_second_date.json
 python -B python/cln_hedge.py results/steps_5_to_6.json
+python -B python/closeout_stress.py results/closeout.json
 ~~~
 
-The final command also writes the scenario CSV. The reference workbook provenance is recorded in the [fixture manifest](data/isda_usd_20220621.json).
+The two portfolio commands also write [the spread-only CSV](results/step_6_scenarios.csv) and [the expanded stress CSV](results/closeout_stresses.csv). Historical provenance is recorded in the [June 21 manifest](data/isda_usd_20220621.json) and [June 22 manifest](data/isda_usd_20220622.json). Only the small benchmark selections, not the source workbooks, are included.
+
+The second dated benchmark has a weekend-crossing settlement and two accrued days instead of one. See the [June 22 comparison](results/isda_usd_second_date.md) and [audit](results/isda_usd_second_date.json). For rate, recovery, combined and mid-period default marks, use the [final evaluation](FINAL_EVALUATION.md), [closeout audit](results/closeout.json) and [expanded stress CSV](results/closeout_stresses.csv).
 
 ## Explore the project
 

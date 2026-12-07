@@ -1,0 +1,749 @@
+{
+  "scope": "Synthetic USD; instantaneous shocks and a separate live-to-default mark comparison.",
+  "baseline": {
+    "notional_usd": 1000000.0,
+    "maturity_years": 5.0,
+    "rate": 0.03,
+    "discount_factor_5y": 0.8607079764250578,
+    "recovery": 0.4,
+    "quote_tenors_years": [
+      1.0,
+      3.0,
+      5.0,
+      7.0
+    ],
+    "quote_bp": [
+      60.2254691005726,
+      79.86286572231975,
+      94.97309205246994,
+      108.92912856428188
+    ],
+    "calibrated_hazards": [
+      0.009999999999854493,
+      0.015000000000145508,
+      0.019999999999890886,
+      0.025
+    ],
+    "issuer_and_cds_counterparty": "assumed default-free",
+    "note_coupon": 0.03968839150186111,
+    "cds_coupon": 0.009497309205246994,
+    "protection_notional": 1008239.3595798471,
+    "note_initial_pv": 1000000.0,
+    "cds_initial_pv": -3.523918416933676e-08,
+    "equalizing_cash": 3.523918416933676e-08
+  },
+  "market_and_model_stresses": [
+    {
+      "scenario": "parallel_up_25",
+      "quote_shocks_bp": [
+        25.0,
+        25.0,
+        25.0,
+        25.0
+      ],
+      "rate_shock_bp": 0,
+      "settlement_recovery": 0.4,
+      "calibration_recovery": 0.4,
+      "hazard_treatment": "refit",
+      "status": "priced",
+      "fitted_hazards": [
+        0.01415107692118909,
+        0.019161877556507532,
+        0.02419577139226021,
+        0.02925593653053511
+      ],
+      "repricing_max_abs_pv_per_unit": 6.669664820435628e-14,
+      "note_pnl": -11160.918975311331,
+      "cds_pnl": 11160.934806909872,
+      "hedged_pnl": 0.015831598546355963,
+      "reconciliation_error": 5.4569682106375694e-12,
+      "absolute_move_reduction": 11160.903143712785,
+      "hedge_increased_loss": false,
+      "independent_mark_max_abs_error": 1.2732925824820995e-11
+    },
+    {
+      "scenario": "rate_up_fixed_hazard",
+      "quote_shocks_bp": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rate_shock_bp": 100,
+      "settlement_recovery": 0.4,
+      "calibration_recovery": 0.4,
+      "hazard_treatment": "fixed",
+      "status": "priced",
+      "fitted_hazards": [
+        0.009999999999854493,
+        0.015000000000145508,
+        0.019999999999890886,
+        0.025
+      ],
+      "repricing_max_abs_pv_per_unit": null,
+      "note_pnl": -43913.00525532989,
+      "cds_pnl": -80.93568021364035,
+      "hedged_pnl": -43993.940935543505,
+      "reconciliation_error": 2.319211489520967e-11,
+      "absolute_move_reduction": -80.93568021361716,
+      "hedge_increased_loss": true,
+      "independent_mark_max_abs_error": 0.0
+    },
+    {
+      "scenario": "rate_down_fixed_hazard",
+      "quote_shocks_bp": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rate_shock_bp": -100,
+      "settlement_recovery": 0.4,
+      "calibration_recovery": 0.4,
+      "hazard_treatment": "fixed",
+      "status": "priced",
+      "fitted_hazards": [
+        0.009999999999854493,
+        0.015000000000145508,
+        0.019999999999890886,
+        0.025
+      ],
+      "repricing_max_abs_pv_per_unit": null,
+      "note_pnl": 46076.180031471304,
+      "cds_pnl": 84.76650529100169,
+      "hedged_pnl": 46160.94653676229,
+      "reconciliation_error": -1.4722445484949276e-11,
+      "absolute_move_reduction": -84.76650529098697,
+      "hedge_increased_loss": false,
+      "independent_mark_max_abs_error": 6.991740519879386e-12
+    },
+    {
+      "scenario": "rate_up_refit",
+      "quote_shocks_bp": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rate_shock_bp": 100,
+      "settlement_recovery": 0.4,
+      "calibration_recovery": 0.4,
+      "hazard_treatment": "refit",
+      "status": "priced",
+      "fitted_hazards": [
+        0.00998749482423591,
+        0.015007273462288136,
+        0.020083130837338106,
+        0.02522344568951667
+      ],
+      "repricing_max_abs_pv_per_unit": 5.911243716738568e-14,
+      "note_pnl": -43992.75178509578,
+      "cds_pnl": 3.708614557904589e-08,
+      "hedged_pnl": -43992.751785058645,
+      "reconciliation_error": 5.034208374631321e-11,
+      "absolute_move_reduction": 3.7136487662792206e-08,
+      "hedge_increased_loss": false,
+      "independent_mark_max_abs_error": 6.99606594586782e-12
+    },
+    {
+      "scenario": "rate_down_refit",
+      "quote_shocks_bp": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rate_shock_bp": -100,
+      "settlement_recovery": 0.4,
+      "calibration_recovery": 0.4,
+      "hazard_treatment": "refit",
+      "status": "priced",
+      "fitted_hazards": [
+        0.010012515618291222,
+        0.014993019713801911,
+        0.01991950632054796,
+        0.024786281113483712
+      ],
+      "repricing_max_abs_pv_per_unit": 9.897551528359472e-14,
+      "note_pnl": 46162.191275011864,
+      "cds_pnl": 2.005772106680335e-08,
+      "hedged_pnl": 46162.191275032004,
+      "reconciliation_error": 8.212960925637138e-11,
+      "absolute_move_reduction": -2.0139850676059723e-08,
+      "hedge_increased_loss": false,
+      "independent_mark_max_abs_error": 6.996065945865959e-12
+    },
+    {
+      "scenario": "settlement_recovery_up",
+      "quote_shocks_bp": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rate_shock_bp": 0,
+      "settlement_recovery": 0.5,
+      "calibration_recovery": 0.4,
+      "hazard_treatment": "fixed",
+      "status": "priced",
+      "fitted_hazards": [
+        0.009999999999854493,
+        0.015000000000145508,
+        0.019999999999890886,
+        0.025
+      ],
+      "repricing_max_abs_pv_per_unit": null,
+      "note_pnl": 7079.204098934075,
+      "cds_pnl": -7137.532207044173,
+      "hedged_pnl": -58.32810811011586,
+      "reconciliation_error": -1.7280399333685637e-11,
+      "absolute_move_reduction": 7020.875990823959,
+      "hedge_increased_loss": true,
+      "independent_mark_max_abs_error": 6.366462912410498e-12
+    },
+    {
+      "scenario": "settlement_recovery_down",
+      "quote_shocks_bp": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rate_shock_bp": 0,
+      "settlement_recovery": 0.3,
+      "calibration_recovery": 0.4,
+      "hazard_treatment": "fixed",
+      "status": "priced",
+      "fitted_hazards": [
+        0.009999999999854493,
+        0.015000000000145508,
+        0.019999999999890886,
+        0.025
+      ],
+      "repricing_max_abs_pv_per_unit": null,
+      "note_pnl": -7079.204098933958,
+      "cds_pnl": 7137.532207044173,
+      "hedged_pnl": 58.32810811023228,
+      "reconciliation_error": 1.7280399333685637e-11,
+      "absolute_move_reduction": 7020.875990823726,
+      "hedge_increased_loss": false,
+      "independent_mark_max_abs_error": 7.275957614183426e-12
+    },
+    {
+      "scenario": "model_recovery_up_refit",
+      "quote_shocks_bp": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rate_shock_bp": 0,
+      "settlement_recovery": 0.4,
+      "calibration_recovery": 0.5,
+      "hazard_treatment": "refit",
+      "status": "priced",
+      "fitted_hazards": [
+        0.01200000376411481,
+        0.01800830775700888,
+        0.024042887419636824,
+        0.03012053444326739
+      ],
+      "repricing_max_abs_pv_per_unit": 4.17582635137137e-14,
+      "note_pnl": -8507.816609664354,
+      "cds_pnl": 8507.831576329045,
+      "hedged_pnl": 0.01496666471939534,
+      "reconciliation_error": 2.9103830456733704e-11,
+      "absolute_move_reduction": 8507.801642999635,
+      "hedge_increased_loss": false,
+      "independent_mark_max_abs_error": 7.275957614183426e-12
+    },
+    {
+      "scenario": "model_recovery_down_refit",
+      "quote_shocks_bp": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rate_shock_bp": 0,
+      "settlement_recovery": 0.4,
+      "calibration_recovery": 0.3,
+      "hazard_treatment": "refit",
+      "status": "priced",
+      "fitted_hazards": [
+        0.008571426650996725,
+        0.012852918656790282,
+        0.017121173569012174,
+        0.021368120097395152
+      ],
+      "repricing_max_abs_pv_per_unit": 7.542577673547157e-14,
+      "note_pnl": 6147.292242851341,
+      "cds_pnl": -6147.290998218648,
+      "hedged_pnl": 0.0012446327600628138,
+      "reconciliation_error": 6.730260793119669e-11,
+      "absolute_move_reduction": 6147.290998218581,
+      "hedge_increased_loss": false,
+      "independent_mark_max_abs_error": 0.0
+    },
+    {
+      "scenario": "combined_spread_and_rate",
+      "quote_shocks_bp": [
+        25.0,
+        25.0,
+        25.0,
+        25.0
+      ],
+      "rate_shock_bp": 100,
+      "settlement_recovery": 0.4,
+      "calibration_recovery": 0.4,
+      "hazard_treatment": "refit",
+      "status": "priced",
+      "fitted_hazards": [
+        0.014133383817897993,
+        0.019164081385497415,
+        0.024274827921544784,
+        0.029478365399882026
+      ],
+      "repricing_max_abs_pv_per_unit": 4.421810140264881e-14,
+      "note_pnl": -54443.79032908054,
+      "cds_pnl": 10884.116398383201,
+      "hedged_pnl": -43559.67393069726,
+      "reconciliation_error": 8.003553375601768e-11,
+      "absolute_move_reduction": 10884.116398383281,
+      "hedge_increased_loss": false,
+      "independent_mark_max_abs_error": 1.4551915228366852e-11
+    },
+    {
+      "scenario": "inadmissible_short_end",
+      "quote_shocks_bp": [
+        100.0,
+        -79.0,
+        0.0,
+        0.0
+      ],
+      "rate_shock_bp": 0,
+      "settlement_recovery": 0.4,
+      "calibration_recovery": 0.4,
+      "hazard_treatment": "refit",
+      "status": "inadmissible",
+      "reason": "3y: quote below attainable minimum at zero segment hazard."
+    }
+  ],
+  "defaults": [
+    {
+      "event": "default_0_plus",
+      "time_years": 0.0,
+      "predefault_note_dirty": 1000000.0,
+      "predefault_cds_dirty": -3.523918416933676e-08,
+      "note_recovery": 400000.0,
+      "cds_protection": 604943.6157479082,
+      "cds_accrued": -0.0,
+      "net_cash_settlement": 1004943.6157479082,
+      "note_pnl": -600000.0,
+      "cds_pnl": 604943.6157479435,
+      "hedged_pnl": 4943.615747943521,
+      "hedge_increased_loss": false,
+      "reconciliation_error": 0.0,
+      "independent_mark_max_abs_error": 6.996065945869267e-12
+    },
+    {
+      "event": "default_mid_first_quarter",
+      "time_years": 0.125,
+      "predefault_note_dirty": 1004511.26877345,
+      "predefault_cds_dirty": -757.3237841216765,
+      "note_recovery": 400000.0,
+      "cds_protection": 604943.6157479082,
+      "cds_accrued": -1196.9451188537519,
+      "net_cash_settlement": 1003746.6706290545,
+      "note_pnl": -604511.26877345,
+      "cds_pnl": 604503.9944131762,
+      "hedged_pnl": -7.274360273848288,
+      "hedge_increased_loss": false,
+      "reconciliation_error": 0.0,
+      "independent_mark_max_abs_error": 1.3983481039758772e-11
+    }
+  ],
+  "combined_minus_sum_of_standalone": {
+    "note_pnl": 709.8804313265719,
+    "cds_pnl": -276.8184085637573,
+    "hedged_pnl": 433.06202276283875
+  },
+  "original_bucket_sensitivities": [
+    {
+      "tenor_years": 1.0,
+      "note_usd_per_bp": -0.0003375033847987652,
+      "hedge_usd_per_bp": 2.615129450565432e-08,
+      "net_usd_per_bp": -0.00033747723350425953
+    },
+    {
+      "tenor_years": 3.0,
+      "note_usd_per_bp": -0.0009656173642724752,
+      "hedge_usd_per_bp": 6.32164518868626e-08,
+      "net_usd_per_bp": -0.0009655541478205884
+    },
+    {
+      "tenor_years": 5.0,
+      "note_usd_per_bp": -450.9179240183439,
+      "hedge_usd_per_bp": 450.9192270507539,
+      "net_usd_per_bp": 0.001303032409964544
+    },
+    {
+      "tenor_years": 7.0,
+      "note_usd_per_bp": 0.0,
+      "hedge_usd_per_bp": 0.0,
+      "net_usd_per_bp": 0.0
+    }
+  ],
+  "original_parallel_halving_ratios": [
+    3.9999271986022134,
+    4.0,
+    4.00058249599534
+  ],
+  "original_spread_scenarios": [
+    {
+      "label": "parallel_-50bp",
+      "shock_bp": [
+        -50.0,
+        -50.0,
+        -50.0,
+        -50.0
+      ],
+      "status": "priced",
+      "note_pnl": 23003.45435297687,
+      "cds_pnl": -23003.389093281177,
+      "hedged_pnl": 0.06525969575159252,
+      "absolute_move_reduction": 23003.38909328112,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": -5.143198480647704e-08,
+      "linear_residual": 0.06525974718357733,
+      "reconciliation_error": 5.820766091346741e-11
+    },
+    {
+      "label": "parallel_-25bp",
+      "shock_bp": [
+        -25.0,
+        -25.0,
+        -25.0,
+        -25.0
+      ],
+      "status": "priced",
+      "note_pnl": 11386.575472153607,
+      "cds_pnl": -11386.559320556195,
+      "hedged_pnl": 0.016151597490534186,
+      "absolute_move_reduction": 11386.559320556116,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": -2.571599240323852e-08,
+      "linear_residual": 0.01615162320652659,
+      "reconciliation_error": 7.821654435247183e-11
+    },
+    {
+      "label": "parallel_-10bp",
+      "shock_bp": [
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0
+      ],
+      "status": "priced",
+      "note_pnl": 4527.293318073382,
+      "cds_pnl": -4527.290749331571,
+      "hedged_pnl": 0.0025687417946755886,
+      "absolute_move_reduction": 4527.290749331587,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": -1.028639696077499e-08,
+      "linear_residual": 0.0025687520810725494,
+      "reconciliation_error": -1.6370904631912708e-11
+    },
+    {
+      "label": "parallel_-1bp",
+      "shock_bp": [
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "status": "priced",
+      "note_pnl": 451.099794895621,
+      "cds_pnl": -451.099769301489,
+      "hedged_pnl": 2.5594141334295273e-05,
+      "absolute_move_reduction": 451.0997693014797,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": -1.028639696099183e-09,
+      "linear_residual": 2.5595169973991372e-05,
+      "reconciliation_error": 9.322320693172514e-12
+    },
+    {
+      "label": "parallel_-0.5bp",
+      "shock_bp": [
+        -0.5,
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "status": "priced",
+      "note_pnl": 225.50474918819964,
+      "cds_pnl": -225.50474279112038,
+      "hedged_pnl": 6.397138349711895e-06,
+      "absolute_move_reduction": 225.5047427910613,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": -5.143198480495915e-10,
+      "linear_residual": 6.397652669559945e-06,
+      "reconciliation_error": 5.908873390580993e-11
+    },
+    {
+      "label": "parallel_-0.25bp",
+      "shock_bp": [
+        -0.25,
+        -0.25,
+        -0.25,
+        -0.25
+      ],
+      "status": "priced",
+      "note_pnl": 112.7410898313392,
+      "cds_pnl": -112.741088232338,
+      "hedged_pnl": 1.5990808606147766e-06,
+      "absolute_move_reduction": 112.74108823225833,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": -2.571599240247958e-10,
+      "linear_residual": 1.5993380205388014e-06,
+      "reconciliation_error": 7.966605153342243e-11
+    },
+    {
+      "label": "parallel_-0.125bp",
+      "shock_bp": [
+        -0.125,
+        -0.125,
+        -0.125,
+        -0.125
+      ],
+      "status": "priced",
+      "note_pnl": 56.36772405146621,
+      "cds_pnl": -56.36772365200452,
+      "hedged_pnl": 3.995373845100403e-07,
+      "absolute_move_reduction": 56.36772365192883,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": -1.285799620123979e-10,
+      "linear_residual": 3.996659644720527e-07,
+      "reconciliation_error": 7.569411764052347e-11
+    },
+    {
+      "label": "parallel_+0.125bp",
+      "shock_bp": [
+        0.125,
+        0.125,
+        0.125,
+        0.125
+      ],
+      "status": "priced",
+      "note_pnl": -56.36208291212097,
+      "cds_pnl": 56.36208331193278,
+      "hedged_pnl": 3.998866304755211e-07,
+      "absolute_move_reduction": 56.36208251223434,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": 1.285799620123979e-10,
+      "linear_residual": 3.997580505135087e-07,
+      "reconciliation_error": 7.482015007553855e-11
+    },
+    {
+      "label": "parallel_+0.25bp",
+      "shock_bp": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "status": "priced",
+      "note_pnl": -112.71852506138384,
+      "cds_pnl": 112.71852666038505,
+      "hedged_pnl": 1.5990808606147766e-06,
+      "absolute_move_reduction": 112.71852346230298,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": 2.571599240247958e-10,
+      "linear_residual": 1.5988237006907518e-06,
+      "reconciliation_error": 7.965184067870723e-11
+    },
+    {
+      "label": "parallel_+0.5bp",
+      "shock_bp": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "status": "priced",
+      "note_pnl": -225.41448977938853,
+      "cds_pnl": 225.41449617490625,
+      "hedged_pnl": 6.395508535206318e-06,
+      "absolute_move_reduction": 225.41448338388,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": 5.143198480495915e-10,
+      "linear_residual": 6.394994215358268e-06,
+      "reconciliation_error": -9.180212146020494e-12
+    },
+    {
+      "label": "parallel_+1bp",
+      "shock_bp": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "status": "priced",
+      "note_pnl": -450.738757058396,
+      "cds_pnl": 450.73878263387945,
+      "hedged_pnl": 2.5575514882802963e-05,
+      "absolute_move_reduction": 450.7387314828811,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": 1.028639696099183e-09,
+      "linear_residual": 2.5574486243106864e-05,
+      "reconciliation_error": 3.143441063002683e-11
+    },
+    {
+      "label": "parallel_+10bp",
+      "shock_bp": [
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "status": "priced",
+      "note_pnl": -4491.189336266718,
+      "cds_pnl": 4491.191884544104,
+      "hedged_pnl": 0.0025482773780822754,
+      "absolute_move_reduction": 4491.18678798934,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": 1.028639696077499e-08,
+      "linear_residual": 0.0025482670916853146,
+      "reconciliation_error": -8.185452315956354e-12
+    },
+    {
+      "label": "parallel_+25bp",
+      "shock_bp": [
+        25.0,
+        25.0,
+        25.0,
+        25.0
+      ],
+      "status": "priced",
+      "note_pnl": -11160.918975311331,
+      "cds_pnl": 11160.934806909872,
+      "hedged_pnl": 0.015831598546355963,
+      "absolute_move_reduction": 11160.903143712785,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": 2.571599240323852e-08,
+      "linear_residual": 0.015831572830363558,
+      "reconciliation_error": 5.4569682106375694e-12
+    },
+    {
+      "label": "parallel_+50bp",
+      "shock_bp": [
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "status": "priced",
+      "note_pnl": -22100.733941985294,
+      "cds_pnl": 22100.79664115914,
+      "hedged_pnl": 0.0626991739263758,
+      "absolute_move_reduction": 22100.671242811368,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": 5.143198480647704e-08,
+      "linear_residual": 0.062699122494391,
+      "reconciliation_error": 8.003553375601768e-11
+    },
+    {
+      "label": "steepener",
+      "shock_bp": [
+        -15.0,
+        -5.0,
+        10.0,
+        20.0
+      ],
+      "status": "priced",
+      "note_pnl": -4509.159626066568,
+      "cds_pnl": 4509.195830480699,
+      "hedged_pnl": 0.036204414209350944,
+      "absolute_move_reduction": 4509.123421652359,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": 0.022920253341312275,
+      "linear_residual": 0.013284160868038668,
+      "reconciliation_error": 7.821654435247183e-11
+    },
+    {
+      "label": "flattener",
+      "shock_bp": [
+        15.0,
+        5.0,
+        -10.0,
+        -20.0
+      ],
+      "status": "priced",
+      "note_pnl": 4509.1661443115445,
+      "cds_pnl": -4509.175888206509,
+      "hedged_pnl": -0.009743894916027784,
+      "absolute_move_reduction": 4509.1564004166285,
+      "hedge_increased_loss": true,
+      "linear_bucket_prediction": -0.022920253341312275,
+      "linear_residual": 0.01317635842528449,
+      "reconciliation_error": 4.8203219193965197e-11
+    },
+    {
+      "label": "curvature",
+      "shock_bp": [
+        10.0,
+        -15.0,
+        -10.0,
+        20.0
+      ],
+      "status": "priced",
+      "note_pnl": 4527.43457405048,
+      "cds_pnl": -4527.427505604572,
+      "hedged_pnl": 0.007068445906043053,
+      "absolute_move_reduction": 4527.4275056045735,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": -0.0019217842173792085,
+      "linear_residual": 0.00899023012342226,
+      "reconciliation_error": -1.8189894035458565e-12
+    },
+    {
+      "label": "seven_year_only",
+      "shock_bp": [
+        0.0,
+        0.0,
+        0.0,
+        25.0
+      ],
+      "status": "priced",
+      "note_pnl": 0.0,
+      "cds_pnl": 0.0,
+      "hedged_pnl": 0.0,
+      "absolute_move_reduction": 0.0,
+      "hedge_increased_loss": false,
+      "linear_bucket_prediction": 0.0,
+      "linear_residual": 0.0,
+      "reconciliation_error": 0.0
+    },
+    {
+      "label": "inadmissible_short_end",
+      "shock_bp": [
+        100.0,
+        -79.0,
+        0.0,
+        0.0
+      ],
+      "status": "inadmissible",
+      "reason": "3y: quote below attainable minimum at zero segment hazard."
+    }
+  ],
+  "gates": {
+    "original_validation_passes": true,
+    "exactly_one_inadmissible": true,
+    "every_refit_reprices": true,
+    "every_row_reconciles": true,
+    "independent_cashflow_marks": true,
+    "zero_time_mark_matches": true,
+    "midperiod_accrual_hand_check": true,
+    "combined_interaction_reconciles": true
+  }
+}
