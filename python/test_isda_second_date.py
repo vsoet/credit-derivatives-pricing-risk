@@ -1,10 +1,11 @@
 """External second-date validation; production converter must not need adjustment."""
 import unittest
 
-from isda_audit_second_date import audit
+from isda_audit_second_date import FIXTURE, audit
 
 
 class SecondDateBenchmarkTest(unittest.TestCase):
+    @unittest.skipUnless(FIXTURE.is_file(), "Optional official reference fixture not supplied")
     def test_every_gate_and_preselected_row(self):
         report = audit()
         self.assertEqual(report["trade_date"], "2022-06-22")

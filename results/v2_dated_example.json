@@ -1,0 +1,35 @@
+{
+  "convention": "USD_SOFR_HISTORICAL_CONVERTER",
+  "currency": "USD",
+  "trade_date": "2027-06-22",
+  "spot_date": "2027-06-24",
+  "calendar_source": "Fictional USD demo calendar with one invented closure. Rates and contract quotes are synthetic.",
+  "discount_last_knot": "2030-06-24",
+  "contracts": [
+    {
+      "id": "synthetic_at_par",
+      "maturity": "2028-06-20",
+      "step_in": "2027-06-23",
+      "settlement": "2027-06-25",
+      "accrued_days": 1,
+      "accrued": 34.72222222222222,
+      "cash": -34.72222222222282,
+      "upfront": -5.963111948670274e-19,
+      "price": 100.0,
+      "flat_hazard": 0.021050658350193367
+    },
+    {
+      "id": "synthetic_off_market",
+      "maturity": "2029-06-20",
+      "step_in": "2027-06-23",
+      "settlement": "2027-06-25",
+      "accrued_days": 1,
+      "accrued": 27.77777777777778,
+      "cash": 20827.15068373419,
+      "upfront": 0.02085492846151197,
+      "price": 97.9145071538488,
+      "flat_hazard": 0.03535700176825461
+    }
+  ],
+  "scope": "Constant hazard per contract; caller-supplied calendar; selected historical USD convention. No real-time coverage claim."
+}

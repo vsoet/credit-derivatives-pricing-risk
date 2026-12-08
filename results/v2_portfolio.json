@@ -1,0 +1,635 @@
+{
+  "scope": "Synthetic USD; zero-time spot-date PV, fixed positions and settlement at par recovery.",
+  "forward_rate_bucket_ends_year": [
+    1.0,
+    3.0,
+    5.0,
+    7.0
+  ],
+  "base_forwards_decimal": [
+    0.027,
+    0.031,
+    0.035,
+    0.039
+  ],
+  "quote_tenors_year": [
+    1.0,
+    3.0,
+    5.0,
+    7.0
+  ],
+  "quote_inputs_decimal": {
+    "Aster": [
+      0.006020287144851993,
+      0.007986254092770942,
+      0.009493998640743628,
+      0.01087543075179794
+    ],
+    "Birch": [
+      0.01580322922710019,
+      0.018736538846196724,
+      0.021506661427553506,
+      0.023920681207344658
+    ]
+  },
+  "reference_recovery": {
+    "Aster": 0.4,
+    "Birch": 0.25
+  },
+  "fitted_hazard_decimal": {
+    "Aster": [
+      0.009999999999854493,
+      0.015000000000145508,
+      0.019999999999890886,
+      0.025
+    ],
+    "Birch": [
+      0.020999999999912686,
+      0.02700000000004365,
+      0.035000000000036335,
+      0.04200000000000727
+    ]
+  },
+  "positions": [
+    {
+      "label": "aster_cln_5y",
+      "kind": "CLN",
+      "maturity": 5.0,
+      "amount": 1000000.0,
+      "reference": "Aster",
+      "coupon": 0.041309420488333186
+    },
+    {
+      "label": "birch_cln_3y",
+      "kind": "CLN",
+      "maturity": 3.0,
+      "amount": 650000.0,
+      "reference": "Birch",
+      "coupon": 0.04859078625080458
+    },
+    {
+      "label": "aster_buy_cds_5y",
+      "kind": "CDS",
+      "maturity": 5.0,
+      "amount": 1000000.0,
+      "reference": "Aster",
+      "coupon": 0.009493998640743628
+    },
+    {
+      "label": "birch_buy_cds_5y",
+      "kind": "CDS",
+      "maturity": 5.0,
+      "amount": 525000.0,
+      "reference": "Birch",
+      "coupon": 0.021506661427553506
+    },
+    {
+      "label": "birch_sell_cds_1y",
+      "kind": "CDS",
+      "maturity": 1.0,
+      "amount": -80000.0,
+      "reference": "Birch",
+      "coupon": 0.01580322922710019
+    },
+    {
+      "label": "usd_zcb_short_4y",
+      "kind": "ZCB",
+      "maturity": 4.0,
+      "amount": -400000.0,
+      "reference": null,
+      "coupon": 0.0
+    }
+  ],
+  "base_position_pv": {
+    "aster_cln_5y": 1000000.0,
+    "birch_cln_3y": 650000.0,
+    "aster_buy_cds_5y": -3.435446371824469e-08,
+    "birch_buy_cds_5y": 1.975190844216712e-08,
+    "birch_sell_cds_1y": 5.115213808082331e-09,
+    "usd_zcb_short_4y": -353351.93635310035
+  },
+  "initial_note_assets": 1650000.0,
+  "cash_offset_credit": 9.487341467995236e-09,
+  "cash_offset_full": 353351.93635310984,
+  "scenarios": [
+    {
+      "scenario": "forward_bucket_1y_up_1bp",
+      "status": "priced",
+      "forward_bumps_bp": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quote_bumps_bp": {},
+      "treatment": "fixed_hazard",
+      "defaulted_reference": null,
+      "position_pv": {
+        "aster_cln_5y": 999901.7278753264,
+        "birch_cln_3y": 649936.332078097,
+        "aster_buy_cds_5y": -0.05478425906674245,
+        "birch_buy_cds_5y": -0.009476333369048962,
+        "birch_sell_cds_1y": -0.015380897338268529,
+        "usd_zcb_short_4y": -353316.60292616586
+      },
+      "position_pnl": {
+        "aster_cln_5y": -98.27212467358913,
+        "birch_cln_3y": -63.6679219029611,
+        "aster_buy_cds_5y": -0.05478422471227873,
+        "birch_buy_cds_5y": -0.009476353120957404,
+        "birch_sell_cds_1y": -0.015380902453482337,
+        "usd_zcb_short_4y": 35.33342693449231
+      },
+      "cln_pnl": -161.94004657655023,
+      "cds_overlay_pnl": -0.07964148028671847,
+      "rates_overlay_pnl": 35.33342693449231,
+      "cln_plus_cds_pnl": -162.0196880567819,
+      "full_pnl": -126.68626112234779,
+      "hedge_increases_loss": false,
+      "reconciliation_error": 5.5060844772469864e-11,
+      "crosscheck_max_pv_error_usd": 1.1641532182693481e-10,
+      "refit_max_unit_pv_error": null
+    },
+    {
+      "scenario": "forward_bucket_3y_up_1bp",
+      "status": "priced",
+      "forward_bumps_bp": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "quote_bumps_bp": {},
+      "treatment": "fixed_hazard",
+      "defaulted_reference": null,
+      "position_pv": {
+        "aster_cln_5y": 999816.7302634649,
+        "birch_cln_3y": 649882.6590103541,
+        "aster_buy_cds_5y": -0.547362275789276,
+        "birch_buy_cds_5y": -0.4426453948255804,
+        "birch_sell_cds_1y": 5.115213808082331e-09,
+        "usd_zcb_short_4y": -353281.2730323974
+      },
+      "position_pnl": {
+        "aster_cln_5y": -183.2697365351487,
+        "birch_cln_3y": -117.34098964591976,
+        "aster_buy_cds_5y": -0.5473622414348123,
+        "birch_buy_cds_5y": -0.44264541457748885,
+        "birch_sell_cds_1y": 0.0,
+        "usd_zcb_short_4y": 70.6633207029663
+      },
+      "cln_pnl": -300.61072618106846,
+      "cds_overlay_pnl": -0.9900076560123011,
+      "rates_overlay_pnl": 70.6633207029663,
+      "cln_plus_cds_pnl": -301.6007338371128,
+      "full_pnl": -230.93741313414648,
+      "hedge_increases_loss": false,
+      "reconciliation_error": 3.2031266528065316e-11,
+      "crosscheck_max_pv_error_usd": 2.185751579730777e-11,
+      "refit_max_unit_pv_error": null
+    },
+    {
+      "scenario": "forward_bucket_5y_up_1bp",
+      "status": "priced",
+      "forward_bumps_bp": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "quote_bumps_bp": {},
+      "treatment": "fixed_hazard",
+      "defaulted_reference": null,
+      "position_pv": {
+        "aster_cln_5y": 999833.665898653,
+        "birch_cln_3y": 650000.0,
+        "aster_buy_cds_5y": -0.21947631401869616,
+        "birch_buy_cds_5y": -0.17028979322278315,
+        "birch_sell_cds_1y": 5.115213808082331e-09,
+        "usd_zcb_short_4y": -353316.60292616586
+      },
+      "position_pnl": {
+        "aster_cln_5y": -166.3341013470199,
+        "birch_cln_3y": 0.0,
+        "aster_buy_cds_5y": -0.21947627966423244,
+        "birch_buy_cds_5y": -0.1702898129746916,
+        "birch_sell_cds_1y": 0.0,
+        "usd_zcb_short_4y": 35.33342693449231
+      },
+      "cln_pnl": -166.3341013470199,
+      "cds_overlay_pnl": -0.38976609263892403,
+      "rates_overlay_pnl": 35.33342693449231,
+      "cln_plus_cds_pnl": -166.7238674396649,
+      "full_pnl": -131.3904405052308,
+      "hedge_increases_loss": false,
+      "reconciliation_error": 6.428990673157386e-11,
+      "crosscheck_max_pv_error_usd": 2.914335439641036e-11,
+      "refit_max_unit_pv_error": null
+    },
+    {
+      "scenario": "forward_bucket_7y_up_1bp",
+      "status": "priced",
+      "forward_bumps_bp": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "quote_bumps_bp": {},
+      "treatment": "fixed_hazard",
+      "defaulted_reference": null,
+      "position_pv": {
+        "aster_cln_5y": 1000000.0,
+        "birch_cln_3y": 650000.0,
+        "aster_buy_cds_5y": -3.435446371824469e-08,
+        "birch_buy_cds_5y": 1.975190844216712e-08,
+        "birch_sell_cds_1y": 5.115213808082331e-09,
+        "usd_zcb_short_4y": -353351.93635310035
+      },
+      "position_pnl": {
+        "aster_cln_5y": 0.0,
+        "birch_cln_3y": 0.0,
+        "aster_buy_cds_5y": 0.0,
+        "birch_buy_cds_5y": 0.0,
+        "birch_sell_cds_1y": 0.0,
+        "usd_zcb_short_4y": 0.0
+      },
+      "cln_pnl": 0.0,
+      "cds_overlay_pnl": 0.0,
+      "rates_overlay_pnl": 0.0,
+      "cln_plus_cds_pnl": 0.0,
+      "full_pnl": 0.0,
+      "hedge_increases_loss": false,
+      "reconciliation_error": 0.0,
+      "crosscheck_max_pv_error_usd": 2.7755575615628914e-13,
+      "refit_max_unit_pv_error": null
+    },
+    {
+      "scenario": "rates_up_100bp_fixed_hazard",
+      "status": "priced",
+      "forward_bumps_bp": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "quote_bumps_bp": {},
+      "treatment": "fixed_hazard",
+      "defaulted_reference": null,
+      "position_pv": {
+        "aster_cln_5y": 956266.3392954449,
+        "birch_cln_3y": 632159.1992372716,
+        "aster_buy_cds_5y": -80.29326631051048,
+        "birch_buy_cds_5y": -60.781532453849444,
+        "birch_sell_cds_1y": -1.5299291578155239,
+        "usd_zcb_short_4y": -339496.8087520827
+      },
+      "position_pnl": {
+        "aster_cln_5y": -43733.660704555106,
+        "birch_cln_3y": -17840.80076272844,
+        "aster_buy_cds_5y": -80.29326627615602,
+        "birch_buy_cds_5y": -60.78153247360135,
+        "birch_sell_cds_1y": -1.5299291629307377,
+        "usd_zcb_short_4y": 13855.127601017652
+      },
+      "cln_pnl": -61574.461467283545,
+      "cds_overlay_pnl": -142.6047279126881,
+      "rates_overlay_pnl": 13855.127601017652,
+      "cln_plus_cds_pnl": -61717.06619519624,
+      "full_pnl": -47861.93859417853,
+      "hedge_increases_loss": false,
+      "reconciliation_error": 5.275069270282984e-11,
+      "crosscheck_max_pv_error_usd": 1.1641532182693481e-10,
+      "refit_max_unit_pv_error": null
+    },
+    {
+      "scenario": "rates_up_100bp_refit",
+      "status": "priced",
+      "forward_bumps_bp": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "quote_bumps_bp": {},
+      "treatment": "refit",
+      "defaulted_reference": null,
+      "position_pv": {
+        "aster_cln_5y": 956187.0350884733,
+        "birch_cln_3y": 632173.1864082976,
+        "aster_buy_cds_5y": -1.2462253451417382e-08,
+        "birch_buy_cds_5y": 9.325873406851315e-10,
+        "birch_sell_cds_1y": -7.53563877964325e-09,
+        "usd_zcb_short_4y": -339496.8087520827
+      },
+      "position_pnl": {
+        "aster_cln_5y": -43812.96491152665,
+        "birch_cln_3y": -17826.813591702376,
+        "aster_buy_cds_5y": 2.1892210266827306e-08,
+        "birch_buy_cds_5y": -1.881932110148199e-08,
+        "birch_sell_cds_1y": -1.265085258772558e-08,
+        "usd_zcb_short_4y": 13855.127601017652
+      },
+      "cln_pnl": -61639.77850322903,
+      "cds_overlay_pnl": -9.577963422380265e-09,
+      "rates_overlay_pnl": 13855.127601017652,
+      "cln_plus_cds_pnl": -61639.778503238456,
+      "full_pnl": -47784.65090222098,
+      "hedge_increases_loss": false,
+      "reconciliation_error": 1.4832235439854458e-10,
+      "crosscheck_max_pv_error_usd": 1.1641532182693481e-10,
+      "refit_max_unit_pv_error": 9.419548474554063e-14
+    },
+    {
+      "scenario": "aster_widen_25bp",
+      "status": "priced",
+      "forward_bumps_bp": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quote_bumps_bp": {
+        "Aster": [
+          25.0,
+          25.0,
+          25.0,
+          25.0
+        ]
+      },
+      "treatment": "refit",
+      "defaulted_reference": null,
+      "position_pv": {
+        "aster_cln_5y": 988915.4216713669,
+        "birch_cln_3y": 650000.0,
+        "aster_buy_cds_5y": 11064.36312810781,
+        "birch_buy_cds_5y": 1.975190844216712e-08,
+        "birch_sell_cds_1y": 5.115213808082331e-09,
+        "usd_zcb_short_4y": -353351.93635310035
+      },
+      "position_pnl": {
+        "aster_cln_5y": -11084.578328633099,
+        "birch_cln_3y": 0.0,
+        "aster_buy_cds_5y": 11064.363128142166,
+        "birch_buy_cds_5y": 0.0,
+        "birch_sell_cds_1y": 0.0,
+        "usd_zcb_short_4y": 0.0
+      },
+      "cln_pnl": -11084.578328633099,
+      "cds_overlay_pnl": 11064.363128142166,
+      "rates_overlay_pnl": 0.0,
+      "cln_plus_cds_pnl": -20.2152004907839,
+      "full_pnl": -20.21520049101673,
+      "hedge_increases_loss": false,
+      "reconciliation_error": 1.4915713109076023e-10,
+      "crosscheck_max_pv_error_usd": 1.2732925824820995e-11,
+      "refit_max_unit_pv_error": 6.94999613415348e-14
+    },
+    {
+      "scenario": "birch_widen_25bp",
+      "status": "priced",
+      "forward_bumps_bp": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quote_bumps_bp": {
+        "Birch": [
+          25.0,
+          25.0,
+          25.0,
+          25.0
+        ]
+      },
+      "treatment": "refit",
+      "defaulted_reference": null,
+      "position_pv": {
+        "aster_cln_5y": 1000000.0,
+        "birch_cln_3y": 645499.0456748274,
+        "aster_buy_cds_5y": -3.435446371824469e-08,
+        "birch_buy_cds_5y": 5655.467016916823,
+        "birch_sell_cds_1y": -194.29790757136954,
+        "usd_zcb_short_4y": -353351.93635310035
+      },
+      "position_pnl": {
+        "aster_cln_5y": 0.0,
+        "birch_cln_3y": -4500.9543251725845,
+        "aster_buy_cds_5y": 0.0,
+        "birch_buy_cds_5y": 5655.4670168970715,
+        "birch_sell_cds_1y": -194.29790757648476,
+        "usd_zcb_short_4y": 0.0
+      },
+      "cln_pnl": -4500.9543251725845,
+      "cds_overlay_pnl": 5461.169109320586,
+      "rates_overlay_pnl": 0.0,
+      "cln_plus_cds_pnl": 960.2147841481492,
+      "full_pnl": 960.2147841479164,
+      "hedge_increases_loss": false,
+      "reconciliation_error": 1.4733814168721437e-10,
+      "crosscheck_max_pv_error_usd": 3.001332515850663e-11,
+      "refit_max_unit_pv_error": 9.442446824436956e-14
+    },
+    {
+      "scenario": "birch_steepener",
+      "status": "priced",
+      "forward_bumps_bp": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quote_bumps_bp": {
+        "Birch": [
+          -10.0,
+          0.0,
+          15.0,
+          25.0
+        ]
+      },
+      "treatment": "refit",
+      "defaulted_reference": null,
+      "position_pv": {
+        "aster_cln_5y": 1000000.0,
+        "birch_cln_3y": 650000.0660083522,
+        "aster_buy_cds_5y": -3.435446371824469e-08,
+        "birch_buy_cds_5y": 3414.733029093811,
+        "birch_sell_cds_1y": 77.89857744216324,
+        "usd_zcb_short_4y": -353351.93635310035
+      },
+      "position_pnl": {
+        "aster_cln_5y": 0.0,
+        "birch_cln_3y": 0.06600835220888257,
+        "aster_buy_cds_5y": 0.0,
+        "birch_buy_cds_5y": 3414.7330290740592,
+        "birch_sell_cds_1y": 77.89857743704803,
+        "usd_zcb_short_4y": 0.0
+      },
+      "cln_pnl": 0.06600835220888257,
+      "cds_overlay_pnl": 3492.6316065111073,
+      "rates_overlay_pnl": 0.0,
+      "cln_plus_cds_pnl": 3492.697614863282,
+      "full_pnl": 3492.697614863282,
+      "hedge_increases_loss": false,
+      "reconciliation_error": 3.410605131648481e-11,
+      "crosscheck_max_pv_error_usd": 2.3283064365386963e-10,
+      "refit_max_unit_pv_error": 8.570748277758611e-14
+    },
+    {
+      "scenario": "rates_and_both_widen",
+      "status": "priced",
+      "forward_bumps_bp": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "quote_bumps_bp": {
+        "Aster": [
+          25.0,
+          25.0,
+          25.0,
+          25.0
+        ],
+        "Birch": [
+          25.0,
+          25.0,
+          25.0,
+          25.0
+        ]
+      },
+      "treatment": "refit",
+      "defaulted_reference": null,
+      "position_pv": {
+        "aster_cln_5y": 945807.5308669604,
+        "birch_cln_3y": 627828.2283363404,
+        "aster_buy_cds_5y": 10790.41713742545,
+        "birch_buy_cds_5y": 5516.861275684917,
+        "birch_sell_cds_1y": -193.09922299031973,
+        "usd_zcb_short_4y": -339496.8087520827
+      },
+      "position_pnl": {
+        "aster_cln_5y": -54192.46913303959,
+        "birch_cln_3y": -22171.7716636596,
+        "aster_buy_cds_5y": 10790.417137459805,
+        "birch_buy_cds_5y": 5516.8612756651655,
+        "birch_sell_cds_1y": -193.09922299543496,
+        "usd_zcb_short_4y": 13855.127601017652
+      },
+      "cln_pnl": -76364.24079669919,
+      "cds_overlay_pnl": 16114.179190129535,
+      "rates_overlay_pnl": 13855.127601017652,
+      "cln_plus_cds_pnl": -60250.06160656968,
+      "full_pnl": -46394.93400555197,
+      "hedge_increases_loss": false,
+      "reconciliation_error": 3.092281986027956e-11,
+      "crosscheck_max_pv_error_usd": 1.1641532182693481e-10,
+      "refit_max_unit_pv_error": 9.010847623613927e-14
+    },
+    {
+      "scenario": "aster_immediate_default",
+      "status": "priced",
+      "forward_bumps_bp": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quote_bumps_bp": {},
+      "treatment": "fixed_hazard",
+      "defaulted_reference": "Aster",
+      "position_pv": {
+        "aster_cln_5y": 400000.0,
+        "birch_cln_3y": 650000.0,
+        "aster_buy_cds_5y": 600000.0,
+        "birch_buy_cds_5y": 1.975190844216712e-08,
+        "birch_sell_cds_1y": 5.115213808082331e-09,
+        "usd_zcb_short_4y": -353351.93635310035
+      },
+      "position_pnl": {
+        "aster_cln_5y": -600000.0,
+        "birch_cln_3y": 0.0,
+        "aster_buy_cds_5y": 600000.0000000343,
+        "birch_buy_cds_5y": 0.0,
+        "birch_sell_cds_1y": 0.0,
+        "usd_zcb_short_4y": 0.0
+      },
+      "cln_pnl": -600000.0,
+      "cds_overlay_pnl": 600000.0000000343,
+      "rates_overlay_pnl": 0.0,
+      "cln_plus_cds_pnl": 3.4458935260772705e-08,
+      "full_pnl": 3.4226104617118835e-08,
+      "hedge_increases_loss": false,
+      "reconciliation_error": 1.1641532182693481e-10,
+      "crosscheck_max_pv_error_usd": 2.7755575615628914e-13,
+      "refit_max_unit_pv_error": null
+    },
+    {
+      "scenario": "birch_immediate_default",
+      "status": "priced",
+      "forward_bumps_bp": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quote_bumps_bp": {},
+      "treatment": "fixed_hazard",
+      "defaulted_reference": "Birch",
+      "position_pv": {
+        "aster_cln_5y": 1000000.0,
+        "birch_cln_3y": 162500.0,
+        "aster_buy_cds_5y": -3.435446371824469e-08,
+        "birch_buy_cds_5y": 393750.0,
+        "birch_sell_cds_1y": -60000.0,
+        "usd_zcb_short_4y": -353351.93635310035
+      },
+      "position_pnl": {
+        "aster_cln_5y": 0.0,
+        "birch_cln_3y": -487500.0,
+        "aster_buy_cds_5y": 0.0,
+        "birch_buy_cds_5y": 393749.99999998027,
+        "birch_sell_cds_1y": -60000.000000005115,
+        "usd_zcb_short_4y": 0.0
+      },
+      "cln_pnl": -487500.0,
+      "cds_overlay_pnl": 333749.99999997515,
+      "rates_overlay_pnl": 0.0,
+      "cln_plus_cds_pnl": -153750.0000000249,
+      "full_pnl": -153750.0000000249,
+      "hedge_increases_loss": false,
+      "reconciliation_error": 5.820766091346741e-11,
+      "crosscheck_max_pv_error_usd": 0.0,
+      "refit_max_unit_pv_error": null
+    },
+    {
+      "scenario": "inadmissible_aster_quotes",
+      "status": "inadmissible",
+      "reason": "3y: quote below attainable minimum at zero segment hazard.",
+      "forward_bumps_bp": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quote_bumps_bp": {
+        "Aster": [
+          110.0,
+          -75.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "gates": {
+    "frozen_portfolios_equal_initial_capital": true,
+    "all_rows_reconcile": true,
+    "independent_quadrature_prices": true,
+    "refit_quotes_reprice": true,
+    "rate_bucket_zcb_oracle": true,
+    "name_isolation": true,
+    "one_for_one_reference_jump": true,
+    "one_infeasible_quote_stress_retained": true
+  }
+}

@@ -2,19 +2,17 @@
 from datetime import date
 import unittest
 
-from isda_audit import audit
+from isda_audit import FIXTURE, audit
 from isda_usd import NYM, add_months, advance, cds_periods, convert, mod_following, ois_bootstrap
 
 
 class OfficialGridTest(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.report = audit()
-
+    @unittest.skipUnless(FIXTURE.is_file(), "Optional official reference fixture not supplied")
     def test_official_cases_and_all_gates(self):
-        self.assertEqual([x["row"] for x in self.report["cases"]],
+        report = audit()
+        self.assertEqual([x["row"] for x in report["cases"]],
                          [4, 598, 601, 1195, 5974, 6568, 6571, 7165])
-        self.assertTrue(all(self.report["gates"].values()), self.report["gates"])
+        self.assertTrue(all(report["gates"].values()), report["gates"])
 
     def test_holiday_moves_the_coupon_boundary(self):
         trade, end = date(2022,6,21), date(2023,6,20)

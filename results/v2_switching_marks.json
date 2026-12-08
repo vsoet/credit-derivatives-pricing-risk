@@ -1,0 +1,160 @@
+{
+  "scope": "synthetic, conditional on reference survival over exposure horizon; not market CVA",
+  "same_joint_dealer_weights_in_both_mark_models": true,
+  "day_0_clean_counterparty_book_mark_usd": {
+    "frozen": 5934.717866287392,
+    "transition_aware": 70176.03668441912,
+    "transition_aware_matched_day0": 5934.717866287367
+  },
+  "matched_coupons_bps": [
+    197.85948824032025,
+    135.4569025285047
+  ],
+  "max_initial_trade_match_error_usd": 1.7280399333685637e-11,
+  "rows": [
+    {
+      "mark_model": "frozen_regime",
+      "lag_business_days": 0,
+      "policy": "net_no_vm",
+      "independent_loss_usd": 56.08878808325527,
+      "dependent_loss_usd": 106.28381346055164,
+      "dependent_minus_independent_usd": 50.195025377296375
+    },
+    {
+      "mark_model": "frozen_regime",
+      "lag_business_days": 0,
+      "policy": "net_cash_vm",
+      "independent_loss_usd": 15.317578220406826,
+      "dependent_loss_usd": 25.594787070553906,
+      "dependent_minus_independent_usd": 10.27720885014708
+    },
+    {
+      "mark_model": "frozen_regime",
+      "lag_business_days": 2,
+      "policy": "net_no_vm",
+      "independent_loss_usd": 58.577492003014775,
+      "dependent_loss_usd": 103.09409797900584,
+      "dependent_minus_independent_usd": 44.51660597599106
+    },
+    {
+      "mark_model": "frozen_regime",
+      "lag_business_days": 2,
+      "policy": "net_cash_vm",
+      "independent_loss_usd": 20.482868158044784,
+      "dependent_loss_usd": 28.00650058960265,
+      "dependent_minus_independent_usd": 7.523632431557864
+    },
+    {
+      "mark_model": "frozen_regime",
+      "lag_business_days": 5,
+      "policy": "net_no_vm",
+      "independent_loss_usd": 62.30557417335366,
+      "dependent_loss_usd": 98.31319361673481,
+      "dependent_minus_independent_usd": 36.007619443381145
+    },
+    {
+      "mark_model": "frozen_regime",
+      "lag_business_days": 5,
+      "policy": "net_cash_vm",
+      "independent_loss_usd": 27.321427666142263,
+      "dependent_loss_usd": 29.906159596283207,
+      "dependent_minus_independent_usd": 2.5847319301409435
+    },
+    {
+      "mark_model": "transition_aware",
+      "lag_business_days": 0,
+      "policy": "net_no_vm",
+      "independent_loss_usd": 79.20238679302327,
+      "dependent_loss_usd": 79.60802295364344,
+      "dependent_minus_independent_usd": 0.40563616062017616
+    },
+    {
+      "mark_model": "transition_aware",
+      "lag_business_days": 0,
+      "policy": "net_cash_vm",
+      "independent_loss_usd": 13.462412752034144,
+      "dependent_loss_usd": 13.868048912654336,
+      "dependent_minus_independent_usd": 0.40563616062019214
+    },
+    {
+      "mark_model": "transition_aware",
+      "lag_business_days": 2,
+      "policy": "net_no_vm",
+      "independent_loss_usd": 79.03610856585235,
+      "dependent_loss_usd": 79.38784700259355,
+      "dependent_minus_independent_usd": 0.35173843674120064
+    },
+    {
+      "mark_model": "transition_aware",
+      "lag_business_days": 2,
+      "policy": "net_cash_vm",
+      "independent_loss_usd": 13.311785036404816,
+      "dependent_loss_usd": 13.663523473146038,
+      "dependent_minus_independent_usd": 0.35173843674122196
+    },
+    {
+      "mark_model": "transition_aware",
+      "lag_business_days": 5,
+      "policy": "net_no_vm",
+      "independent_loss_usd": 78.77932020871175,
+      "dependent_loss_usd": 79.06597015748777,
+      "dependent_minus_independent_usd": 0.28664994877601657
+    },
+    {
+      "mark_model": "transition_aware",
+      "lag_business_days": 5,
+      "policy": "net_cash_vm",
+      "independent_loss_usd": 13.07846546084999,
+      "dependent_loss_usd": 13.365115409626027,
+      "dependent_minus_independent_usd": 0.2866499487760361
+    },
+    {
+      "mark_model": "transition_aware_matched_day0",
+      "lag_business_days": 0,
+      "policy": "net_no_vm",
+      "independent_loss_usd": 5.745801728851282,
+      "dependent_loss_usd": 6.193139029050402,
+      "dependent_minus_independent_usd": 0.4473373001991199
+    },
+    {
+      "mark_model": "transition_aware_matched_day0",
+      "lag_business_days": 0,
+      "policy": "net_cash_vm",
+      "independent_loss_usd": 5.745801728851282,
+      "dependent_loss_usd": 6.193139029050402,
+      "dependent_minus_independent_usd": 0.4473373001991199
+    },
+    {
+      "mark_model": "transition_aware_matched_day0",
+      "lag_business_days": 2,
+      "policy": "net_no_vm",
+      "independent_loss_usd": 5.56040352480142,
+      "dependent_loss_usd": 5.948241208349073,
+      "dependent_minus_independent_usd": 0.38783768354765336
+    },
+    {
+      "mark_model": "transition_aware_matched_day0",
+      "lag_business_days": 2,
+      "policy": "net_cash_vm",
+      "independent_loss_usd": 5.56040352480142,
+      "dependent_loss_usd": 5.948241208349073,
+      "dependent_minus_independent_usd": 0.38783768354765336
+    },
+    {
+      "mark_model": "transition_aware_matched_day0",
+      "lag_business_days": 5,
+      "policy": "net_no_vm",
+      "independent_loss_usd": 5.274218484850618,
+      "dependent_loss_usd": 5.590212350563969,
+      "dependent_minus_independent_usd": 0.3159938657133514
+    },
+    {
+      "mark_model": "transition_aware_matched_day0",
+      "lag_business_days": 5,
+      "policy": "net_cash_vm",
+      "independent_loss_usd": 5.274218484850618,
+      "dependent_loss_usd": 5.590212350563969,
+      "dependent_minus_independent_usd": 0.3159938657133514
+    }
+  ]
+}

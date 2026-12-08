@@ -6,7 +6,13 @@ How much of a five-year credit-linked note's risk can one credit default swap he
 
 **Final evaluation:** [Frozen baseline, all stress cases, and limits](FINAL_EVALUATION.md) · [Live project page](https://vsoet.github.io/credit-derivatives-pricing-risk/)
 
-## What the experiments found
+## V2 research release
+
+V2 adds multi-name book valuation, noisy quote calibration, point-in-time market inputs, and matched chronological hedges. The bundled examples are synthetic. The fixed hedge had lower tail loss than the tested adaptive rule in all 12 held-out comparisons. Width-weighted least squares remains the default after the Huber challenger missed its clean-data criterion.
+
+**Start with V2:** [Findings and methods](V2_RESEARCH_RELEASE.md) · [Synthetic examples and commands](V2_USAGE.md) · [GitHub Pages](https://vsoet.github.io/credit-derivatives-pricing-risk/)
+
+## What the V1 experiments found
 
 | Check | Result |
 |---|---:|
@@ -43,7 +49,7 @@ For J = ∂(par spreads)/∂(segment hazards), both axes use decimal annual rate
 
 ### 4. Reconcile selected historical ISDA cases
 
-A **separate dated USD converter** bootstraps discount factors from 19 SOFR OIS inputs and converts a conventional spread to upfront using a single-contract constant hazard. The eight cases from the [official June 21, 2022 USD SOFR grid](https://www.cdsmodel.com/rfr-test-grids.html) cover one- and ten-year maturities, two spreads and two running coupons. Step-in dates, cash settlement dates and accrued-day counts matched exactly; the maximum normalized amount error was below 3 × 10⁻¹⁶ against a 10⁻⁸ gate. This is a narrow historical regression, not a general ISDA compliance claim. [Conventions and row-by-row results](results/step_4_isda.md) · [Audit](results/step_4_isda.json).
+A **separate dated USD converter** bootstraps discount factors from 19 SOFR OIS inputs and converts a conventional spread to upfront using a single-contract constant hazard. The eight cases from the [official June 21, 2022 USD SOFR grid](https://www.cdsmodel.com/rfr-test-grids.html) cover one- and ten-year maturities, two spreads and two running coupons. Step-in dates, cash settlement dates and accrued-day counts matched exactly; the maximum normalized amount error was below 3 × 10⁻¹⁶ against a 10⁻⁸ gate. This is a narrow historical regression, not a general ISDA compliance claim. [Conventions and row-by-row results](https://github.com/vsoet/credit-derivatives-pricing-risk/blob/ac7fffe64d5a7d208038438b9b77916cb4231bc7/results/step_4_isda.md) · [Audit](https://github.com/vsoet/credit-derivatives-pricing-risk/blob/ac7fffe64d5a7d208038438b9b77916cb4231bc7/results/step_4_isda.json).
 
 ### 5. Price the credit-linked note
 
@@ -55,28 +61,21 @@ Let C be the five-year CDS buyer PV per dollar of protection. With D∥ the deri
 
 ## Reproduce everything
 
-Run from the repository root with Python 3.10+ and NumPy. The pricing modules use the standard library; NumPy supports the independent numerical validation. The commands below use the checked-in compact historical fixture, not an external download. After installing dependencies the checks run offline. The five audit commands regenerate the checked-in JSON outputs and both scenario CSVs. Final verification used Python 3.13.5 and NumPy 2.1.3. Small platform-dependent differences are acceptable when the per-audit gates pass (1e-10 unit PV for synthetic curve repricing, 1e-8 unit amounts and exact dates/day counts for the official grids, and 1e-7 USD for paired stress reconciliation).
+Use Python 3.13 and the pinned NumPy version. Run from the repository root. The replay covers both V1 synthetic baselines and V2 examples, compares saved outputs, and writes only to a new replay directory.
 
 ~~~sh
 python -m pip install -r python/requirements.txt
-python -B -m unittest discover -s python -v
-python -B python/validate.py results/steps_1_to_3.json
-python -B python/isda_audit.py results/step_4_isda.json
-python -B python/isda_audit_second_date.py results/isda_usd_second_date.json
-python -B python/cln_hedge.py results/steps_5_to_6.json
-python -B python/closeout_stress.py results/closeout.json
+python -B python/replay_v2.py --out replay-credit-v2
 ~~~
 
-The two portfolio commands also write [the spread-only CSV](results/step_6_scenarios.csv) and [the expanded stress CSV](results/closeout_stresses.csv). Historical provenance is recorded in the [June 21 manifest](data/isda_usd_20220621.json) and [June 22 manifest](data/isda_usd_20220622.json). Only the small benchmark selections, not the source workbooks, are included.
-
-The second dated benchmark has a weekend-crossing settlement and two accrued days instead of one. See the [June 22 comparison](results/isda_usd_second_date.md) and [audit](results/isda_usd_second_date.json). For rate, recovery, combined and mid-period default marks, use the [final evaluation](FINAL_EVALUATION.md), [closeout audit](results/closeout.json) and [expanded stress CSV](results/closeout_stresses.csv).
+The historical reference figures below describe V1. See the [pinned V1 closeout](https://github.com/vsoet/credit-derivatives-pricing-risk/blob/ac7fffe64d5a7d208038438b9b77916cb4231bc7/FINAL_EVALUATION.md) for provenance and its original reproduction procedure. The current V2 examples exercise dated cash flows with invented rates, quotes and calendar inputs. Three tests requiring historical fixtures are explicitly skipped when those fixtures are unavailable.
 
 ## Explore the project
 
 | Start with | Where to look |
 |---|---|
 | Understand the contracts, pricing formulas and hazard bootstrap | [Mathematical model and calibration](MODEL_AND_CALIBRATION.md) |
-| Inspect the historical reference comparison | [ISDA reconciliation](results/step_4_isda.md) · [Fixture provenance](data/isda_usd_20220621.json) |
+| Inspect the historical reference comparison | [ISDA reconciliation](https://github.com/vsoet/credit-derivatives-pricing-risk/blob/ac7fffe64d5a7d208038438b9b77916cb4231bc7/results/step_4_isda.md) · [Fixture provenance](https://github.com/vsoet/credit-derivatives-pricing-risk/blob/ac7fffe64d5a7d208038438b9b77916cb4231bc7/data/isda_usd_20220621.json) |
 | Compare the note with and without the hedge | [Hedge analysis](CLN_Hedge_Report.md) · [Paired scenario data](results/step_6_scenarios.csv) |
 | Find the implementation and tests | [Python source and tests](python/) |
 

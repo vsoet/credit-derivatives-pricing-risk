@@ -1,0 +1,144 @@
+{
+  "scope": "deterministic synthetic paths; not a CVA estimate",
+  "unit": "USD",
+  "default_day": 3,
+  "close_day": 5,
+  "recovery": 0.4,
+  "lagged_vm_terms": {
+    "threshold": 10000,
+    "minimum_transfer": 5000,
+    "call_interval": 1,
+    "settlement_lag": 1
+  },
+  "marks": [
+    [
+      80000,
+      -60000
+    ],
+    [
+      100000,
+      -65000
+    ],
+    [
+      125000,
+      -70000
+    ],
+    [
+      150000,
+      -75000
+    ],
+    [
+      170000,
+      -80000
+    ],
+    [
+      210000,
+      -90000
+    ]
+  ],
+  "reversal_final_marks": [
+    45000,
+    -55000
+  ],
+  "cases": {
+    "separate_sets_no_vm_loss_usd": 126000.0,
+    "single_set_no_vm": {
+      "gross_positive_marks": 210000.0,
+      "net_mark": 120000.0,
+      "collateral_held": 0.0,
+      "collateral_applied": 0.0,
+      "collateral_returned": 0.0,
+      "unsecured_exposure": 120000.0,
+      "default_loss": 72000.0,
+      "settlement_log": []
+    },
+    "single_set_lagged_vm": {
+      "gross_positive_marks": 210000.0,
+      "net_mark": 120000.0,
+      "collateral_held": 25000.0,
+      "collateral_applied": 25000.0,
+      "collateral_returned": 0.0,
+      "unsecured_exposure": 95000.0,
+      "default_loss": 57000.0,
+      "settlement_log": [
+        [
+          1,
+          10000.0
+        ],
+        [
+          2,
+          25000.0
+        ]
+      ]
+    },
+    "single_set_same_day_vm": {
+      "gross_positive_marks": 210000.0,
+      "net_mark": 120000.0,
+      "collateral_held": 45000.0,
+      "collateral_applied": 45000.0,
+      "collateral_returned": 0.0,
+      "unsecured_exposure": 75000.0,
+      "default_loss": 45000.0,
+      "settlement_log": [
+        [
+          0,
+          10000.0
+        ],
+        [
+          1,
+          25000.0
+        ],
+        [
+          2,
+          45000.0
+        ]
+      ]
+    },
+    "single_set_immediate_close_lagged_vm": {
+      "gross_positive_marks": 150000.0,
+      "net_mark": 75000.0,
+      "collateral_held": 25000.0,
+      "collateral_applied": 25000.0,
+      "collateral_returned": 0.0,
+      "unsecured_exposure": 50000.0,
+      "default_loss": 30000.0,
+      "settlement_log": [
+        [
+          1,
+          10000.0
+        ],
+        [
+          2,
+          25000.0
+        ]
+      ]
+    },
+    "single_set_reversal_lagged_vm": {
+      "gross_positive_marks": 45000.0,
+      "net_mark": -10000.0,
+      "collateral_held": 25000.0,
+      "collateral_applied": 0.0,
+      "collateral_returned": 25000.0,
+      "unsecured_exposure": 0.0,
+      "default_loss": 0.0,
+      "settlement_log": [
+        [
+          1,
+          10000.0
+        ],
+        [
+          2,
+          25000.0
+        ]
+      ]
+    }
+  },
+  "hand_checked_default_losses": {
+    "separate_sets_no_vm_loss_usd": 126000,
+    "single_set_no_vm": 72000,
+    "single_set_lagged_vm": 57000,
+    "single_set_same_day_vm": 45000,
+    "single_set_immediate_close_lagged_vm": 30000,
+    "single_set_reversal_lagged_vm": 0
+  }
+}

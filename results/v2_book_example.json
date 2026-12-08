@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "currency": "USD",
+  "position_pv": {
+    "note_reference_only": 989697.0549525546,
+    "ref_cds": -16.09597678272623,
+    "note_vulnerable": 398835.97597607435,
+    "birch_bond": 202416.05093475457,
+    "birch_cds": -419.07664054261704,
+    "rate_overlay": -91484.5573574452,
+    "dealer_cds": -2020.2516023066557
+  },
+  "book_pv": 1497009.1002863063,
+  "scenarios": {
+    "unshocked": {
+      "discount_forward_shocks_bp": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hazard_multipliers": {},
+      "position_pv": {
+        "note_reference_only": 989697.0549525546,
+        "ref_cds": -16.09597678272623,
+        "note_vulnerable": 398835.97597607435,
+        "birch_bond": 202416.05093475457,
+        "birch_cds": -419.07664054261704,
+        "rate_overlay": -91484.5573574452,
+        "dealer_cds": -2020.2516023066557
+      },
+      "position_pnl": {
+        "note_reference_only": 0.0,
+        "ref_cds": 0.0,
+        "note_vulnerable": 0.0,
+        "birch_bond": 0.0,
+        "birch_cds": 0.0,
+        "rate_overlay": 0.0,
+        "dealer_cds": 0.0
+      },
+      "book_pv": 1497009.1002863063,
+      "book_pnl": 0.0
+    },
+    "issuer_stress": {
+      "discount_forward_shocks_bp": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hazard_multipliers": {
+        "Dealer": 1.5
+      },
+      "position_pv": {
+        "note_reference_only": 989697.0549525546,
+        "ref_cds": -16.09597678272623,
+        "note_vulnerable": 390926.3377198741,
+        "birch_bond": 202416.05093475457,
+        "birch_cds": -419.07664054261704,
+        "rate_overlay": -91484.5573574452,
+        "dealer_cds": -2002.630485687945
+      },
+      "position_pnl": {
+        "note_reference_only": 0.0,
+        "ref_cds": 0.0,
+        "note_vulnerable": -7909.63825620024,
+        "birch_bond": 0.0,
+        "birch_cds": 0.0,
+        "rate_overlay": 0.0,
+        "dealer_cds": 17.62111661871063
+      },
+      "book_pv": 1489117.0831467248,
+      "book_pnl": -7892.017139581498
+    },
+    "combined": {
+      "discount_forward_shocks_bp": [
+        40.0,
+        90.0,
+        60.0
+      ],
+      "hazard_multipliers": {
+        "Aster": 1.5,
+        "Birch": 1.25,
+        "Dealer": 1.2
+      },
+      "position_pv": {
+        "note_reference_only": 940252.181425849,
+        "ref_cds": 12148.715434090664,
+        "note_vulnerable": 376471.0866217234,
+        "birch_bond": 196218.09200297308,
+        "birch_cds": -1472.4810544576383,
+        "rate_overlay": -89493.8748929031,
+        "dealer_cds": 3023.356830167605
+      },
+      "position_pnl": {
+        "note_reference_only": -49444.87352670566,
+        "ref_cds": 12164.81141087339,
+        "note_vulnerable": -22364.88935435092,
+        "birch_bond": -6197.958931781497,
+        "birch_cds": -1053.4044139150212,
+        "rate_overlay": 1990.6824645421002,
+        "dealer_cds": 5043.608432474261
+      },
+      "book_pv": 1437147.076367443,
+      "book_pnl": -59862.023918863386
+    }
+  },
+  "conventions": "Synthetic time fractions; hazard and forwards are supplied, not forecasts. Recovery of par immediately on default. CDS counterparties default-free unless a unilateral seller-risk contract is selected."
+}

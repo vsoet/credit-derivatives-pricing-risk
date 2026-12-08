@@ -1,0 +1,183 @@
+{
+  "scope": "Synthetic monthly chronological replay, no live return or execution claim",
+  "months": 24,
+  "initial_wealth": 2000000.0,
+  "one_way_entry_cost_per_fixture_unit": [
+    190.0,
+    230.0,
+    45.0,
+    55.0
+  ],
+  "policy": "Use previous close signal only; next close fills; no trading after termination.",
+  "financing": "Prior one-month USD risk-free proxy for borrowing/lending, symmetric.",
+  "paths": {
+    "normal": {
+      "seed": 2026120801,
+      "paths": 128,
+      "two_year_default_counts": [
+        3,
+        5
+      ],
+      "annual_default_inputs": [
+        0.015,
+        0.03
+      ],
+      "policies": {
+        "unhedged": {
+          "terminal": {
+            "mean": 120788.46808255234,
+            "standard_deviation": 156421.42877266294,
+            "rms": 197145.5395915931,
+            "worst": 1013436.84022373,
+            "var95_loss": 351602.93082244974,
+            "expected_shortfall95_loss": 486815.0853275676
+          },
+          "terminal_over_cash": {
+            "mean": 9447.319805982079,
+            "standard_deviation": 156939.9180766331,
+            "rms": 156610.87696958732,
+            "worst": 1114883.123284046,
+            "var95_loss": 476382.3496394246,
+            "expected_shortfall95_loss": 599327.4525556777
+          },
+          "mean_fees": 0.0,
+          "mean_overlay_unit_turnover": 0.0,
+          "mean_max_drawdown": 70332.89275360359,
+          "max_rebalance_accounting_error": 0.0
+        },
+        "fixed": {
+          "terminal": {
+            "mean": 116054.8968347016,
+            "standard_deviation": 32693.828149026565,
+            "rms": 120537.44149997058,
+            "worst": 70982.12391021592,
+            "var95_loss": -96075.43153482303,
+            "expected_shortfall95_loss": -6973.436407071039
+          },
+          "terminal_over_cash": {
+            "mean": 4713.748558131349,
+            "standard_deviation": 35575.78579976819,
+            "rms": 35748.68074920345,
+            "worst": 172679.01633892907,
+            "var95_loss": 33346.74705194961,
+            "expected_shortfall95_loss": 113109.66855096568
+          },
+          "mean_fees": 520.0,
+          "mean_overlay_unit_turnover": 4.0,
+          "mean_max_drawdown": 31531.174219252367,
+          "max_rebalance_accounting_error": 2.3283064365386963e-10
+        },
+        "lagged": {
+          "terminal": {
+            "mean": 109176.44867639977,
+            "standard_deviation": 38569.241706248074,
+            "rms": 115738.76439028657,
+            "worst": 216253.193375431,
+            "var95_loss": -86947.20878489641,
+            "expected_shortfall95_loss": -6730.272941665225
+          },
+          "terminal_over_cash": {
+            "mean": -2164.6996001704847,
+            "standard_deviation": 40890.84388790986,
+            "rms": 40788.28337614026,
+            "worst": 328659.9951737365,
+            "var95_loss": 33861.99399797944,
+            "expected_shortfall95_loss": 114519.55388435199
+          },
+          "mean_fees": 1473.1090910080204,
+          "mean_overlay_unit_turnover": 9.93274437413876,
+          "mean_max_drawdown": 32620.836812132515,
+          "max_rebalance_accounting_error": 9.313225746154785e-10
+        }
+      }
+    },
+    "stress": {
+      "seed": 2026120802,
+      "paths": 128,
+      "two_year_default_counts": [
+        8,
+        20
+      ],
+      "annual_default_inputs": [
+        0.035,
+        0.065
+      ],
+      "policies": {
+        "unhedged": {
+          "terminal": {
+            "mean": 32976.20756104951,
+            "standard_deviation": 263496.43471736537,
+            "rms": 264528.5931607111,
+            "worst": 1044973.3283461317,
+            "var95_loss": 450227.6886598272,
+            "expected_shortfall95_loss": 700407.3419769226
+          },
+          "terminal_over_cash": {
+            "mean": -77711.34570442812,
+            "standard_deviation": 265761.0835002075,
+            "rms": 275891.67811870226,
+            "worst": 1146802.3069919143,
+            "var95_loss": 576192.3919836609,
+            "expected_shortfall95_loss": 818525.563630281
+          },
+          "mean_fees": 0.0,
+          "mean_overlay_unit_turnover": 0.0,
+          "mean_max_drawdown": 179895.60957310075,
+          "max_rebalance_accounting_error": 0.0
+        },
+        "fixed": {
+          "terminal": {
+            "mean": 95718.32320282815,
+            "standard_deviation": 56813.026297490396,
+            "rms": 111195.77686079506,
+            "worst": 89908.55413164385,
+            "var95_loss": 41045.85486888653,
+            "expected_shortfall95_loss": 62275.18775252003
+          },
+          "terminal_over_cash": {
+            "mean": -14969.230062649465,
+            "standard_deviation": 60801.30799831737,
+            "rms": 62385.86106132553,
+            "worst": 202182.13612915017,
+            "var95_loss": 171865.8946039714,
+            "expected_shortfall95_loss": 182994.54603312197
+          },
+          "mean_fees": 520.0,
+          "mean_overlay_unit_turnover": 4.0,
+          "mean_max_drawdown": 70573.79134557178,
+          "max_rebalance_accounting_error": 2.3283064365386963e-10
+        },
+        "lagged": {
+          "terminal": {
+            "mean": 79759.57067904864,
+            "standard_deviation": 62404.63902128908,
+            "rms": 101121.23200925543,
+            "worst": 243058.06251953333,
+            "var95_loss": 43416.64801717503,
+            "expected_shortfall95_loss": 112864.7119620299
+          },
+          "terminal_over_cash": {
+            "mean": -30927.982586428974,
+            "standard_deviation": 66457.79644897812,
+            "rms": 73066.22903782118,
+            "worst": 382698.55661820085,
+            "var95_loss": 168583.06647550873,
+            "expected_shortfall95_loss": 228808.72303385954
+          },
+          "mean_fees": 1765.6737228653783,
+          "mean_overlay_unit_turnover": 11.649989213957708,
+          "mean_max_drawdown": 74538.18366113775,
+          "max_rebalance_accounting_error": 9.313225746154785e-10
+        }
+      }
+    }
+  },
+  "gates": {
+    "normal_accounting": true,
+    "normal_fixed_turnover_vs_adaptive": true,
+    "normal_no_final_signal_lookahead": true,
+    "stress_accounting": true,
+    "stress_fixed_turnover_vs_adaptive": true,
+    "stress_no_final_signal_lookahead": true
+  }
+}

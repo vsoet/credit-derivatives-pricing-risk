@@ -1,0 +1,54 @@
+{
+  "convention": "USD_SOFR_HISTORICAL_CONVERTER",
+  "trade_date": "2027-06-22",
+  "calendar": {
+    "source": "Fictional USD demo calendar with one invented closure. Rates and contract quotes are synthetic.",
+    "coverage_from": "2027-01-01",
+    "coverage_through": "2031-12-31",
+    "holidays": [
+      "2027-06-21"
+    ]
+  },
+  "ois_quotes": [
+    {
+      "months": 1,
+      "annual_decimal": 0.025
+    },
+    {
+      "months": 6,
+      "annual_decimal": 0.026
+    },
+    {
+      "months": 12,
+      "annual_decimal": 0.027
+    },
+    {
+      "months": 24,
+      "annual_decimal": 0.029
+    },
+    {
+      "months": 36,
+      "annual_decimal": 0.031
+    }
+  ],
+  "contracts": [
+    {
+      "id": "synthetic_at_par",
+      "maturity": "2028-06-20",
+      "quote_type": "CONVENTIONAL_SPREAD_BP",
+      "spread_bp": 125,
+      "coupon_bp": 125,
+      "recovery": 0.4,
+      "notional_usd": 1000000
+    },
+    {
+      "id": "synthetic_off_market",
+      "maturity": "2029-06-20",
+      "quote_type": "CONVENTIONAL_SPREAD_BP",
+      "spread_bp": 210,
+      "coupon_bp": 100,
+      "recovery": 0.4,
+      "notional_usd": 1000000
+    }
+  ]
+}

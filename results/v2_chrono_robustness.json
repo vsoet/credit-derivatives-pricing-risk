@@ -1,0 +1,183 @@
+{
+  "scope": "Independent synthetic calendar stress; point estimates and paired resampling, not a real backtest.",
+  "policy_tuned_on_holdout": false,
+  "check_max_accounting_error": 9.313225746154785e-10,
+  "cohorts": {
+    "independent_normal": {
+      "cost_multipliers": {
+        "0.0": {
+          "fixed_es95_loss": 106400.75379108373,
+          "fixed_fee": 0.0,
+          "adaptive_by_rebalance_months": {
+            "1": {
+              "adaptive_es95_loss": 129309.31946991348,
+              "paired_es95_delta": 22908.56567882975,
+              "paired_es95_delta_ci": [
+                7718.466698491334,
+                40375.4939672286
+              ],
+              "mean_pnl_over_cash_delta": -8273.469578346088,
+              "mean_fee": 0.0
+            },
+            "3": {
+              "adaptive_es95_loss": 127585.86204418176,
+              "paired_es95_delta": 21185.108253098035,
+              "paired_es95_delta_ci": [
+                5571.518048503796,
+                38139.241775748866
+              ],
+              "mean_pnl_over_cash_delta": -7059.917221561276,
+              "mean_fee": 0.0
+            }
+          }
+        },
+        "1.0": {
+          "fixed_es95_loss": 106950.5707414551,
+          "fixed_fee": 520.0,
+          "adaptive_by_rebalance_months": {
+            "1": {
+              "adaptive_es95_loss": 130539.69169348708,
+              "paired_es95_delta": 23589.120952031983,
+              "paired_es95_delta_ci": [
+                8361.827164345583,
+                40987.30560417621
+              ],
+              "mean_pnl_over_cash_delta": -9239.772366028174,
+              "mean_fee": 1461.2270736584528
+            },
+            "3": {
+              "adaptive_es95_loss": 128433.9795597199,
+              "paired_es95_delta": 21483.408818264797,
+              "paired_es95_delta_ci": [
+                5862.208491521361,
+                38528.22239367825
+              ],
+              "mean_pnl_over_cash_delta": -7520.189966347348,
+              "mean_fee": 969.3579001558743
+            }
+          }
+        },
+        "2.0": {
+          "fixed_es95_loss": 107500.38769182633,
+          "fixed_fee": 1040.0,
+          "adaptive_by_rebalance_months": {
+            "1": {
+              "adaptive_es95_loss": 131770.06391706038,
+              "paired_es95_delta": 24269.676225234056,
+              "paired_es95_delta_ci": [
+                9039.594474105304,
+                41660.3926352212
+              ],
+              "mean_pnl_over_cash_delta": -10206.075153710275,
+              "mean_fee": 2922.4541473169056
+            },
+            "3": {
+              "adaptive_es95_loss": 129282.09707525816,
+              "paired_es95_delta": 21781.709383431837,
+              "paired_es95_delta_ci": [
+                6137.45899573147,
+                38917.203011607664
+              ],
+              "mean_pnl_over_cash_delta": -7980.462711133417,
+              "mean_fee": 1938.7158003117486
+            }
+          }
+        }
+      },
+      "paths": 512,
+      "seed": 91330201,
+      "default_counts": [
+        12,
+        21
+      ]
+    },
+    "independent_stress": {
+      "cost_multipliers": {
+        "0.0": {
+          "fixed_es95_loss": 169115.97409254807,
+          "fixed_fee": 0.0,
+          "adaptive_by_rebalance_months": {
+            "1": {
+              "adaptive_es95_loss": 223837.42595153727,
+              "paired_es95_delta": 54721.451858989196,
+              "paired_es95_delta_ci": [
+                33330.256515411405,
+                76368.41081400776
+              ],
+              "mean_pnl_over_cash_delta": -17951.544530090392,
+              "mean_fee": 0.0
+            },
+            "3": {
+              "adaptive_es95_loss": 243573.4571791643,
+              "paired_es95_delta": 74457.48308661624,
+              "paired_es95_delta_ci": [
+                42164.69401141286,
+                106773.07778235344
+              ],
+              "mean_pnl_over_cash_delta": -14596.292403611957,
+              "mean_fee": 0.0
+            }
+          }
+        },
+        "1.0": {
+          "fixed_es95_loss": 169666.86804353146,
+          "fixed_fee": 520.0,
+          "adaptive_by_rebalance_months": {
+            "1": {
+              "adaptive_es95_loss": 225285.62260751578,
+              "paired_es95_delta": 55618.754563984316,
+              "paired_es95_delta_ci": [
+                34158.21996926151,
+                77265.48395260883
+              ],
+              "mean_pnl_over_cash_delta": -19255.460785340954,
+              "mean_fee": 1789.4642457063132
+            },
+            "3": {
+              "adaptive_es95_loss": 244566.2244120746,
+              "paired_es95_delta": 74899.35636854314,
+              "paired_es95_delta_ci": [
+                42574.73052526428,
+                107261.45269837028
+              ],
+              "mean_pnl_over_cash_delta": -15257.879353676746,
+              "mean_fee": 1165.5927239931239
+            }
+          }
+        },
+        "2.0": {
+          "fixed_es95_loss": 170217.76199451456,
+          "fixed_fee": 1040.0,
+          "adaptive_by_rebalance_months": {
+            "1": {
+              "adaptive_es95_loss": 226733.81926349428,
+              "paired_es95_delta": 56516.057268979726,
+              "paired_es95_delta_ci": [
+                34986.183423111965,
+                78162.55709120994
+              ],
+              "mean_pnl_over_cash_delta": -20559.377040591542,
+              "mean_fee": 3578.9284914126265
+            },
+            "3": {
+              "adaptive_es95_loss": 245558.99164498475,
+              "paired_es95_delta": 75341.2296504702,
+              "paired_es95_delta_ci": [
+                42984.76703911546,
+                107749.82761438742
+              ],
+              "mean_pnl_over_cash_delta": -15919.466303741525,
+              "mean_fee": 2331.1854479862477
+            }
+          }
+        }
+      },
+      "paths": 512,
+      "seed": 91330202,
+      "default_counts": [
+        31,
+        62
+      ]
+    }
+  }
+}

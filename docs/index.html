@@ -25,11 +25,23 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 <header>
 <p class="tag">Quantitative finance · portfolio project</p>
 <h1>Credit Derivatives Pricing &amp; Risk</h1>
-<p class="lede">From CDS quotes to a calibrated default curve, a five-year credit-linked note, and a fixed hedge tested on identical shocks.</p>
+<p class="lede">A USD credit research toolkit for fitting curves, valuing a multi-name book, and comparing hedges on identical synthetic paths.</p>
 <nav aria-label="Project links"><a class="button" href="https://github.com/vsoet/credit-derivatives-pricing-risk">Code and methods</a><a class="button" href="https://github.com/vsoet/credit-derivatives-pricing-risk#reproduce-everything">Reproduce the results</a></nav>
 </header>
+<section aria-labelledby="v2">
+<h2 id="v2">V2 research toolkit</h2>
+<p>How does a simple hedge hold up once quotes are noisy, trades settle with a lag, and reference and dealer defaults can interact? V2 prices a multi-name book and tests those exposures using reproducible synthetic inputs.</p>
+<table><caption>What the V2 experiments found</caption>
+<thead><tr><th scope="col">Experiment</th><th scope="col">Finding</th></tr></thead>
+<tbody>
+<tr><th scope="row">Noisy quotes</th><td>Weighted least squares remains the default. Huber missed the clean-data threshold.</td></tr>
+<tr><th scope="row">Chronological hedging</th><td>The fixed hedge had lower 95% tail loss than the tested adaptive rule in all 12 held-out comparisons.</td></tr>
+<tr><th scope="row">Point-in-time inputs</th><td>Two of six synthetic decisions had both timely credit quotes and a usable discount curve.</td></tr>
+</tbody></table>
+<p><a href="https://github.com/vsoet/credit-derivatives-pricing-risk/blob/main/V2_RESEARCH_RELEASE.md">Read the V2 findings</a> · <a href="https://github.com/vsoet/credit-derivatives-pricing-risk/blob/main/V2_USAGE.md">Run the synthetic examples</a> · <a href="https://github.com/vsoet/credit-derivatives-pricing-risk/tree/main/data">Browse inputs</a></p>
+</section>
 <section aria-labelledby="results">
-<p class="tag">Validation and pricing</p>
+<p class="tag">V1 validation and pricing</p>
 <h2 id="results">What checked out</h2>
 <div class="grid">
 <article><strong class="value">16 / 16</strong><span class="label">historical USD SOFR cases matched across two trade dates</span></article>
@@ -62,7 +74,7 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 <li><h3>Size and stress the hedge</h3>Match local spread sensitivity; reconcile scenario P&amp;L and price the default jump separately.</li>
 </ol>
 </section>
-<footer>Academic portfolio work. The portfolio is fictional, issuer and counterparty default are excluded, and the historical checks do not establish general ISDA compliance. Not affiliated with UBS.</footer>
+<footer>Academic portfolio work. The portfolio and release examples are fictional. V2 models selected issuer and dealer risks under explicit assumptions. The historical V1 checks cover specific dated conventions. Not affiliated with UBS.</footer>
 </main>
 </body>
 </html>

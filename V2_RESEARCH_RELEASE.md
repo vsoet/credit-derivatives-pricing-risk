@@ -1,0 +1,15 @@
+# V2 · USD credit derivatives research toolkit
+
+V2 turns the single-name V1 example into a reproducible multi-name USD research toolkit. All examples distributed at this version are synthetic, including the rates, quotes and calendar supplied to the dated converter. The example uses that converter's dated conventions to produce cash settlements. V1's historical convention checks remain documented in the [original closeout](https://github.com/vsoet/credit-derivatives-pricing-risk/blob/ac7fffe64d5a7d208038438b9b77916cb4231bc7/FINAL_EVALUATION.md).
+
+| Research question | Result and evidence |
+|---|---|
+| Can we fit sparse or contaminated quotes? | Width-weighted least squares is the default. Huber helped with contamination but missed the clean-data criterion. [Noisy quote calibration](results/v2_noisy_calibration.md) · [Curve-family challenge](results/v2_curve_challenge.md) |
+| What changes in a multi-name book? | Signed CDS, corporate bonds, CLNs and rates positions expose risks the V1 same-name hedge could not address. [Portfolio stresses](results/v2_portfolio.md) · [Issuer credit](results/v2_credit_instruments.md) · [Protection seller credit](results/v2_cds_counterparty.md) |
+| Does the adaptive hedge earn its turnover? | The fixed hedge had lower synthetic 95% expected shortfall in all 12 held-out comparisons across 1,024 new paths, including zero-cost settings. [Chronological cash accounting](results/v2_chronological.md) · [Held-out hedge comparison](results/v2_chrono_robustness.md) |
+| How do timing and dependence affect credit exposure? | The studies vary common default events, netting, collateral timing and settlement under explicit synthetic assumptions. [Netting and margin](results/v2_netting.md) · [Dealer wrong-way risk](results/v2_netting_risk.md) · [Transition-aware marks](results/v2_switching_marks.md) · [Shared defaults](results/v2_common_closeout.md) |
+| Which observations were usable at decision time? | Quote receipt, revisions and cancellations are resolved before pairing with a separately delivered discount curve. In the joint fixture, only two of six decisions had both usable inputs. [Quote ledger](results/v2_asof_ledger.md) · [Paired quote and discount snapshots](results/v2_joint_snapshot.md) |
+
+See the [usage guide](V2_USAGE.md) for four installable commands and the full offline replay. The tests exercise cash flows, calibration, risk attribution and settlement. Replay compares frozen numerical outputs with relative tolerance $2\times10^{-11}$ and absolute tolerance $2\times10^{-8}$, and checks labels, dates, flags and ordering exactly.
+
+The installable subset supports quote checks, constrained synthetic quarterly curve calibration, deterministic book valuation and the dated USD converter. Netting, collateral and dynamic hedging are source-replay studies. The research uses illustrative costs and simulated outcomes, with no evidence of live execution performance or profitability. The repository is public. No additional code license has been granted.

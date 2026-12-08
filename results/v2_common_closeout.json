@@ -1,0 +1,279 @@
+{
+  "scope": "synthetic bucketed cash claims and exact competing default probabilities; not market CVA",
+  "horizon_business_days": 24,
+  "results": [
+    {
+      "common_hazard": 0.0,
+      "reference_hazard": 0.035,
+      "dealer_hazard": 0.025,
+      "settlement_lag_business_days": 0,
+      "dealt_book": "cross_reference",
+      "offset_notional_usd": 750000,
+      "cash_held_in_single_set_usd": 10000.0,
+      "marginal_reference_pd": 0.003327783945476679,
+      "marginal_dealer_pd": 0.0023781201620708806,
+      "max_daily_dealer_pd_error": 1.3552527156068805e-19,
+      "separate_no_cash_expected_loss_usd": 65.81124691955449,
+      "net_no_cash_expected_loss_usd": 56.8060730556451,
+      "net_fixed_cash_expected_loss_usd": 42.58126765817954,
+      "net_fixed_cash_by_event_usd": {
+        "common": 0.0,
+        "reference_before_same_day": 0.057604277494938294,
+        "dealer_first": 42.5236633806846,
+        "reference_before_prior_day": 0.0
+      }
+    },
+    {
+      "common_hazard": 0.0,
+      "reference_hazard": 0.035,
+      "dealer_hazard": 0.025,
+      "settlement_lag_business_days": 3,
+      "dealt_book": "cross_reference",
+      "offset_notional_usd": 750000,
+      "cash_held_in_single_set_usd": 10000.0,
+      "marginal_reference_pd": 0.003327783945476679,
+      "marginal_dealer_pd": 0.0023781201620708806,
+      "max_daily_dealer_pd_error": 1.3552527156068805e-19,
+      "separate_no_cash_expected_loss_usd": 66.13693585618829,
+      "net_no_cash_expected_loss_usd": 57.12834148685003,
+      "net_fixed_cash_expected_loss_usd": 42.89810380848308,
+      "net_fixed_cash_by_event_usd": {
+        "common": 0.0,
+        "reference_before_same_day": 0.057604277494938294,
+        "dealer_first": 42.5236633806846,
+        "reference_before_prior_day": 0.31683615030353574
+      }
+    },
+    {
+      "common_hazard": 0.0,
+      "reference_hazard": 0.035,
+      "dealer_hazard": 0.025,
+      "settlement_lag_business_days": 10,
+      "dealt_book": "cross_reference",
+      "offset_notional_usd": 750000,
+      "cash_held_in_single_set_usd": 10000.0,
+      "marginal_reference_pd": 0.003327783945476679,
+      "marginal_dealer_pd": 0.0023781201620708806,
+      "max_daily_dealer_pd_error": 1.3552527156068805e-19,
+      "separate_no_cash_expected_loss_usd": 66.72414352702538,
+      "net_no_cash_expected_loss_usd": 57.70946406852479,
+      "net_fixed_cash_expected_loss_usd": 43.46943369619541,
+      "net_fixed_cash_by_event_usd": {
+        "common": 0.0,
+        "reference_before_same_day": 0.057604277494938294,
+        "dealer_first": 42.5236633806846,
+        "reference_before_prior_day": 0.8881660380158657
+      }
+    },
+    {
+      "common_hazard": 0.0125,
+      "reference_hazard": 0.035,
+      "dealer_hazard": 0.025,
+      "settlement_lag_business_days": 0,
+      "dealt_book": "cross_reference",
+      "offset_notional_usd": 750000,
+      "cash_held_in_single_set_usd": 10000.0,
+      "marginal_reference_pd": 0.003327783945476679,
+      "marginal_dealer_pd": 0.0023781201620708832,
+      "max_daily_dealer_pd_error": 8.131516293641283e-20,
+      "separate_no_cash_expected_loss_usd": 459.54923019548625,
+      "net_no_cash_expected_loss_usd": 450.5390415724763,
+      "net_fixed_cash_expected_loss_usd": 436.30613075467517,
+      "net_fixed_cash_by_event_usd": {
+        "common": 414.9946656671287,
+        "reference_before_same_day": 0.03705303385647118,
+        "dealer_first": 21.274412053689986,
+        "reference_before_prior_day": 0.0
+      }
+    },
+    {
+      "common_hazard": 0.0125,
+      "reference_hazard": 0.035,
+      "dealer_hazard": 0.025,
+      "settlement_lag_business_days": 3,
+      "dealt_book": "cross_reference",
+      "offset_notional_usd": 750000,
+      "cash_held_in_single_set_usd": 10000.0,
+      "marginal_reference_pd": 0.003327783945476679,
+      "marginal_dealer_pd": 0.0023781201620708832,
+      "max_daily_dealer_pd_error": 8.131516293641283e-20,
+      "separate_no_cash_expected_loss_usd": 459.7587159163398,
+      "net_no_cash_expected_loss_usd": 450.74632722069305,
+      "net_fixed_cash_expected_loss_usd": 436.50992231603743,
+      "net_fixed_cash_by_event_usd": {
+        "common": 414.9946656671287,
+        "reference_before_same_day": 0.03705303385647118,
+        "dealer_first": 21.274412053689986,
+        "reference_before_prior_day": 0.20379156136225393
+      }
+    },
+    {
+      "common_hazard": 0.0125,
+      "reference_hazard": 0.035,
+      "dealer_hazard": 0.025,
+      "settlement_lag_business_days": 10,
+      "dealt_book": "cross_reference",
+      "offset_notional_usd": 750000,
+      "cash_held_in_single_set_usd": 10000.0,
+      "marginal_reference_pd": 0.003327783945476679,
+      "marginal_dealer_pd": 0.0023781201620708832,
+      "max_daily_dealer_pd_error": 8.131516293641283e-20,
+      "separate_no_cash_expected_loss_usd": 460.1363677734198,
+      "net_no_cash_expected_loss_usd": 451.12006558965044,
+      "net_fixed_cash_expected_loss_usd": 436.87736269271744,
+      "net_fixed_cash_by_event_usd": {
+        "common": 414.9946656671287,
+        "reference_before_same_day": 0.03705303385647118,
+        "dealer_first": 21.274412053689986,
+        "reference_before_prior_day": 0.5712319380422738
+      }
+    },
+    {
+      "common_hazard": 0.0,
+      "reference_hazard": 0.035,
+      "dealer_hazard": 0.025,
+      "settlement_lag_business_days": 0,
+      "dealt_book": "same_reference",
+      "offset_notional_usd": 750000,
+      "cash_held_in_single_set_usd": 10000.0,
+      "marginal_reference_pd": 0.003327783945476679,
+      "marginal_dealer_pd": 0.0023781201620708806,
+      "max_daily_dealer_pd_error": 1.3552527156068805e-19,
+      "separate_no_cash_expected_loss_usd": 65.81124691955449,
+      "net_no_cash_expected_loss_usd": 16.452811729888627,
+      "net_fixed_cash_expected_loss_usd": 2.2280063324230674,
+      "net_fixed_cash_by_event_usd": {
+        "common": 0.0,
+        "reference_before_same_day": 0.013816570641798058,
+        "dealer_first": 2.2141897617812694,
+        "reference_before_prior_day": 0.0
+      }
+    },
+    {
+      "common_hazard": 0.0,
+      "reference_hazard": 0.035,
+      "dealer_hazard": 0.025,
+      "settlement_lag_business_days": 3,
+      "dealt_book": "same_reference",
+      "offset_notional_usd": 750000,
+      "cash_held_in_single_set_usd": 10000.0,
+      "marginal_reference_pd": 0.003327783945476679,
+      "marginal_dealer_pd": 0.0023781201620708806,
+      "max_daily_dealer_pd_error": 1.3552527156068805e-19,
+      "separate_no_cash_expected_loss_usd": 66.13693585618829,
+      "net_no_cash_expected_loss_usd": 16.534233964047072,
+      "net_fixed_cash_expected_loss_usd": 2.3039962856801224,
+      "net_fixed_cash_by_event_usd": {
+        "common": 0.0,
+        "reference_before_same_day": 0.013816570641798058,
+        "dealer_first": 2.2141897617812694,
+        "reference_before_prior_day": 0.07598995325705508
+      }
+    },
+    {
+      "common_hazard": 0.0,
+      "reference_hazard": 0.035,
+      "dealer_hazard": 0.025,
+      "settlement_lag_business_days": 10,
+      "dealt_book": "same_reference",
+      "offset_notional_usd": 750000,
+      "cash_held_in_single_set_usd": 10000.0,
+      "marginal_reference_pd": 0.003327783945476679,
+      "marginal_dealer_pd": 0.0023781201620708806,
+      "max_daily_dealer_pd_error": 1.3552527156068805e-19,
+      "separate_no_cash_expected_loss_usd": 66.72414352702538,
+      "net_no_cash_expected_loss_usd": 16.681035881756348,
+      "net_fixed_cash_expected_loss_usd": 2.441005509426967,
+      "net_fixed_cash_by_event_usd": {
+        "common": 0.0,
+        "reference_before_same_day": 0.013816570641798058,
+        "dealer_first": 2.2141897617812694,
+        "reference_before_prior_day": 0.2129991770038996
+      }
+    },
+    {
+      "common_hazard": 0.0125,
+      "reference_hazard": 0.035,
+      "dealer_hazard": 0.025,
+      "settlement_lag_business_days": 0,
+      "dealt_book": "same_reference",
+      "offset_notional_usd": 750000,
+      "cash_held_in_single_set_usd": 10000.0,
+      "marginal_reference_pd": 0.003327783945476679,
+      "marginal_dealer_pd": 0.0023781201620708832,
+      "max_daily_dealer_pd_error": 8.131516293641283e-20,
+      "separate_no_cash_expected_loss_usd": 459.54923019548625,
+      "net_no_cash_expected_loss_usd": 114.88730754887158,
+      "net_fixed_cash_expected_loss_usd": 100.65439673107039,
+      "net_fixed_cash_by_event_usd": {
+        "common": 99.53778642338601,
+        "reference_before_same_day": 0.008887287658059302,
+        "dealer_first": 1.107723020026326,
+        "reference_before_prior_day": 0.0
+      }
+    },
+    {
+      "common_hazard": 0.0125,
+      "reference_hazard": 0.035,
+      "dealer_hazard": 0.025,
+      "settlement_lag_business_days": 3,
+      "dealt_book": "same_reference",
+      "offset_notional_usd": 750000,
+      "cash_held_in_single_set_usd": 10000.0,
+      "marginal_reference_pd": 0.003327783945476679,
+      "marginal_dealer_pd": 0.0023781201620708832,
+      "max_daily_dealer_pd_error": 8.131516293641283e-20,
+      "separate_no_cash_expected_loss_usd": 459.7587159163398,
+      "net_no_cash_expected_loss_usd": 114.93967897908496,
+      "net_fixed_cash_expected_loss_usd": 100.70327407442933,
+      "net_fixed_cash_by_event_usd": {
+        "common": 99.53778642338601,
+        "reference_before_same_day": 0.008887287658059302,
+        "dealer_first": 1.107723020026326,
+        "reference_before_prior_day": 0.048877343358937994
+      }
+    },
+    {
+      "common_hazard": 0.0125,
+      "reference_hazard": 0.035,
+      "dealer_hazard": 0.025,
+      "settlement_lag_business_days": 10,
+      "dealt_book": "same_reference",
+      "offset_notional_usd": 750000,
+      "cash_held_in_single_set_usd": 10000.0,
+      "marginal_reference_pd": 0.003327783945476679,
+      "marginal_dealer_pd": 0.0023781201620708832,
+      "max_daily_dealer_pd_error": 8.131516293641283e-20,
+      "separate_no_cash_expected_loss_usd": 460.1363677734198,
+      "net_no_cash_expected_loss_usd": 115.03409194335497,
+      "net_fixed_cash_expected_loss_usd": 100.79138904642195,
+      "net_fixed_cash_by_event_usd": {
+        "common": 99.53778642338601,
+        "reference_before_same_day": 0.008887287658059302,
+        "dealer_first": 1.107723020026326,
+        "reference_before_prior_day": 0.13699231535155754
+      }
+    }
+  ],
+  "perfect_same_reference_offset_control": {
+    "common_hazard": 0.0125,
+    "reference_hazard": 0.035,
+    "dealer_hazard": 0.025,
+    "settlement_lag_business_days": 3,
+    "dealt_book": "same_reference",
+    "offset_notional_usd": 1000000.0,
+    "cash_held_in_single_set_usd": 10000.0,
+    "marginal_reference_pd": 0.003327783945476679,
+    "marginal_dealer_pd": 0.0023781201620708832,
+    "max_daily_dealer_pd_error": 8.131516293641283e-20,
+    "separate_no_cash_expected_loss_usd": 459.7587159163398,
+    "net_no_cash_expected_loss_usd": 0.0,
+    "net_fixed_cash_expected_loss_usd": 0.0,
+    "net_fixed_cash_by_event_usd": {
+      "common": 0.0,
+      "reference_before_same_day": 0.0,
+      "dealer_first": 0.0,
+      "reference_before_prior_day": 0.0
+    }
+  }
+}
