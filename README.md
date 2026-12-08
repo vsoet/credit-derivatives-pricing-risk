@@ -1,5 +1,7 @@
 # Credit Derivatives Pricing & Risk
 
+**Live browser sandbox:** [edit CDS curves, stress the hedge, and explore tranche losses](https://vsoet.github.io/credit-derivatives-pricing-risk/sandbox/).
+
 **Research extensions:** [CIR/SOFR hedging, copula baskets and CDS CVA](https://vsoet.github.io/credit-derivatives-pricing-risk/research/) · [source and tests](research/).
 
 **V2 research release:** [synthetic examples, downloads and results](https://vsoet.github.io/credit-derivatives-pricing-risk/v2/) · [V2 source and reproduction](v2/).

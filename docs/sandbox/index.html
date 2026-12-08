@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An in-browser synthetic CDS, CLN, hedge and copula risk engine.">
+<title>Credit Risk Sandbox | Credit Derivatives Pricing &amp; Risk</title>
+<link rel="stylesheet" href="sandbox.css"><script src="engine.js" defer></script><script src="app.js" defer></script></head>
+<body><main><header>
+<nav aria-label="Project pages"><a href="../">Project overview</a><a href="../v2/">V2 toolkit</a><a href="../research/">Research studies</a><span aria-current="page">Sandbox</span></nav>
+<p class="kicker">Credit Derivatives Pricing &amp; Risk <span class="pill">Synthetic · runs in your browser</span></p>
+<h1>Credit Risk Sandbox</h1>
+<p class="lede">Build a CDS curve from live inputs, shock a CLN hedge, and see how the same default probabilities produce different tranche losses.</p>
+<nav aria-label="Sandbox sections"><a href="#curve">01 Curve &amp; hedge</a><a href="#basket">02 Basket &amp; tranches</a><a href="#methods">Model notes</a></nav></header>
+<noscript>This sandbox needs JavaScript to calculate. The <a href="../research/">research studies</a> have static results.</noscript>
+<section id="curve"><p class="kicker">01 · Single-name credit</p><h2>Curve, shocks and hedge</h2>
+<div class="layout">
+<div class="panel controls">
+<div class="panelhead"><h3>Inputs</h3><button type="button" id="reset-curve">Reset curve</button></div>
+<div id="curve-controls"></div>
+<p class="note">Quotes in bp/year. Reset loads the unrounded reference quotes, shown to two decimals. The steepener is zero at 5Y and applies its full value at 10Y. Negative shocked spreads and inadmissible bootstraps are rejected, never clipped.</p>
+</div>
+<div class="outputs">
+<p id="curve-status" class="status" role="status"></p>
+<div class="tiles curve-tiles">
+<article><span>Base 5Y par CLN coupon</span><strong id="coupon">—</strong></article>
+<article><span>Shocked 5Y par CLN coupon</span><strong id="stress-coupon">—</strong></article>
+<article><span>Base CS01 hedge · CDS / CLN</span><strong id="ratio">—</strong><small id="ratio-note"></small></article>
+<article><span>Shocked CS01 hedge · CDS / CLN</span><strong id="stress-ratio">—</strong><small id="stress-ratio-note"></small></article>
+<article><span>Note-only shock P&amp;L</span><strong id="note-shock">—</strong></article>
+<article><span>Shock P&amp;L · original hedge</span><strong id="shock">—</strong></article>
+<article><span>Jump-to-default · original hedge</span><strong id="jump">—</strong><small>Versus live shocked marks</small></article>
+<article><span>Note-only default jump</span><strong id="note-jump">—</strong><small>Versus live shocked note</small></article>
+</div>
+<div class="panel chart">
+<h3>Annual hazard rate</h3><div class="legend"><span class="swatch base">Base</span><span class="swatch stress">Shocked</span></div>
+<svg id="hazard" viewBox="0 0 580 242" role="img" aria-label="Base and shocked hazard rates by tenor"></svg>
+<details><summary>Curve values and shocked quotes</summary><div class="tablewrap"><table><thead><tr><th>Tenor</th><th>Base quote</th><th>Shocked quote</th><th>Base hazard</th><th>Shocked hazard</th></tr></thead><tbody id="curve-rows"></tbody></table></div></details>
+</div></div></div></section>
+<section id="basket"><p class="kicker">02 · Default dependence</p><h2>Loss distribution and tranche ETL</h2>
+<div class="layout"><div class="panel controls">
+<div class="panelhead"><h3>Inputs</h3><button id="reset-basket" type="button">Reset basket</button></div>
+<label class="choice">Five-year marginal default probabilities<select id="marginals"><option value="research">Ten-name research basket</option><option value="linked">Use the shocked 5Y PD for all ten names</option></select></label>
+<div id="basket-controls"></div>
+<label class="choice">ETL heatmap model<select id="heat-model"><option value="student">Student-t</option><option value="gaussian">Gaussian</option></select></label>
+<p class="note">Ten equal notionals. Name recovery comes from the curve panel. Outside the dependence model, the selected marginal PDs stay fixed.</p>
+</div>
+<div class="outputs">
+<p class="status" role="status" id="basket-status"></p>
+<div class="tiles">
+<article><span>Gaussian ETL · selected tranche</span><strong id="g-etl">—</strong></article>
+<article><span>Student-t ETL · selected tranche</span><strong id="t-etl">—</strong></article>
+<article><span>Expected portfolio loss · both models</span><strong id="mean-loss">—</strong></article>
+</div>
+<div class="panel chart"><h3>Five-year portfolio loss distribution</h3><div class="legend"><span class="swatch base">Gaussian</span><span class="swatch stress">Student-t</span></div>
+<p class="note">Discrete probability mass, not a continuous density. The shaded region marks the selected tranche’s loss band.</p>
+<svg id="loss" viewBox="0 0 580 250" role="img" aria-label="Five-year Gaussian and Student-t loss probability mass functions"></svg>
+<details><summary>Exact chart values</summary><div class="tablewrap"><table><thead><tr><th>Defaults</th><th>Portfolio loss</th><th>Gaussian probability</th><th>Student-t probability</th></tr></thead><tbody id="loss-rows"></tbody></table></div></details></div>
+<div class="panel chart"><h3>Expected tranche loss surface</h3><p class="note">Each cell is expected loss as a share of that tranche’s notional. Click a cell or use the sliders to select a tranche. The dot marks your selection.</p>
+<svg id="heat" viewBox="0 0 580 360" role="img" aria-label="Expected tranche loss by attachment and detachment"></svg>
+<div class="heat-key"><span>0% ETL</span><span class="gradient"></span><span>100% ETL</span></div></div>
+</div></div></section>
+<section id="methods"><h2>What the engine assumes</h2>
+<div class="method-grid">
+<article class="panel"><h3>Single name</h3><p>Piecewise-constant risk-neutral hazard, 3% flat discounting, 5Y quarterly CDS and CLN, immediate reference default settlement, accrued CDS premium and no CLN coupon accrued at default. Notional is USD 1m. The original note coupon and CDS contractual premium are fixed as the shocks move; the original hedge is not rebalanced. Jump-to-default is from the shocked live mark to an immediate settlement at valuation time, before any coupon accrual.</p></article>
+<article class="panel"><h3>Basket</h3><p>Five-year terminal loss via conditional default-count recursion and quadrature. Student-t uses a shared scale and the same marginal probabilities as Gaussian. ETL is normalized by tranche width and is not a tranche spread, annual P&amp;L, or forecast. The probability-mass check preserves expected default count.</p></article>
+</div><p class="note">Synthetic research only. This sandbox does not model CDS dealer CVA, CLN issuer credit, liquidity, or execution. For those caveats and the original tests, see the <a href="../research/">research studies</a> and <a href="./engine.js">browser pricing source</a>.</p></section>
+<footer>Academic portfolio research · no market feed, orders or data collection.</footer>
+</main></body></html>
