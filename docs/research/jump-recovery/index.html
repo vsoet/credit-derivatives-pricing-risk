@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jump-CIR &amp; Recovery Locks | Credit Derivatives</title>
+<meta name="description" content="Synthetic Study 01 extension: Jump-CIR intensity, stochastic recovery, and recovery-swap hedging.">
+<style>
+:root{color-scheme:light;--ink:#14282a;--muted:#496365;--line:#cedbd8;--paper:#f6f8f3;--white:#fff;--accent:#005f51;--light:#dcf0e8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 system-ui,sans-serif}
+main{width:min(70rem,calc(100% - 2rem));margin:auto;padding:clamp(2rem,8vw,6rem) 0 3rem}
+a{color:var(--accent);text-underline-offset:.2em}a:focus-visible{outline:3px solid #ac5804;outline-offset:4px}
+header{padding-bottom:2rem;border-bottom:1px solid var(--line)}.tag{color:var(--accent);font:700 .78rem/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em}
+h1,h2{font-family:Georgia,serif;line-height:1.08;font-weight:normal}h1{font-size:clamp(2.7rem,7.4vw,5.6rem);letter-spacing:-.055em;max-width:13ch;margin:.22em 0}h2{font-size:clamp(1.8rem,4.5vw,3rem);margin:.25em 0 .6em}h3{font-size:1rem;margin:0 0 .3rem}p{max-width:69ch}.lede{color:var(--muted);font-size:1.13rem}
+nav{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem}.button{display:inline-block;padding:.6rem .85rem;border:1px solid var(--accent);border-radius:.35rem;font-weight:650;text-decoration:none}.button:first-child{background:var(--accent);color:white}
+section{margin-top:2.6rem}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}.grid article{padding:1rem;background:white;border:1px solid var(--line);border-radius:.45rem}.value{display:block;font-size:clamp(1.55rem,3.6vw,2.45rem);line-height:1.15;font-weight:650;font-variant-numeric:tabular-nums;color:var(--accent)}.label,.note,footer{color:var(--muted)}.label{font-size:.91rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:white}th,td{padding:.65rem;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}thead{background:var(--light)}caption{text-align:left;margin-bottom:.5rem;color:var(--muted)}
+ol{padding-left:1.35rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2.7rem}li{padding-left:.2rem}li::marker{color:var(--accent);font-weight:700}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.92rem}
+@media(max-width:650px){.grid,ol{grid-template-columns:1fr}th,td{padding:.5rem .45rem}.value{font-size:1.85rem}}
+</style>
+<style>h1{max-width:17ch} .scroll{overflow:auto} table{min-width:27rem} pre{overflow:auto;background:white;border:1px solid var(--line);padding:1rem} .scope{border-left:.25rem solid var(--accent);padding:.6rem 1rem;background:white}</style></head>
+<body><main><header><p><a href="../#hedging">← Research studies / Study 01</a> · <a href="../../sandbox/">Risk sandbox</a></p>
+<p class="tag">Study 01 extension · synthetic USD case</p><h1>Jump-CIR &amp; Recovery Locks</h1>
+<p class="lede">Spreads can jump before a credit event. A recovery hedge can help at default, but only if it settles on the right recovery.</p>
+<nav aria-label="Study files"><a class="button" href="jump-cir-recovery-lock-source.zip">Download code and results</a><a class="button" href="https://github.com/vsoet/credit-derivatives-pricing-risk/tree/main/research/jump-recovery">Read the report on GitHub</a><a class="button" href="SHA256SUMS.txt">Download checksum</a></nav>
+</header>
+<section aria-labelledby="results"><p class="tag">What changed</p><h2 id="results">Two different risks</h2>
+<div class="grid">
+<article><strong class="value">482</strong><span class="label">spread jumps before default across 1,000 ordinary Jump-CIR paths</span></article>
+<article><strong class="value">$171,948</strong><span class="label">95th-percentile default gap without a recovery lock in the 25%-vs-40% stress</span></article>
+<article><strong class="value">$21,799</strong><span class="label">same stress with the matching recovery swap and resized CDS</span></article>
+</div>
+<p>The jump model adds exponentially sized Poisson jumps to the reference hazard rate. Recovery at actual default by year five has a Beta(2,3) marginal in the model, and expected recovery falls as default intensity rises. A same-index swap receives fixed and pays the note's realized recovery, removing that recovery draw from the combined default cash flow. The rest of the gap remains.</p>
+<p>On the original Study 01 paths, applying an illustrative 40% lock to the same 25% recovery restores the equal-recovery gap: $167,634 becomes $20,058. This is a cash-flow reconciliation before swap pricing and costs, not a traded outcome.</p>
+</section>
+<section aria-labelledby="basis"><p class="tag">A lock is only as good as its settlement index</p><h2 id="basis">Stochastic recovery and basis</h2>
+<div class="scroll" role="region" tabindex="0" aria-label="Forced-default gap results"><table>
+<caption>95th-percentile absolute default gap, on 1,000 forced Jump-CIR defaults with stochastic recovery</caption>
+<thead><tr><th scope="col">Hedge</th><th scope="col">Gap (USD)</th></tr></thead><tbody><tr><th scope="row">Weekly fixed-payout CDS + IRS</th><td>$397,308</td></tr><tr><th scope="row">Weekly hedge + same-index recovery swap</th><td>$21,799</td></tr><tr><th scope="row">Weekly hedge + recovery swap with basis</th><td>$470,511</td></tr><tr><th scope="row">Weekly vanilla auction-linked CDS + IRS</th><td>$26,575</td></tr></tbody></table></div>
+<p>When the swap uses a distinct recovery print on half of the paths, it does not protect the tail. A vanilla auction-linked CDS can offset much of the recovery exposure itself when the note and CDS settle on the same recovery. The forced defaults are stress scenarios, not forecasts or unconditional P&amp;L.</p>
+</section>
+<section aria-labelledby="run"><p class="tag">Reproduce the study</p><h2 id="run">Code, reports and path data</h2>
+<p>Unzip the download and run the commands from <code>credit-research/jump-recovery</code>. The archive includes the original public Study 01 forced-default ledger needed for the reconciliation.</p>
+<pre><code>python -m pip install -r requirements.txt
+python -B jcir_recovery.py --out replay-check --paths 1000
+python -B -m unittest -v
+python -B legacy_control.py</code></pre>
+<p class="scope">Synthetic research only. The nine checks cover the CIR limit, jump transform, recovery marginal, swap cancellation, default timing and basis residual. The earlier CIR study, browser sandbox and V2 toolkit are unchanged.</p></section><footer>Academic portfolio research; no market data, trading orders or executable quote claims.</footer>
+</main></body></html>

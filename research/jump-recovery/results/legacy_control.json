@@ -1,0 +1,8 @@
+{
+  "paths": 1000,
+  "source_sha256": "ae3604f06ee96db17bd680abe72c7829573a9e85dc1c3105eae0ce755960b2b0",
+  "original_25_vs_40_p95_usd": 167633.6851265264,
+  "illustrative_matched_40_lock_p95_usd": 20057.73547685133,
+  "base_equal_recovery_p95_usd": 20057.73547685132,
+  "max_reconciliation_error_usd": 1.4551915228366852e-11
+}
