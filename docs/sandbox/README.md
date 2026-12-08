@@ -10,3 +10,11 @@ The static GitHub Pages sandbox performs actual client-side computations. It doe
 From the repository root, run `node tests/sandbox.test.cjs`. The test uses the existing V1 fixture and a synthetic Python high-order reference in `tests/sandbox-basket-oracle.json`. The latter was regenerated independently with the research Python count recursion, 192 Gauss-Hermite nodes and 18 nodes per scale panel, rather than treating the coarser published table as exact. It also records the prior saved count law for comparison.
 
 The browser files are here under `docs/sandbox/`. A local static server can serve `docs/`, or use the live Sandbox tab. No production authorization, credit data, or open-source license is implied.
+
+## Recovery-lock overlay and saved replay
+
+The recovery-lock calculator links to the existing shocked book and keeps its hedge fixed. For note notional N, swap notional M, curve recovery R, note recovery Rn, settlement index Rs and strike K, default P&L before the lock is the curve default P&L plus N(Rn − R). The illustrative lock adds M(K − Rs), assuming zero pre-default swap mark and no costs. If the curve is invalid, the payoff remains available as settlement cash but the app suppresses total default P&L. Nothing here values the recovery swap or estimates an executable trade.
+
+The Jump-CIR display steps through three selected, precomputed paths from the published companion study. It is not a new live simulation. The data include sampled daily marks (every four model days), exact simulated jump times/states, observed same-time hedge mark changes, and a terminal default marker if applicable. The model-implied running coupon comes from pricing the remaining fixed-payout CDS on either side of the jump. Replay is deliberately independent of all live controls.
+
+From the repository root, run `node tests/sandbox-recovery.test.cjs` to verify settlement identities and replay provenance against the public ledger. To regenerate the replay, install the dependencies in `research/jump-recovery/requirements.txt` and run `python -B tests/export_jump_replay.py`.

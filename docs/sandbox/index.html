@@ -2,13 +2,13 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="An in-browser synthetic CDS, CLN, hedge and copula risk engine.">
 <title>Credit Risk Sandbox | Credit Derivatives Pricing &amp; Risk</title>
-<link rel="stylesheet" href="sandbox.css"><script src="engine.js" defer></script><script src="app.js" defer></script></head>
+<link rel="stylesheet" href="sandbox.css"><script src="engine.js" defer></script><script src="app.js" defer></script><script src="replay.js" defer></script></head>
 <body><main><header>
 <nav aria-label="Project pages"><a href="../">Project overview</a><a href="../v2/">V2 toolkit</a><a href="../research/">Research studies</a><span aria-current="page">Sandbox</span></nav>
 <p class="kicker">Credit Derivatives Pricing &amp; Risk <span class="pill">Synthetic · runs in your browser</span></p>
 <h1>Credit Risk Sandbox</h1>
 <p class="lede">Build a CDS curve from live inputs, shock a CLN hedge, and see how the same default probabilities produce different tranche losses.</p>
-<nav aria-label="Sandbox sections"><a href="#curve">01 Curve &amp; hedge</a><a href="#basket">02 Basket &amp; tranches</a><a href="#methods">Model notes</a></nav></header>
+<nav aria-label="Sandbox sections"><a href="#curve">01 Curve &amp; hedge</a><a href="#basket">02 Basket &amp; tranches</a><a href="#recovery-lock">03 Recovery lock</a><a href="#jump-replay">04 Jump-CIR replay</a><a href="#methods">Model notes</a></nav></header>
 <noscript>This sandbox needs JavaScript to calculate. The <a href="../research/">research studies</a> have static results.</noscript>
 <section id="curve"><p class="kicker">01 · Single-name credit</p><h2>Curve, shocks and hedge</h2>
 <div class="layout">
@@ -57,10 +57,46 @@
 <svg id="heat" viewBox="0 0 580 360" role="img" aria-label="Expected tranche loss by attachment and detachment"></svg>
 <div class="heat-key"><span>0% ETL</span><span class="gradient"></span><span>100% ETL</span></div></div>
 </div></div></section>
+<section id="recovery-lock"><p class="kicker">03 · Recovery mismatch</p><h2>Recovery-lock calculator</h2>
+<p class="lede">Change actual note recovery and the swap’s settlement recovery separately. The CDS payout recovery comes from the curve panel; the hedge isn’t resized on default.</p>
+<div class="layout"><div class="panel controls">
+<div class="panelhead"><h3>Settlement inputs</h3><button type="button" id="lock-reset">Reset 25% / 40%</button></div>
+<div id="lock-controls"></div>
+<div class="controls-row"><button type="button" id="lock-match">Match swap to note</button><button type="button" id="lock-mismatch">Set swap index to 40%</button></div>
+<p class="note">Study preset: USD 1m note, 25% note recovery, 40% swap strike and USD 1m swap notional. A 25% swap settlement pays $150,000; a 40% settlement pays zero.</p>
+</div><div class="outputs">
+<p class="status" role="status" id="lock-status"></p>
+<div class="tiles">
+<article><span>Note recovery change vs. curve assumption</span><strong id="lock-note">—</strong></article>
+<article><span>Recovery swap cash payoff</span><strong id="lock-pay">—</strong></article>
+<article><span>Net recovery change vs. curve assumption</span><strong id="lock-basis">—</strong></article>
+<article><span>Default P&amp;L, no recovery swap</span><strong id="lock-plain">—</strong></article>
+<article><span>Default P&amp;L, with recovery swap</span><strong id="lock-hedged">—</strong></article>
+<article><span>Default P&amp;L at curve recovery</span><strong id="lock-baseline">—</strong></article>
+</div><p class="note">Settlement-only overlay. Default P&amp;L is measured from the live shocked note/CDS marks at valuation time, assuming zero swap pre-default mark and excluding valuation, fees, counterparty risk, and later coupon accrual. The basket inputs are unaffected.</p></div></div></section>
+<section id="jump-replay"><p class="kicker">04 · Replay, not a live simulation</p><h2>Jump-CIR before default</h2>
+<p class="lede">Step through saved spread jumps from the published 1,000-path run. These are selected examples, not estimates of average performance.</p>
+<div class="panel chart">
+<div class="controls-row replay-controls">
+<label class="choice">Saved path<select id="replay-path" disabled><option>Loading…</option></select></label>
+<label class="choice">Jump event<select id="replay-event" disabled><option>Loading…</option></select></label>
+<button type="button" id="replay-prev" disabled>Previous jump</button><button type="button" id="replay-next" disabled>Next jump</button>
+</div>
+<p class="status" role="status" id="replay-status">Loading verified paths…</p>
+<svg id="replay-chart" viewBox="0 0 580 250" role="img" aria-label="Saved Jump-CIR path and selected pre-default jump"></svg>
+</div>
+<div class="tiles">
+<article><span>Reference intensity before → after</span><strong id="replay-intensity">—</strong></article>
+<article><span>Model-implied CDS running coupon</span><strong id="replay-spread">—</strong><small>Before → after, on remaining fixed-payout CDS</small></article>
+<article><span>Weekly fixed-payout hedge mark change</span><strong id="replay-fixed">—</strong></article>
+<article><span>Weekly matched-lock hedge mark change</span><strong id="replay-locked">—</strong></article>
+</div>
+<p class="note">Values show the immediate mark change at a jump with time, rates and each strategy’s holdings frozen. They are not default cash flows. The replay always uses the saved scenario, not the live curve or recovery sliders. See <a href="../research/jump-recovery/">the Jump-CIR study and source</a>.</p>
+</section>
 <section id="methods"><h2>What the engine assumes</h2>
 <div class="method-grid">
 <article class="panel"><h3>Single name</h3><p>Piecewise-constant risk-neutral hazard, 3% flat discounting, 5Y quarterly CDS and CLN, immediate reference default settlement, accrued CDS premium and no CLN coupon accrued at default. Notional is USD 1m. The original note coupon and CDS contractual premium are fixed as the shocks move; the original hedge is not rebalanced. Jump-to-default is from the shocked live mark to an immediate settlement at valuation time, before any coupon accrual.</p></article>
 <article class="panel"><h3>Basket</h3><p>Five-year terminal loss via conditional default-count recursion and quadrature. Student-t uses a shared scale and the same marginal probabilities as Gaussian. ETL is normalized by tranche width and is not a tranche spread, annual P&amp;L, or forecast. The probability-mass check preserves expected default count.</p></article>
-</div><p class="note">Synthetic research only. This sandbox does not model CDS dealer CVA, CLN issuer credit, liquidity, or execution. For those caveats and the original tests, see the <a href="../research/">research studies</a> and <a href="./engine.js">browser pricing source</a>.</p></section>
+</div><p class="note">Synthetic research only. The live calculators do not value the recovery swap or model CDS dealer CVA, CLN issuer credit, liquidity, or execution. For those caveats and the original tests, see the <a href="../research/">research studies</a> and <a href="./engine.js">browser pricing source</a>.</p></section>
 <footer>Academic portfolio research · no market feed, orders or data collection.</footer>
 </main></body></html>

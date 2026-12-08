@@ -188,5 +188,10 @@
     if(a<0||d>1||d<=a)throw new Error('Detachment must exceed attachment.');
     return q.reduce((v,p,k)=>v+p*Math.min(1,Math.max(0,((1-R)*k/10-a)/(d-a))),0);
   }
-  g.RiskEngine={T,rate,N,quotes,pd5,legs,bootstrap,stressQuotes,priceBook,normal,student,pmf,etl};
+  function recoveryLock(note,reference,index,strike,share,baseGap=null){
+    if([note,reference,index,strike].some(x=>!Number.isFinite(x)||x<0||x>1)||!Number.isFinite(share)||share<0||share>2||(baseGap!==null&&!Number.isFinite(baseGap))) throw new Error("Invalid settlement inputs.");
+    const noteChange=N*(note-reference), payoff=N*share*(strike-index);
+    return {noteChange,payoff,residual:noteChange+payoff,plain:baseGap===null?null:baseGap+noteChange,hedged:baseGap===null?null:baseGap+noteChange+payoff};
+  }
+  g.RiskEngine={T,rate,N,recoveryLock,quotes,pd5,legs,bootstrap,stressQuotes,priceBook,normal,student,pmf,etl};
 })(globalThis);

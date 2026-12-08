@@ -54,6 +54,13 @@
     for(const id of ['rho','df','attach','detach'])set(id,defaults[id]);
     el('marginals').value='research';el('heat-model').value='student';schedule();
   });
+  control('lock-controls','note-rec','Actual note recovery (%)',0,100,1,25);
+  control('lock-controls','swap-rec','Swap settlement recovery (%)',0,100,1,25);
+  control('lock-controls','strike-rec','Swap fixed recovery strike (%)',0,100,1,40);
+  control('lock-controls','lock-size','Swap notional (% of note)',0,200,1,100);
+  el('lock-reset').addEventListener('click',()=>{for(const id of ['note-rec','swap-rec','strike-rec','lock-size'])set(id,defaults[id]);schedule();});
+  el('lock-match').addEventListener('click',()=>{if(Number.isFinite(state['note-rec']))set('swap-rec',state['note-rec']);schedule();});
+  el('lock-mismatch').addEventListener('click',()=>{set('swap-rec',40);schedule();});
   el('marginals').addEventListener('change',schedule);
   el('heat-model').addEventListener('change',schedule);
   function clear(ids){for(const id of ids)el(id).replaceChildren();}
@@ -188,9 +195,18 @@
     lossPlot(dist,R,a,b);heatPlot(dist,R,a,b);
     table('loss-rows',dist.g.map((p,i)=>[i,pct((1-R)*i/10),pct(p,5),pct(dist.t[i],5)]));
   }
+  function lock(){
+    const ids=['lock-note','lock-pay','lock-basis','lock-plain','lock-hedged','lock-baseline'];
+    try{
+      const v=E.recoveryLock(state['note-rec']/100,state.recovery/100,state['swap-rec']/100,state['strike-rec']/100,state['lock-size']/100,book?.bookDefault??null);
+      [v.noteChange,v.payoff,v.residual,v.plain,v.hedged,book?.bookDefault].forEach((x,j)=>put(ids[j],usd(Number.isFinite(x)&&Math.abs(x)<1e-7?0:x)));
+      const source='CDS payout recovery from the curve panel: '+pct(state.recovery/100,0)+'. ';
+      status('lock-status',source+(v.plain===null?'Settlement cash only. A valid shocked curve and base hedge are needed for total default P&L.':'The original CDS hedge and shocked marks are held fixed.'),false);
+    }catch(e){ids.forEach(id=>put(id,'—'));status('lock-status','Enter recoveries from 0% to 100% and a swap notional from 0% to 200%. Curve recovery must also be valid.',true);}
+  }
   function schedule(){
     if(frame)return;
-    frame=requestAnimationFrame(()=>{frame=0;curve();basket();});
+    frame=requestAnimationFrame(()=>{frame=0;curve();basket();lock();});
   }
   schedule();
 })();
