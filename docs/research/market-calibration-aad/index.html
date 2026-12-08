@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="March 2023 bank CDS calibration with public sources, and a measured JAX adjoint-versus-bumps benchmark on synthetic credit instruments.">
+<title>Public Market Evidence &amp; Adjoint Greeks | Credit Derivatives</title>
+<style>
+:root{color-scheme:light;--ink:#14282a;--muted:#496365;--line:#cedbd8;--paper:#f6f8f3;--white:#fff;--accent:#005f51;--light:#dcf0e8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 system-ui,sans-serif}
+main{width:min(70rem,calc(100% - 2rem));margin:auto;padding:clamp(2rem,8vw,6rem) 0 3rem}
+a{color:var(--accent);text-underline-offset:.2em}a:focus-visible{outline:3px solid #ac5804;outline-offset:4px}
+header{padding-bottom:2rem;border-bottom:1px solid var(--line)}.tag{color:var(--accent);font:700 .78rem/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em}
+h1,h2{font-family:Georgia,serif;line-height:1.08;font-weight:normal}h1{font-size:clamp(2.7rem,7.4vw,5.6rem);letter-spacing:-.055em;max-width:13ch;margin:.22em 0}h2{font-size:clamp(1.8rem,4.5vw,3rem);margin:.25em 0 .6em}h3{font-size:1rem;margin:0 0 .3rem}p{max-width:69ch}.lede{color:var(--muted);font-size:1.13rem}
+nav{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem}.button{display:inline-block;padding:.6rem .85rem;border:1px solid var(--accent);border-radius:.35rem;font-weight:650;text-decoration:none}.button:first-child{background:var(--accent);color:white}
+section{margin-top:2.6rem}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}.grid article{padding:1rem;background:white;border:1px solid var(--line);border-radius:.45rem}.value{display:block;font-size:clamp(1.55rem,3.6vw,2.45rem);line-height:1.15;font-weight:650;font-variant-numeric:tabular-nums;color:var(--accent)}.label,.note,footer{color:var(--muted)}.label{font-size:.91rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:white}th,td{padding:.65rem;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}thead{background:var(--light)}caption{text-align:left;margin-bottom:.5rem;color:var(--muted)}
+ol{padding-left:1.35rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2.7rem}li{padding-left:.2rem}li::marker{color:var(--accent);font-weight:700}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.92rem}
+@media(max-width:650px){.grid,ol{grid-template-columns:1fr}th,td{padding:.5rem .45rem}.value{font-size:1.85rem}}
+
+h1{max-width:18ch}.scroll{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:.4rem}.scroll table{min-width:31rem}
+.scope{background:var(--white);padding:1rem;border-left:.22rem solid var(--accent)}.scope p{margin:.3rem 0}
+</style>
+</head>
+<body><main>
+<header>
+<p><a href="../">Advanced research</a> &middot; <a href="../../">Original project</a></p>
+<p class="tag">Historical evidence &middot; Synthetic performance study</p>
+<h1>Market calibration and adjoint Greeks</h1>
+<p class="lede">Two questions: what can public quotes tell us about the March 2023 banking stress, and how much faster is an adjoint for the same credit risk calculation?</p>
+<nav aria-label="Sections"><a class="button" href="#market-calibration">March 2023 calibration</a><a class="button" href="#adjoint-greeks">Adjoint benchmark</a></nav>
+</header>
+<section id="market-calibration" aria-labelledby="market-title">
+<p class="tag">March 2023 &middot; Real public observations</p>
+<h2 id="market-title">Bank CDS widened; the quotes do not identify a curve</h2>
+<p>The <a href="https://www.federalreserve.gov/publications/2024-november-supervision-and-regulation-report-accessible-version.htm">Federal Reserve's Figure 11</a> reports the five-year CDS spread averaged over available observations for eight large US banks. Across 23 March business days, an equivalent flat-hazard model using 40% assumed recovery and the Fed's <a href="https://www.federalreserve.gov/data/nominal-yield-curve.htm">Treasury zero curve</a> as a discounting proxy produced the following changes:</p>
+<div class="grid">
+<article><strong class="value">71.31 &rarr; 112.40</strong><span class="label">Average 5Y bank CDS spread, bp, March 8 to March 24</span></article>
+<article><strong class="value">1.18% &rarr; 1.87%</strong><span class="label">Equivalent annual risk-neutral hazard</span></article>
+<article><strong class="value">5.74% &rarr; 8.90%</strong><span class="label">Representative 5Y risk-neutral default probability</span></article>
+</div>
+<h3>What the calibration does</h3>
+<p>At each date, solve for the flat hazard that equates quarterly premium, accrued premium on default, and immediate protection PV. Discount factors are log-linearly interpolated. The output describes a representative contract, not the default probability of any one bank. A separate sensitivity uses the prior available <a href="https://www.newyorkfed.org/markets/reference-rates/sofr">overnight SOFR</a> fixing as a flat-rate proxy; neither proxy is an OIS curve.</p>
+<p>The <a href="https://www.sec.gov/Archives/edgar/data/1423689/000142368923000041/agnc-20230331.htm">AGNC quarterly filing</a> reports one CDX IG observation: <strong>76 bp on March 31</strong>. Treating it illustratively as a five-year par spread gives a 1.26% flat hazard under the same recovery and Treasury proxy. This is not a verified daily or multi-tenor CDX series.</p>
+<h3>Two fits to the same spread</h3>
+<p>Two positive, piecewise-flat hazard shapes both price 112.40 bp at five years, yet imply <strong>1.85% vs. 5.44%</strong> default probability by year two. An untranched index mark also does not identify default dependence: identical marginal curves can imply very different senior-tranche expected losses.</p>
+<aside class="scope" aria-label="Data limits"><p><strong>Not calibrated:</strong> Historical SOFR OIS discount factors and a matched CDX/iTraxx index and tranche panel were not verified, so no daily index hazard term structure or empirical base-correlation skew is reported. No raw market data are redistributed. Nine tests and a byte-identical cached replay verified the public-input pipeline.</p></aside>
+<p>Related: <a href="../tranche-inverse/">Synthetic tranche inverse study</a>.</p>
+</section>
+<section id="adjoint-greeks" aria-labelledby="aad-title">
+<p class="tag">JAX float64 &middot; CPU benchmark on synthetic inputs</p>
+<h2 id="aad-title">41 buckets in 105 ms, 22.1&times; faster than batched bumps</h2>
+<p>The prototype computes the full Jacobian for a fixed-coupon CLN, buyer-side CDS, and positive unilateral Gaussian CVA charge. The buckets are reference CDS par quotes, discount-forward segments, and the dealer hazard. Each bump recalibrates the credit curve. The rate sensitivities are to forwards, not to SOFR OIS par quotes.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Adjoint benchmark latency">
+<table><caption>Median of five warm runs. Times in ms; both bump methods use the same compiled pricer and sampled times.</caption>
+<thead><tr><th scope="col">Buckets / draws</th><th scope="col">Adjoint</th><th scope="col">Serial bumps</th><th scope="col">Batched bumps</th><th scope="col">Speedup vs. batched</th></tr></thead>
+<tbody>
+<tr><th scope="row">9 / 1,600</th><td>148.88</td><td>868.27</td><td>936.96</td><td>6.29&times;</td></tr>
+<tr><th scope="row">41 / 800</th><td>104.60</td><td>2,885.47</td><td>2,316.51</td><td>22.15&times;</td></tr>
+<tr><th scope="row">81 / 800</th><td>124.60</td><td>5,189.75</td><td>4,781.92</td><td>38.38&times;</td></tr>
+</tbody>
+</table></div>
+<p>The primary 41-bucket comparison was <strong>27.58&times;</strong> faster than serial bumps. The 81-input stress case includes structurally zero exposures beyond these five-year contracts; skipping those bumps would narrow the gap. Cold adjoint calls took 4.1&ndash;7.1 seconds. The experiment did not reach 50&times; or establish real-time latency.</p>
+<h3>Differentiate the calibration equations, not the root finder</h3>
+<p>Let F(h,q,r)=0 be the CDS calibration residuals for hazards h, spread quotes q, and discount forwards r. Solve F<sub>h</sub><sup>T</sup>v=&nabla;<sub>h</sub>V for each mark V, then form its market derivatives by subtracting F<sub>q</sub><sup>T</sup>v and F<sub>r</sub><sup>T</sup>v from the direct derivatives. Earlier maturities only depend on earlier hazard buckets, so the adjoint solve is triangular.</p>
+<p>For CVA, conditioning on Gaussian default times avoids differentiating through a moving event indicator. Timing uses central &plusmn;0.1 bp bumps; smaller same-draw &plusmn;0.01 bp bumps agreed with the adjoint within <strong>$1.83 &times; 10<sup>&minus;7</sup> per bp</strong> across the tested buckets. That is a numerical comparison, not sampling uncertainty. Six tests passed; the same-assumptions CVA checkpoint matched independent Study 03 quadrature within $0.22 per $1 million notional.</p>
+<p class="note">Python 3.12.16 &middot; JAX 0.5.3 &middot; NumPy 2.3.5. The experiment is unilateral and does not cover bilateral XVA, CSA, or regulatory CVA. The released pricers and Sandbox are unchanged.</p>
+</section><footer>Academic portfolio research. Not affiliated with UBS. Not investment advice.</footer>
+</main></body></html>
