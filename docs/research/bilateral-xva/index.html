@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A reproducible synthetic credit study comparing close-out netting, collateral, bilateral XVA and margin-period gap risk.">
+<title>Bilateral XVA and CSA margining | Credit Derivatives Research</title>
+<style>
+:root {color-scheme:dark;--bg:#0a1420;--panel:#102236;--line:#30475f;--text:#edf2f8;--muted:#b2c3d4;--mint:#92e8cf;--focus:#ffe297}
+*,*::before,*::after {box-sizing:border-box}
+body {margin:0;background:var(--bg);color:var(--text);font:1rem/1.65 system-ui,sans-serif}
+main {max-width:72rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+nav,.actions {display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+a {color:var(--mint);text-underline-offset:.22em;overflow-wrap:anywhere}
+a:focus-visible,.table-scroll:focus-visible {outline:2px solid var(--focus);outline-offset:4px}
+header {padding:2.25rem 0 1.75rem;border-bottom:1px solid var(--line)}
+h1 {font-size:clamp(2rem,6vw,3.8rem);line-height:1.06;margin:.3rem 0 1rem;letter-spacing:-.035em}
+h2 {font-size:1.6rem;margin:2.3rem 0 .6rem;line-height:1.25}
+p {margin:.65em 0 1em}
+.eyebrow {color:var(--mint);text-transform:uppercase;font-size:.8rem;font-weight:750;letter-spacing:.09em}
+.lede,.caption,footer {color:var(--muted)}
+.actions a {display:inline-block;padding:.5rem .75rem;border:1px solid var(--line);border-radius:.45rem}
+.actions a:first-child {color:var(--bg);background:var(--mint);font-weight:700}
+.cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem;margin:1.3rem 0}
+.card {padding:1rem;border:1px solid var(--line);border-radius:.6rem;background:var(--panel)}
+.card b {display:block;color:var(--mint);font-size:1.85rem;font-variant-numeric:tabular-nums;line-height:1.1;margin-bottom:.3rem}
+.table-scroll {overflow-x:auto;border:1px solid var(--line);border-radius:.5rem;max-width:100%}
+table {width:100%;min-width:49rem;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td {padding:.45rem .75rem;border-bottom:1px solid var(--line)}
+th {background:var(--panel)}
+th:first-child,td:first-child {text-align:left}
+td:not(:first-child),th:not(:first-child) {text-align:right}
+pre {padding:1rem;background:var(--panel);border-radius:.5rem;overflow:auto}
+footer {margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line)}
+li+li {margin-top:.45em}
+</style></head>
+<body><main>
+<nav aria-label="Breadcrumb"><a href="../../">Project home</a><a href="../">Research studies</a><a href="../#cva">Original Study 03</a></nav>
+<header><p class="eyebrow">Study 03 companion · Synthetic USD credit</p>
+<h1>Bilateral XVA and CSA margining</h1>
+<p class="lede">How much credit loss does collateral remove when the dealer and reference name tend to default together, and what does the collateral cost?</p>
+<div class="cards" aria-label="Stress scenario results">
+<div class="card"><b>$645.28</b>Netted CVA, no collateral</div>
+<div class="card"><b>$78.39</b>Netted CVA, daily variation margin and initial margin</div>
+<div class="card"><b>$830.74</b>Modeled initial-margin funding cost</div>
+</div>
+<p class="caption">Present value in dollars per $1 million of CDS protection bought. Latent correlation 0.7, ten-business-day margin window, $25,000 initial margin posted each way.</p>
+<div class="actions">
+<a href="bilateral-xva-source.zip">Download code, report and results</a><a href="scenarios.csv">Download all 30 scenarios</a><a href="SHA256SUMS.txt">Verify downloads</a>
+<a href="https://github.com/vsoet/credit-derivatives-pricing-risk/tree/main/research/bilateral-xva">View source on GitHub</a>
+</div></header>
+<article><p>A synthetic, reproducible USD study from the perspective of the <strong>CLN issuer and protection buyer</strong>. Study 03 itself is unchanged. This is a valuation experiment, not a desk-ready pricing, accounting or regulatory model.</p>
+<h2>Results</h2>
+<p><strong>At ρ = 0.7, netted CDS CVA falls from $645.28 to $78.39 per $1 million (6.45 to 0.78 upfront bp) with daily zero-threshold VM and $25,000 of IM each way.</strong> Across the same paths, the $566.89 CVA reduction has a Monte Carlo standard error of $3.49 (approximately $560.04–$573.74 for a two-sided 95% interval). The residual CVA itself has a standard error of $5.51, and $78.17 of the $78.39 comes from reference default during the margin window. An independent run estimated $79.18. These are simulation estimates, not analytical charges.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="CVA, DVA and funding results by collateral scenario"><table>
+<thead>
+<tr>
+<th>CSA and closeout</th>
+<th style="text-align: right;">CVA at ρ=0 ($)</th>
+<th style="text-align: right;">CVA at ρ=.2 ($)</th>
+<th style="text-align: right;">CVA at ρ=.7 ($)</th>
+<th style="text-align: right;">CDS DVA at ρ=.7 ($)</th>
+<th style="text-align: right;">VM funding at ρ=.7 ($)</th>
+<th style="text-align: right;">IM carry at ρ=.7 ($)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Separate, no collateral, 10d</td>
+<td style="text-align: right;">484.53</td>
+<td style="text-align: right;">535.79</td>
+<td style="text-align: right;">735.87</td>
+<td style="text-align: right;">154.42</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td>Netted, no collateral, 10d</td>
+<td style="text-align: right;">445.43</td>
+<td style="text-align: right;">493.34</td>
+<td style="text-align: right;">645.28</td>
+<td style="text-align: right;">129.29</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td>Netted, threshold VM, 10d</td>
+<td style="text-align: right;">340.13</td>
+<td style="text-align: right;">370.75</td>
+<td style="text-align: right;">485.97</td>
+<td style="text-align: right;">88.26</td>
+<td style="text-align: right;">16.15</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td>Netted, zero-threshold VM, 10d</td>
+<td style="text-align: right;">16.81</td>
+<td style="text-align: right;">22.99</td>
+<td style="text-align: right;">93.08</td>
+<td style="text-align: right;">14.02</td>
+<td style="text-align: right;">33.41</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td>Netted, zero-threshold VM + IM, same-day</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">2.60</td>
+<td style="text-align: right;">4.74</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">33.44</td>
+<td style="text-align: right;">829.67</td>
+</tr>
+<tr>
+<td>Netted, zero-threshold VM + IM, 10d</td>
+<td style="text-align: right;">11.15</td>
+<td style="text-align: right;">15.48</td>
+<td style="text-align: right;">78.39</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">33.41</td>
+<td style="text-align: right;">830.74</td>
+</tr>
+<tr>
+<td>Netted, zero-threshold VM + IM, 20d</td>
+<td style="text-align: right;">26.17</td>
+<td style="text-align: right;">36.28</td>
+<td style="text-align: right;">154.48</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">33.37</td>
+<td style="text-align: right;">831.92</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Wrong-way risk remains under margining.</strong> At fixed marginals the move from ρ=.2 to .7 adds $151.94 of uncollateralized netted CVA but $62.91 with tight VM + IM (59% less sensitivity for this shock). Same-day closeout with the same margin produces $4.74 of stress CVA; 20 days produces $154.48. This comparison isolates the window rather than applying a different discount to the same exposure.</li>
+<li><strong>Legal netting helps independently of the CSA.</strong> At ρ=.7 and ten days, $735.87 gross/unmargined falls to $645.28 when the two CDS are legally netted. The funded note remains outside this netting set. The five-year model marginal PDs are 7.69% reference, 11.75% dealer and 8.61% issuer (analytic inputs); under ρ=.7 the simulated reference–dealer joint PD is 4.30% and the default-indicator correlation is .397.</li>
+<li><strong>Cheaper credit exposure does not imply cheaper hedging.</strong> In stress, zero-threshold VM alone saves $552.20 versus netted/unmargined CVA, with $33.41 of VM funding cost. Adding $25,000 IM saves only a further $14.69 of CVA in this example but adds $830.74 of carry and reduces measured CDS DVA from $14.02 to zero in the sampled paths. Segregating reusable VM leaves credit exposures unchanged in this model but raises the VM funding estimate to $96.20. None of these numbers is a recommendation to waive IM.</li>
+<li><strong>Issuer risk remains outside the CSA.</strong> At ρ=.7 the CLN contributes $44,632.87 of issuer DVA (the investor's modeled loss) and $17,254.65 of incremental funding benefit versus the synthetic treasury baseline. Net funding cost in the tight VM + IM arm is −$16,390.51 including that benefit; CDS VM and IM on their own <strong>cost</strong> $864.15.</li>
+</ul>
+<h2>Book and legal perimeter</h2>
+<ul>
+<li>The desk issues a five-year $1 million CLN and buys $1 million of five-year reference CDS protection. It also sells $550,000 of three-year protection at a 120 bp contractual coupon, so the dealer book has two offsetting trades but is not a perfect hedge. The CDS trades have the same dealer. The CLN investor is a different party: the funded note is never in the CDS CSA or its close-out netting set. Issuer DVA on the note is an economic benefit to the issuer, and an equal pre-tax valuation loss to an otherwise default-free investor under these model conventions. Investor credit risk is not modeled.</li>
+<li>Discounting is flat at 3%; the reference hazard is 1.0% through year 1, 1.5% through year 3 and 2.0% thereafter, matching Study 03. Dealer and issuer hazards are flat 2.5% and 1.8%. Recoveries are 40%. Coupons are quarterly with default accrual. Reference-driven settlements are due at that business day's close; an MPOR is not a separate ordinary settlement lag. The daily clean benchmark gives a CDS par coupon of 94.9647 bp and CLN coupon of 396.0918 bp. The funded CLN price excludes issue proceeds in the book-value column.</li>
+<li>For the issuer-triggered CLN closeout, the unsecured investor claim is the previous close's clean replacement value carried forward to that day, or actual note recovery cash if the reference default already happened that same day. No note CSA, margin period or close-out offset. The desk may still owe on an issuer-default CDS closeout; its own default does not turn a positive CDS asset into DVA.</li>
+</ul>
+<h2>Three default times and market marks</h2>
+<p>Generate Z as a trivariate standard normal with correlation matrix [[1, ρ, .25], [ρ, 1, .30], [.25, .30, 1]]. Set each default time to H⁻¹(−log Φ(−Z)), using the name's own integrated hazard H. This preserves the same marginals under every scenario. The input ρ is a latent normal correlation, not the five-year default-indicator correlation. At year two the public market signal reveals whether 0.75 Z_ref + √(1−0.75²) ε is negative, with independent standard normal ε. In stress, the density of the reference uniform U=Φ(Z_ref) becomes 2 Φ(−0.75 Φ⁻¹(U)/√(1−0.75²)); the calm density is its complement to 2. The code integrates these densities over each default bucket to price future coupon, principal and default cash conditional on reference survival. It does not reveal the latent draw before year two. Clean marks exclude the dealer's and issuer's credit information by design: the dealer/issuer dependence affects exposures at default and not the clean reference pricer. This one-time market repricing is intentionally stylized, not continuous spread risk.</p>
+<h2>Margin, closeout and signs</h2>
+<ol>
+<li>VM is the signed net clean dealer-book mark minus applicable threshold, floored at zero on each side separately. The threshold arm leaves up to $15,000 unsecured on the dealer side and $10,000 on the desk side. Calls settle at each model close; no MTA, disputes, holidays or collateral haircuts. Separate-set scenarios calculate margin and closeout deal by deal. The separate IM control starts with the same total fixed IM but releases the short trade's allocation at its own maturity.</li>
+<li>Bilateral IM is $25,000 each way in the main margin arm, separately segregated. Only the survivor's applicable received collateral offsets its claim (e.g. posted desk IM covers a dealer claim against the desk). Excess is returned at par. Received IM is never reused; there is a separate received-VM reuse sensitivity.</li>
+<li>The first dealer/desk default stops margin calls. Freeze the previous close's collateral and reprice at the closeout date with <strong>10 model business days from the last margin exchange</strong>, counting the event bucket. At closeout, add unpaid contractual coupons and reference settlement during that interval <strong>once</strong>, plus the still-live replacement mark. No new transfers during MPOR. Continuous event times choose the first party; the day grid prices cash. The 0-day control means close on the default day's close (not an instantaneous intraday closeout). If the second party also defaults before closeout, the study uses the first-way estate rule and does not reprice that estate's obligation. The CSV separately reports both defaults within ten model business days while there was a live netting set at the first event.</li>
+<li>In time-zero dollars, let W be clean replacement plus suspended cash and C be signed VM, carried to closeout at the discount rate. CVA = E[LGD_dealer × (W − C − received IM)⁺ × dealer-first indicator]; CDS DVA = E[LGD_issuer × (−W + C − posted IM)⁺ × issuer-first indicator]. IM balances are also carried at the discount rate. The reference-default-window CVA column is a <strong>subset</strong> of total CVA, not an additional adjustment. At maturity, a surviving single-name contract no longer contributes credit exposure.</li>
+<li>First-order, additive funding sensitivity: posted VM costs 60 bp annually above remuneration; reusable received VM earns a 20 bp funding credit; posted IM costs 80 bp; the funded note principal offsets a separate 40 bp treasury spread until the note ends. Positive funding cost reduces desk value. The note principal is funding, not collateral available to net the CDS. IM funding is reported separately (often called MVA). The aggregate column is −CVA + CDS DVA + CLN DVA − VM funding cost − IM carry + note funding benefit. It is not nonlinear, self-financing funding valuation, and the modeled funding and own-default benefits are not independently monetizable.</li>
+</ol>
+<p>Methodology references: <a href="https://www.bis.org/committees/bcbs/basel-framework/standard/cre/50/inforce/2019-12-15/published/2024-07-05">Basel CRE50, definitions of netting set and MPOR</a>, <a href="https://www.bis.org/committees/bcbs/basel-framework/standard/cre/52/inforce/2023-01-01/published/2020-06-05">Basel CRE52, margin period assumptions and exceptions</a>, and <a href="https://arxiv.org/abs/1210.3811">Pallavicini, Perini &amp; Brigo, funding and collateral valuation</a>. The assumed CSA and model clock are illustrative, not a Basel floor calculation, legal netting determination or ISDA closeout implementation. No live marks, real-world backtest, proprietary data or market calibration.</p>
+<h2>Reproduce and audit</h2>
+<p>Tested with Python 3.13, NumPy 2.1.3, SciPy 1.15.3 and one OpenBLAS thread. Set <code>OPENBLAS_NUM_THREADS=1</code> (in PowerShell: <code>$env:OPENBLAS_NUM_THREADS='1'</code>). Then from this directory:</p>
+<pre><code class="language-text">python -m pip install -r requirements.txt
+python -B -m unittest -v
+python -B xva.py
+python -B xva.py --seed 90383 --out independent
+python -B xva.py --out replay
+python -B check_replicates.py
+</code></pre>
+<p>The frozen outputs use 500,000 independent path draws per correlation, reused across margin scenarios and correlation values. The second seed re-runs all 30 cells. Replay matched both original files byte for byte on the tested environment. Across the documented CVA/DVA/funding/paired-savings metrics, the largest seed-to-seed difference was 2.26 combined Monte Carlo standard errors; those diagnostics are not simultaneous confidence bounds. Ten tests check timing and cash accounting, conditional marks, legal netting and funding identities, marginals, and the clean CDS coupon against independent continuous integration to within 0.01 bp. Results use upfront dollars unless labeled bp; one upfront bp per $1 million is $100. CSV columns ending in <code>_se_usd</code> contain Monte Carlo standard errors. <code>paired_cva_saved</code> uses the same paths and netted unmargined 10-day benchmark at each ρ.</p></article>
+<footer>Synthetic research only. This is an extension to, not a replacement for, <a href="../#cva">the original protection-seller CVA study</a>.</footer>
+</main></body></html>
