@@ -18,6 +18,10 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;back
 ol{padding-left:1.35rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2.7rem}li{padding-left:.2rem}li::marker{color:var(--accent);font-weight:700}
 footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.92rem}
 @media(max-width:650px){.grid,ol{grid-template-columns:1fr}th,td{padding:.5rem .45rem}.value{font-size:1.85rem}}
+.sandbox-callout{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem 1rem;margin-top:.9rem;padding:.8rem 1rem;background:var(--light);border:1px solid var(--line);border-left:.25rem solid var(--accent);border-radius:.35rem}
+.sandbox-callout p{margin:0;max-width:none}
+.sandbox-callout a{display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .65rem;border:1px solid var(--accent);border-radius:.35rem;background:var(--white);font-weight:700;text-decoration:none}
+.sandbox-callout a:hover{background:var(--accent);color:var(--white)}
 </style>
 </head>
 <body>
@@ -48,6 +52,10 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 <tr><th scope="row">+100 bp rates, curve refit</th><td>−43,992.75</td><td>−43,992.75</td></tr>
 <tr><th scope="row">Mid-quarter default jump</th><td>−604,511.27</td><td>−7.27</td></tr>
 <tr><th scope="row">Immediate default</th><td>−600,000.00</td><td>+4,943.62</td></tr></tbody></table>
+<aside class="sandbox-callout" aria-label="Interactive Risk Sandbox">
+<p>Stress your own CDS curves, recovery rates, or tranche correlations in the browser.</p>
+<a href="sandbox/">Launch the Interactive Risk Sandbox <span aria-hidden="true">→</span></a>
+</aside>
 <p><a href="https://github.com/vsoet/credit-derivatives-pricing-risk/blob/main/results/step_6_scenarios.csv">See parallel and curve scenarios</a> · <a href="https://github.com/vsoet/credit-derivatives-pricing-risk/blob/main/FINAL_EVALUATION.md">Read the final evaluation and expanded stresses</a></p>
 </section>
 <section aria-labelledby="milestones">
