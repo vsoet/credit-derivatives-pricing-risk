@@ -1,0 +1,2 @@
+cb599069544dfeb7a143df2a191d0b9ef4bd02d5bb923f618e706bac0722dd03  credit-research-toolkit-v2-source.zip
+d860ee87e364ff3ac537ed1ae74ce4f3b9788ceabefff53146952c77b1cbdd5e  credit_research_toolkit-0.2.0-py3-none-any.whl

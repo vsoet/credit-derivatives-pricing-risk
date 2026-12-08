@@ -1,0 +1,422 @@
+{
+  "scope": "Frozen synthetic book, no vendor data or commercial performance claim.",
+  "as_of_utc": "2026-12-20T12:00:00+00:00",
+  "quote_snapshot": {
+    "as_of_utc": "2026-12-20T12:00:00+00:00",
+    "max_age_hours": 4.0,
+    "input_sha256": "c50eea5c91c4b8785db840f390ef1bf97ed9a14487f5b8dc799739644c57f856",
+    "row_count": 15,
+    "accepted": [
+      {
+        "as_of": "2026-12-20T10:00:00+00:00",
+        "reference": "Aster",
+        "currency": "USD",
+        "seniority": "SENIOR",
+        "maturity": "2027-12-20",
+        "quote_type": "PAR_SPREAD_BP",
+        "convention": "SYNTH_USD_QTR",
+        "bid": 59.002871449,
+        "ask": 63.002871449,
+        "recovery": 0.4,
+        "source": "independent_synthetic_quadrature",
+        "quality": "synthetic",
+        "mid": 61.002871449,
+        "half_width": 2.0,
+        "line": 2
+      },
+      {
+        "as_of": "2026-12-20T10:00:00+00:00",
+        "reference": "Aster",
+        "currency": "USD",
+        "seniority": "SENIOR",
+        "maturity": "2028-12-20",
+        "quote_type": "PAR_SPREAD_BP",
+        "convention": "SYNTH_USD_QTR",
+        "bid": 71.859897464,
+        "ask": 76.859897464,
+        "recovery": 0.4,
+        "source": "independent_synthetic_quadrature",
+        "quality": "synthetic",
+        "mid": 74.359897464,
+        "half_width": 2.5,
+        "line": 3
+      },
+      {
+        "as_of": "2026-12-20T10:00:00+00:00",
+        "reference": "Aster",
+        "currency": "USD",
+        "seniority": "SENIOR",
+        "maturity": "2029-12-20",
+        "quote_type": "PAR_SPREAD_BP",
+        "convention": "SYNTH_USD_QTR",
+        "bid": 79.062540928,
+        "ask": 83.062540928,
+        "recovery": 0.4,
+        "source": "independent_synthetic_quadrature",
+        "quality": "synthetic",
+        "mid": 81.062540928,
+        "half_width": 2.0,
+        "line": 4
+      },
+      {
+        "as_of": "2026-12-20T10:00:00+00:00",
+        "reference": "Aster",
+        "currency": "USD",
+        "seniority": "SENIOR",
+        "maturity": "2030-12-20",
+        "quote_type": "PAR_SPREAD_BP",
+        "convention": "SYNTH_USD_QTR",
+        "bid": 114.812271217,
+        "ask": 119.812271217,
+        "recovery": 0.4,
+        "source": "independent_synthetic_quadrature",
+        "quality": "synthetic",
+        "mid": 117.312271217,
+        "half_width": 2.5,
+        "line": 5
+      },
+      {
+        "as_of": "2026-12-20T10:00:00+00:00",
+        "reference": "Aster",
+        "currency": "USD",
+        "seniority": "SENIOR",
+        "maturity": "2031-12-20",
+        "quote_type": "PAR_SPREAD_BP",
+        "convention": "SYNTH_USD_QTR",
+        "bid": 91.139986407,
+        "ask": 97.139986407,
+        "recovery": 0.4,
+        "source": "independent_synthetic_quadrature",
+        "quality": "synthetic",
+        "mid": 94.139986407,
+        "half_width": 3.0,
+        "line": 6
+      },
+      {
+        "as_of": "2026-12-20T10:00:00+00:00",
+        "reference": "Aster",
+        "currency": "USD",
+        "seniority": "SENIOR",
+        "maturity": "2032-12-20",
+        "quote_type": "PAR_SPREAD_BP",
+        "convention": "SYNTH_USD_QTR",
+        "bid": 100.538641887,
+        "ask": 107.538641887,
+        "recovery": 0.4,
+        "source": "independent_synthetic_quadrature",
+        "quality": "synthetic",
+        "mid": 104.038641887,
+        "half_width": 3.5,
+        "line": 7
+      },
+      {
+        "as_of": "2026-12-20T10:00:00+00:00",
+        "reference": "Aster",
+        "currency": "USD",
+        "seniority": "SENIOR",
+        "maturity": "2033-12-20",
+        "quote_type": "PAR_SPREAD_BP",
+        "convention": "SYNTH_USD_QTR",
+        "bid": 103.254307518,
+        "ask": 111.254307518,
+        "recovery": 0.4,
+        "source": "independent_synthetic_quadrature",
+        "quality": "synthetic",
+        "mid": 107.254307518,
+        "half_width": 4.0,
+        "line": 8
+      },
+      {
+        "as_of": "2026-12-20T10:00:00+00:00",
+        "reference": "Birch",
+        "currency": "USD",
+        "seniority": "SENIOR",
+        "maturity": "2027-12-20",
+        "quote_type": "PAR_SPREAD_BP",
+        "convention": "SYNTH_USD_QTR",
+        "bid": 154.832292271,
+        "ask": 158.832292271,
+        "recovery": 0.25,
+        "source": "independent_synthetic_quadrature",
+        "quality": "synthetic",
+        "mid": 156.832292271,
+        "half_width": 2.0,
+        "line": 9
+      },
+      {
+        "as_of": "2026-12-20T10:00:00+00:00",
+        "reference": "Birch",
+        "currency": "USD",
+        "seniority": "SENIOR",
+        "maturity": "2028-12-20",
+        "quote_type": "PAR_SPREAD_BP",
+        "convention": "SYNTH_USD_QTR",
+        "bid": 142.554447303,
+        "ask": 147.554447303,
+        "recovery": 0.25,
+        "source": "independent_synthetic_quadrature",
+        "quality": "synthetic",
+        "mid": 145.054447303,
+        "half_width": 2.5,
+        "line": 10
+      },
+      {
+        "as_of": "2026-12-20T10:00:00+00:00",
+        "reference": "Birch",
+        "currency": "USD",
+        "seniority": "SENIOR",
+        "maturity": "2029-12-20",
+        "quote_type": "PAR_SPREAD_BP",
+        "convention": "SYNTH_USD_QTR",
+        "bid": 186.765388462,
+        "ask": 190.765388462,
+        "recovery": 0.25,
+        "source": "independent_synthetic_quadrature",
+        "quality": "synthetic",
+        "mid": 188.765388462,
+        "half_width": 2.0,
+        "line": 11
+      },
+      {
+        "as_of": "2026-12-20T10:00:00+00:00",
+        "reference": "Birch",
+        "currency": "USD",
+        "seniority": "SENIOR",
+        "maturity": "2030-12-20",
+        "quote_type": "PAR_SPREAD_BP",
+        "convention": "SYNTH_USD_QTR",
+        "bid": 200.745849837,
+        "ask": 205.745849837,
+        "recovery": 0.25,
+        "source": "independent_synthetic_quadrature",
+        "quality": "synthetic",
+        "mid": 203.245849837,
+        "half_width": 2.5,
+        "line": 12
+      },
+      {
+        "as_of": "2026-12-20T10:00:00+00:00",
+        "reference": "Birch",
+        "currency": "USD",
+        "seniority": "SENIOR",
+        "maturity": "2031-12-20",
+        "quote_type": "PAR_SPREAD_BP",
+        "convention": "SYNTH_USD_QTR",
+        "bid": 212.666614276,
+        "ask": 218.666614276,
+        "recovery": 0.25,
+        "source": "independent_synthetic_quadrature",
+        "quality": "synthetic",
+        "mid": 215.666614276,
+        "half_width": 3.0,
+        "line": 13
+      },
+      {
+        "as_of": "2026-12-20T10:00:00+00:00",
+        "reference": "Birch",
+        "currency": "USD",
+        "seniority": "SENIOR",
+        "maturity": "2032-12-20",
+        "quote_type": "PAR_SPREAD_BP",
+        "convention": "SYNTH_USD_QTR",
+        "bid": 223.9433622,
+        "ask": 230.9433622,
+        "recovery": 0.25,
+        "source": "independent_synthetic_quadrature",
+        "quality": "synthetic",
+        "mid": 227.4433622,
+        "half_width": 3.5,
+        "line": 14
+      },
+      {
+        "as_of": "2026-12-20T10:00:00+00:00",
+        "reference": "Birch",
+        "currency": "USD",
+        "seniority": "SENIOR",
+        "maturity": "2033-12-20",
+        "quote_type": "PAR_SPREAD_BP",
+        "convention": "SYNTH_USD_QTR",
+        "bid": 237.206812073,
+        "ask": 245.206812073,
+        "recovery": 0.25,
+        "source": "independent_synthetic_quadrature",
+        "quality": "synthetic",
+        "mid": 241.206812073,
+        "half_width": 4.0,
+        "line": 15
+      }
+    ],
+    "rejected": [
+      {
+        "line": 16,
+        "reason": "future_timestamp"
+      }
+    ],
+    "reason_counts": {
+      "future_timestamp": 1
+    }
+  },
+  "deterministic_input_noise_bp": {
+    "Aster": [
+      0.8,
+      -0.6,
+      1.2,
+      28.0,
+      -0.8,
+      1.0,
+      -1.5
+    ],
+    "Birch": [
+      -1.2,
+      -35.0,
+      1.4,
+      -1.5,
+      0.6,
+      -1.8,
+      2.0
+    ]
+  },
+  "risk_free_forwards": [
+    0.027,
+    0.031,
+    0.035,
+    0.039
+  ],
+  "rate_nodes": [
+    1.0,
+    3.0,
+    5.0,
+    7.0
+  ],
+  "known_truth_positions": {
+    "aster_cln_5y": 999999.9999999647,
+    "birch_cln_3y": 649999.9999999967,
+    "aster_buy_cds_5y": -6.938893903907228e-12,
+    "birch_buy_cds_5y": 4.371503159461554e-11,
+    "birch_sell_cds_1y": -1.3877787807814457e-13,
+    "usd_zcb_short_4y": -353351.93635310035
+  },
+  "fits_by_method": {
+    "huber": {
+      "fits": {
+        "Aster": {
+          "hazards": [
+            0.010088615389691765,
+            0.01527868992231047,
+            0.020871602656565874,
+            0.02288375360970513
+          ],
+          "objective": 15.313898020786818,
+          "iterations": 9,
+          "converged": true,
+          "observations": 7,
+          "weighted_jacobian_rank": 4,
+          "weighted_jacobian_sigma_min": 8.122093257996369,
+          "flagged_tenors": [
+            4.0
+          ],
+          "at_hazard_bound": false
+        },
+        "Birch": {
+          "hazards": [
+            0.02076123190321962,
+            0.027006182017436712,
+            0.03487953415903111,
+            0.04262712099846234
+          ],
+          "objective": 20.23494181773656,
+          "iterations": 6,
+          "converged": true,
+          "observations": 7,
+          "weighted_jacobian_rank": 4,
+          "weighted_jacobian_sigma_min": 17.911133949591537,
+          "flagged_tenors": [
+            2.0
+          ],
+          "at_hazard_bound": false
+        }
+      },
+      "portfolio_value": 1296606.3686207898,
+      "positions": {
+        "aster_cln_5y": 998774.0635602047,
+        "birch_cln_3y": 650108.7084682179,
+        "aster_buy_cds_5y": 1223.3459231748775,
+        "birch_buy_cds_5y": -161.80228851448604,
+        "birch_sell_cds_1y": 13.989310807180356,
+        "usd_zcb_short_4y": -353351.93635310035
+      },
+      "absolute_position_errors": {
+        "aster_cln_5y": 1225.9364397600293,
+        "birch_cln_3y": 108.70846822112799,
+        "aster_buy_cds_5y": 1223.3459231748845,
+        "birch_buy_cds_5y": 161.80228851452975,
+        "birch_sell_cds_1y": 13.989310807180495,
+        "usd_zcb_short_4y": 0.0
+      },
+      "gross_absolute_position_error": 2733.7824304777523,
+      "signed_net_book_error": -41.69502607136604
+    },
+    "width_weighted_l2": {
+      "fits": {
+        "Aster": {
+          "hazards": [
+            0.010041543466025954,
+            0.015930064034844614,
+            0.025381987687918224,
+            0.015411207838194519
+          ],
+          "objective": 39.832570061292174,
+          "iterations": 5,
+          "converged": true,
+          "observations": 7,
+          "weighted_jacobian_rank": 4,
+          "weighted_jacobian_sigma_min": 5.638843261168629,
+          "flagged_tenors": [
+            4.0,
+            5.0
+          ],
+          "at_hazard_bound": false
+        },
+        "Birch": {
+          "hazards": [
+            0.020295551813855926,
+            0.025209407847099585,
+            0.03794628566334582,
+            0.04155102593549798
+          ],
+          "objective": 73.60438720128812,
+          "iterations": 5,
+          "converged": true,
+          "observations": 7,
+          "weighted_jacobian_rank": 4,
+          "weighted_jacobian_sigma_min": 17.617787844478904,
+          "flagged_tenors": [
+            2.0,
+            3.0
+          ],
+          "at_hazard_bound": false
+        }
+      },
+      "portfolio_value": 1298891.7081202732,
+      "positions": {
+        "aster_cln_5y": 993626.1311990714,
+        "birch_cln_3y": 651918.3681336931,
+        "aster_buy_cds_5y": 6358.76031723738,
+        "birch_buy_cds_5y": 299.10199948106447,
+        "birch_sell_cds_1y": 41.28282389047458,
+        "usd_zcb_short_4y": -353351.93635310035
+      },
+      "absolute_position_errors": {
+        "aster_cln_5y": 6373.8688008933095,
+        "birch_cln_3y": 1918.3681336963782,
+        "aster_buy_cds_5y": 6358.760317237387,
+        "birch_buy_cds_5y": 299.10199948102075,
+        "birch_sell_cds_1y": 41.282823890474724,
+        "usd_zcb_short_4y": 0.0
+      },
+      "gross_absolute_position_error": 14991.382075198571,
+      "signed_net_book_error": 2243.6444734119514
+    }
+  },
+  "nonflat_par_engine_max_error_bp": 8.526512829121202e-14
+}

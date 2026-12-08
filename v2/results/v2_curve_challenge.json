@@ -1,0 +1,1238 @@
+{
+  "scope": "Synthetic held-out shape mismatch; no market accuracy or promotion claim.",
+  "seed": 35112026,
+  "trial_count": 20,
+  "model_knots_years": [
+    1.0,
+    3.0,
+    5.0,
+    7.0,
+    10.0
+  ],
+  "generator_knots_years": [
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0,
+    2.25,
+    2.5,
+    2.75,
+    3.0,
+    3.25,
+    3.5,
+    3.75,
+    4.0,
+    4.25,
+    4.5,
+    4.75,
+    5.0,
+    5.25,
+    5.5,
+    5.75,
+    6.0,
+    6.25,
+    6.5,
+    6.75,
+    7.0,
+    7.25,
+    7.5,
+    7.75,
+    8.0,
+    8.25,
+    8.5,
+    8.75,
+    9.0,
+    9.25,
+    9.5,
+    9.75,
+    10.0
+  ],
+  "heldout_tenors": [
+    1.5,
+    2.5,
+    3.5,
+    4.5,
+    5.5,
+    6.5,
+    8.5,
+    9.5
+  ],
+  "thresholds": {
+    "min_success": 0.95,
+    "clean_max_increment_bp": 0.3,
+    "contaminated_relative_improvement": 0.1
+  },
+  "summaries": {
+    "clean": {
+      "attempted": 20,
+      "fits": {
+        "huber": {
+          "success": 20,
+          "median_bp": 2.974188914807841
+        },
+        "weighted_l2": {
+          "success": 20,
+          "median_bp": 2.7074263195229684
+        },
+        "exact_midpoints": {
+          "success": 20,
+          "median_bp": 3.443904422959225
+        }
+      },
+      "matches": {
+        "weighted_l2": {
+          "n": 20,
+          "rmse_bp_delta_median": 0.3021757242858957,
+          "median_rmse_bp_robust": 2.974188914807841,
+          "median_rmse_bp_comparator": 2.7074263195229684,
+          "mean_delta_bootstrap_ci_bp": [
+            0.2576501383572309,
+            0.9289251067835897
+          ]
+        },
+        "exact_midpoints": {
+          "n": 20,
+          "rmse_bp_delta_median": -0.4031173454613628,
+          "median_rmse_bp_robust": 2.974188914807841,
+          "median_rmse_bp_comparator": 3.443904422959225,
+          "mean_delta_bootstrap_ci_bp": [
+            -0.6377464270409893,
+            -0.33500182974045273
+          ]
+        }
+      }
+    },
+    "contaminated": {
+      "attempted": 20,
+      "fits": {
+        "huber": {
+          "success": 20,
+          "median_bp": 3.3923932567965496
+        },
+        "weighted_l2": {
+          "success": 20,
+          "median_bp": 6.649544945381066
+        },
+        "exact_midpoints": {
+          "success": 20,
+          "median_bp": 3.585909239127634
+        }
+      },
+      "matches": {
+        "weighted_l2": {
+          "n": 20,
+          "rmse_bp_delta_median": -3.371196812869636,
+          "median_rmse_bp_robust": 3.3923932567965496,
+          "median_rmse_bp_comparator": 6.649544945381066,
+          "mean_delta_bootstrap_ci_bp": [
+            -4.261282013573038,
+            -2.7168924753078634
+          ]
+        },
+        "exact_midpoints": {
+          "n": 20,
+          "rmse_bp_delta_median": -0.33784852903144535,
+          "median_rmse_bp_robust": 3.3923932567965496,
+          "median_rmse_bp_comparator": 3.585909239127634,
+          "mean_delta_bootstrap_ci_bp": [
+            -2.122851781252745,
+            -0.3114750327667617
+          ]
+        }
+      }
+    }
+  },
+  "experimental_gates": {
+    "clean_success": true,
+    "clean_noninferiority": false,
+    "contaminated_success": true,
+    "contaminated_effect_size": true,
+    "contaminated_interval_below_zero": true
+  },
+  "rows": [
+    {
+      "trial": 0,
+      "regime": "clean",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 6.658091483520212,
+      "recovery": 0.3,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 0,
+      "regime": "clean",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 3.901115045555754,
+      "recovery": 0.3,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 0,
+      "regime": "clean",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 7.055304637548671,
+      "recovery": 0.3,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 0,
+      "regime": "contaminated",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 10.071079828204397,
+      "recovery": 0.3,
+      "outlier_tenor": 3.0
+    },
+    {
+      "trial": 0,
+      "regime": "contaminated",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 10.256041387606544,
+      "recovery": 0.3,
+      "outlier_tenor": 3.0
+    },
+    {
+      "trial": 0,
+      "regime": "contaminated",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 13.219748542283885,
+      "recovery": 0.3,
+      "outlier_tenor": 3.0
+    },
+    {
+      "trial": 1,
+      "regime": "clean",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 3.141172388159443,
+      "recovery": 0.4,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 1,
+      "regime": "clean",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 2.8102339446773286,
+      "recovery": 0.4,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 1,
+      "regime": "clean",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 3.3954429471923238,
+      "recovery": 0.4,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 1,
+      "regime": "contaminated",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 4.318214430707323,
+      "recovery": 0.4,
+      "outlier_tenor": 3.0
+    },
+    {
+      "trial": 1,
+      "regime": "contaminated",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 6.459613119265065,
+      "recovery": 0.4,
+      "outlier_tenor": 3.0
+    },
+    {
+      "trial": 1,
+      "regime": "contaminated",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 10.098047398303178,
+      "recovery": 0.4,
+      "outlier_tenor": 3.0
+    },
+    {
+      "trial": 2,
+      "regime": "clean",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 3.7315563148410824,
+      "recovery": 0.5,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 2,
+      "regime": "clean",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 2.9503081871859096,
+      "recovery": 0.5,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 2,
+      "regime": "clean",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 4.061384599097686,
+      "recovery": 0.5,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 2,
+      "regime": "contaminated",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 3.7218254918764666,
+      "recovery": 0.5,
+      "outlier_tenor": 9.0
+    },
+    {
+      "trial": 2,
+      "regime": "contaminated",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 7.103633695781926,
+      "recovery": 0.5,
+      "outlier_tenor": 9.0
+    },
+    {
+      "trial": 2,
+      "regime": "contaminated",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 4.061384599097686,
+      "recovery": 0.5,
+      "outlier_tenor": 9.0
+    },
+    {
+      "trial": 3,
+      "regime": "clean",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 4.571426858461287,
+      "recovery": 0.3,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 3,
+      "regime": "clean",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 2.786364060214967,
+      "recovery": 0.3,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 3,
+      "regime": "clean",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 5.483355851205579,
+      "recovery": 0.3,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 3,
+      "regime": "contaminated",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 4.592868141806374,
+      "recovery": 0.3,
+      "outlier_tenor": 9.0
+    },
+    {
+      "trial": 3,
+      "regime": "contaminated",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 7.088533899363003,
+      "recovery": 0.3,
+      "outlier_tenor": 9.0
+    },
+    {
+      "trial": 3,
+      "regime": "contaminated",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 5.483355851205579,
+      "recovery": 0.3,
+      "outlier_tenor": 9.0
+    },
+    {
+      "trial": 4,
+      "regime": "clean",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 1.6207272390894496,
+      "recovery": 0.4,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 4,
+      "regime": "clean",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 1.3473142339997726,
+      "recovery": 0.4,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 4,
+      "regime": "clean",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 2.0404276266235213,
+      "recovery": 0.4,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 4,
+      "regime": "contaminated",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 2.071515364966817,
+      "recovery": 0.4,
+      "outlier_tenor": 4.0
+    },
+    {
+      "trial": 4,
+      "regime": "contaminated",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 5.432100786800629,
+      "recovery": 0.4,
+      "outlier_tenor": 4.0
+    },
+    {
+      "trial": 4,
+      "regime": "contaminated",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 2.0404276266235213,
+      "recovery": 0.4,
+      "outlier_tenor": 4.0
+    },
+    {
+      "trial": 5,
+      "regime": "clean",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 1.8075062073195032,
+      "recovery": 0.5,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 5,
+      "regime": "clean",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 1.6354268692536575,
+      "recovery": 0.5,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 5,
+      "regime": "clean",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 2.1436440245897073,
+      "recovery": 0.5,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 5,
+      "regime": "contaminated",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 1.8075060737480355,
+      "recovery": 0.5,
+      "outlier_tenor": 4.0
+    },
+    {
+      "trial": 5,
+      "regime": "contaminated",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 5.071205774684348,
+      "recovery": 0.5,
+      "outlier_tenor": 4.0
+    },
+    {
+      "trial": 5,
+      "regime": "contaminated",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 2.1436440245897073,
+      "recovery": 0.5,
+      "outlier_tenor": 4.0
+    },
+    {
+      "trial": 6,
+      "regime": "clean",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 2.488421164626218,
+      "recovery": 0.3,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 6,
+      "regime": "clean",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 2.3613419360493184,
+      "recovery": 0.3,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 6,
+      "regime": "clean",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 4.22083660299646,
+      "recovery": 0.3,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 6,
+      "regime": "contaminated",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 4.3287223271509445,
+      "recovery": 0.3,
+      "outlier_tenor": 2.0
+    },
+    {
+      "trial": 6,
+      "regime": "contaminated",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 6.5504323338918,
+      "recovery": 0.3,
+      "outlier_tenor": 2.0
+    },
+    {
+      "trial": 6,
+      "regime": "contaminated",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 4.22083660299646,
+      "recovery": 0.3,
+      "outlier_tenor": 2.0
+    },
+    {
+      "trial": 7,
+      "regime": "clean",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 3.344539620793574,
+      "recovery": 0.4,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 7,
+      "regime": "clean",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 3.2091360413282035,
+      "recovery": 0.4,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 7,
+      "regime": "clean",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 3.492365898726126,
+      "recovery": 0.4,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 7,
+      "regime": "contaminated",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 3.490561678295041,
+      "recovery": 0.4,
+      "outlier_tenor": 8.0
+    },
+    {
+      "trial": 7,
+      "regime": "contaminated",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 6.7112754983755085,
+      "recovery": 0.4,
+      "outlier_tenor": 8.0
+    },
+    {
+      "trial": 7,
+      "regime": "contaminated",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 3.492365898726126,
+      "recovery": 0.4,
+      "outlier_tenor": 8.0
+    },
+    {
+      "trial": 8,
+      "regime": "clean",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 1.3120290692257723,
+      "recovery": 0.5,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 8,
+      "regime": "clean",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 1.445218815250506,
+      "recovery": 0.5,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 8,
+      "regime": "clean",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 2.055968205820173,
+      "recovery": 0.5,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 8,
+      "regime": "contaminated",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 1.4150185688437127,
+      "recovery": 0.5,
+      "outlier_tenor": 6.0
+    },
+    {
+      "trial": 8,
+      "regime": "contaminated",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 7.049523943058238,
+      "recovery": 0.5,
+      "outlier_tenor": 6.0
+    },
+    {
+      "trial": 8,
+      "regime": "contaminated",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 2.055968205820173,
+      "recovery": 0.5,
+      "outlier_tenor": 6.0
+    },
+    {
+      "trial": 9,
+      "regime": "clean",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 1.1951069290261374,
+      "recovery": 0.3,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 9,
+      "regime": "clean",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 1.1906531078676972,
+      "recovery": 0.3,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 9,
+      "regime": "clean",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 1.963678044875385,
+      "recovery": 0.3,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 9,
+      "regime": "contaminated",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 1.8224695351224431,
+      "recovery": 0.3,
+      "outlier_tenor": 2.0
+    },
+    {
+      "trial": 9,
+      "regime": "contaminated",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 6.212982032750187,
+      "recovery": 0.3,
+      "outlier_tenor": 2.0
+    },
+    {
+      "trial": 9,
+      "regime": "contaminated",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 1.963678044875385,
+      "recovery": 0.3,
+      "outlier_tenor": 2.0
+    },
+    {
+      "trial": 10,
+      "regime": "clean",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 2.1367359355716204,
+      "recovery": 0.4,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 10,
+      "regime": "clean",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 1.685540648073523,
+      "recovery": 0.4,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 10,
+      "regime": "clean",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 2.6126648601551814,
+      "recovery": 0.4,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 10,
+      "regime": "contaminated",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 2.6445518091071283,
+      "recovery": 0.4,
+      "outlier_tenor": 2.0
+    },
+    {
+      "trial": 10,
+      "regime": "contaminated",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 9.14319151816411,
+      "recovery": 0.4,
+      "outlier_tenor": 2.0
+    },
+    {
+      "trial": 10,
+      "regime": "contaminated",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 2.6126648601551814,
+      "recovery": 0.4,
+      "outlier_tenor": 2.0
+    },
+    {
+      "trial": 11,
+      "regime": "clean",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 3.5173552176462883,
+      "recovery": 0.5,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 11,
+      "regime": "clean",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 2.972976345031502,
+      "recovery": 0.5,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 11,
+      "regime": "clean",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 3.8385945756929667,
+      "recovery": 0.5,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 11,
+      "regime": "contaminated",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 6.50159518189182,
+      "recovery": 0.5,
+      "outlier_tenor": 5.0
+    },
+    {
+      "trial": 11,
+      "regime": "contaminated",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 6.035404549479788,
+      "recovery": 0.5,
+      "outlier_tenor": 5.0
+    },
+    {
+      "trial": 11,
+      "regime": "contaminated",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 7.382829348240478,
+      "recovery": 0.5,
+      "outlier_tenor": 5.0
+    },
+    {
+      "trial": 12,
+      "regime": "clean",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 4.321076289838083,
+      "recovery": 0.3,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 12,
+      "regime": "clean",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 3.812053615039656,
+      "recovery": 0.3,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 12,
+      "regime": "clean",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 4.550914360459258,
+      "recovery": 0.3,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 12,
+      "regime": "contaminated",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 4.318951473930213,
+      "recovery": 0.3,
+      "outlier_tenor": 8.0
+    },
+    {
+      "trial": 12,
+      "regime": "contaminated",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 5.748994799753772,
+      "recovery": 0.3,
+      "outlier_tenor": 8.0
+    },
+    {
+      "trial": 12,
+      "regime": "contaminated",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 4.550914360459258,
+      "recovery": 0.3,
+      "outlier_tenor": 8.0
+    },
+    {
+      "trial": 13,
+      "regime": "clean",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 2.8072054414562393,
+      "recovery": 0.4,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 13,
+      "regime": "clean",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 2.750886679572907,
+      "recovery": 0.4,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 13,
+      "regime": "clean",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 3.0220590616186613,
+      "recovery": 0.4,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 13,
+      "regime": "contaminated",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 2.8072055550023878,
+      "recovery": 0.4,
+      "outlier_tenor": 2.0
+    },
+    {
+      "trial": 13,
+      "regime": "contaminated",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 9.713249359293846,
+      "recovery": 0.4,
+      "outlier_tenor": 2.0
+    },
+    {
+      "trial": 13,
+      "regime": "contaminated",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 3.0220590616186613,
+      "recovery": 0.4,
+      "outlier_tenor": 2.0
+    },
+    {
+      "trial": 14,
+      "regime": "clean",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 2.2698540128253586,
+      "recovery": 0.5,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 14,
+      "regime": "clean",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 2.13894724927606,
+      "recovery": 0.5,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 14,
+      "regime": "clean",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 2.7424944242184037,
+      "recovery": 0.5,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 14,
+      "regime": "contaminated",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 2.2698541423270786,
+      "recovery": 0.5,
+      "outlier_tenor": 2.0
+    },
+    {
+      "trial": 14,
+      "regime": "contaminated",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 6.587814392386625,
+      "recovery": 0.5,
+      "outlier_tenor": 2.0
+    },
+    {
+      "trial": 14,
+      "regime": "contaminated",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 2.7424944242184037,
+      "recovery": 0.5,
+      "outlier_tenor": 2.0
+    },
+    {
+      "trial": 15,
+      "regime": "clean",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 3.7010026848068502,
+      "recovery": 0.3,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 15,
+      "regime": "clean",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 3.1146696556266296,
+      "recovery": 0.3,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 15,
+      "regime": "clean",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 4.135496035815977,
+      "recovery": 0.3,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 15,
+      "regime": "contaminated",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 3.70100271172313,
+      "recovery": 0.3,
+      "outlier_tenor": 4.0
+    },
+    {
+      "trial": 15,
+      "regime": "contaminated",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 9.125065598987286,
+      "recovery": 0.3,
+      "outlier_tenor": 4.0
+    },
+    {
+      "trial": 15,
+      "regime": "contaminated",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 4.135496035815977,
+      "recovery": 0.3,
+      "outlier_tenor": 4.0
+    },
+    {
+      "trial": 16,
+      "regime": "clean",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 3.2704310426348764,
+      "recovery": 0.4,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 16,
+      "regime": "clean",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 2.66396595947303,
+      "recovery": 0.4,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 16,
+      "regime": "clean",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 3.679452579529143,
+      "recovery": 0.4,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 16,
+      "regime": "contaminated",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 3.294224835298058,
+      "recovery": 0.4,
+      "outlier_tenor": 9.0
+    },
+    {
+      "trial": 16,
+      "regime": "contaminated",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 7.319419708812614,
+      "recovery": 0.4,
+      "outlier_tenor": 9.0
+    },
+    {
+      "trial": 16,
+      "regime": "contaminated",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 3.679452579529143,
+      "recovery": 0.4,
+      "outlier_tenor": 9.0
+    },
+    {
+      "trial": 17,
+      "regime": "clean",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 5.818737205823733,
+      "recovery": 0.5,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 17,
+      "regime": "clean",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 3.7317634091106284,
+      "recovery": 0.5,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 17,
+      "regime": "clean",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 6.246108579857028,
+      "recovery": 0.5,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 17,
+      "regime": "contaminated",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 6.032382178208728,
+      "recovery": 0.5,
+      "outlier_tenor": 7.0
+    },
+    {
+      "trial": 17,
+      "regime": "contaminated",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 8.327308985988724,
+      "recovery": 0.5,
+      "outlier_tenor": 7.0
+    },
+    {
+      "trial": 17,
+      "regime": "contaminated",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 14.169443877784971,
+      "recovery": 0.5,
+      "outlier_tenor": 7.0
+    },
+    {
+      "trial": 18,
+      "regime": "clean",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 0.8828669000534183,
+      "recovery": 0.3,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 18,
+      "regime": "clean",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 0.8828668184937997,
+      "recovery": 0.3,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 18,
+      "regime": "clean",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 0.9664668049017635,
+      "recovery": 0.3,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 18,
+      "regime": "contaminated",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 0.810150120143771,
+      "recovery": 0.3,
+      "outlier_tenor": 2.0
+    },
+    {
+      "trial": 18,
+      "regime": "contaminated",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 5.729752949959296,
+      "recovery": 0.3,
+      "outlier_tenor": 2.0
+    },
+    {
+      "trial": 18,
+      "regime": "contaminated",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 0.9664668049017635,
+      "recovery": 0.3,
+      "outlier_tenor": 2.0
+    },
+    {
+      "trial": 19,
+      "regime": "clean",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 2.0034185966274753,
+      "recovery": 0.4,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 19,
+      "regime": "clean",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 1.995913315723325,
+      "recovery": 0.4,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 19,
+      "regime": "clean",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 2.210265124145176,
+      "recovery": 0.4,
+      "outlier_tenor": null
+    },
+    {
+      "trial": 19,
+      "regime": "contaminated",
+      "method": "huber",
+      "status": "priced",
+      "rmse_bp": 2.2128547665630847,
+      "recovery": 0.4,
+      "outlier_tenor": 6.0
+    },
+    {
+      "trial": 19,
+      "regime": "contaminated",
+      "method": "weighted_l2",
+      "status": "priced",
+      "rmse_bp": 5.692328263414874,
+      "recovery": 0.4,
+      "outlier_tenor": 6.0
+    },
+    {
+      "trial": 19,
+      "regime": "contaminated",
+      "method": "exact_midpoints",
+      "status": "priced",
+      "rmse_bp": 2.210265124145176,
+      "recovery": 0.4,
+      "outlier_tenor": 6.0
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "reference": "Aster",
+  "method": "weighted_l2",
+  "hazard_curve": {
+    "nodes_years": [
+      1.0,
+      3.0,
+      5.0
+    ],
+    "levels_annual": [
+      0.009966938245865255,
+      0.015049429743659986,
+      0.019998571028341378
+    ]
+  },
+  "recovery": 0.4,
+  "fit": {
+    "hazards": [
+      0.009966938245865255,
+      0.015049429743659986,
+      0.019998571028341378
+    ],
+    "objective": 0.003647791748711521,
+    "iterations": 5,
+    "converged": true,
+    "observations": 3,
+    "weighted_jacobian_rank": 3,
+    "weighted_jacobian_sigma_min": 8.223287219239129,
+    "flagged_tenors": [],
+    "at_hazard_bound": false
+  },
+  "quote_observations": [
+    {
+      "years": 1.0,
+      "bid_bp": 58.0,
+      "ask_bp": 62.0,
+      "fitted_par_bp": 60.00383047503472
+    },
+    {
+      "years": 3.0,
+      "bid_bp": 77.0,
+      "ask_bp": 83.0,
+      "fitted_par_bp": 79.98723924137981
+    },
+    {
+      "years": 5.0,
+      "bid_bp": 90.0,
+      "ask_bp": 100.0,
+      "fitted_par_bp": 95.01468872503253
+    }
+  ],
+  "snapshot_as_of": "2026-12-07T12:00:00+00:00",
+  "input_sha256": "4bfa8692ca1c265acedf216068eec47e6889e5af0d6b8c601fbc7f7f420a7cec",
+  "rejected": [
+    {
+      "line": 5,
+      "reason": "crossed_market"
+    },
+    {
+      "line": 6,
+      "reason": "stale_timestamp"
+    },
+    {
+      "line": 7,
+      "reason": "future_timestamp"
+    },
+    {
+      "line": 8,
+      "reason": "missing_bid_or_ask"
+    }
+  ],
+  "excluded_lines": {},
+  "scope": "Conditional USD synthetic-quarter curve, not a dated converter. Experimental Huber is not the default."
+}

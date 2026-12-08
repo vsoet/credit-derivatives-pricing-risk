@@ -1,0 +1,616 @@
+{
+  "scope": "as-delivered two-sided quote audit; not a pricing or execution model",
+  "ledger_sha256": "9a14a2f78dc4e30845b2dc028ca9634bf3e23c005dba0f6d7d80a609592a3e5a",
+  "plan_sha256": "260e7b73df27a99e2d0ef49d9d7edc002966010cb1236722ef21d02f5e6c9522",
+  "coverage_by_split": {
+    "train": {
+      "total": 1,
+      "complete": 1
+    },
+    "validation": {
+      "total": 1,
+      "complete": 1
+    },
+    "test": {
+      "total": 4,
+      "complete": 1
+    }
+  },
+  "windows": [
+    {
+      "decision_utc": "2026-12-07T10:00:00+00:00",
+      "selected": [
+        {
+          "as_of": "2026-12-07T09:51:00+00:00",
+          "reference": "Aster",
+          "currency": "USD",
+          "seniority": "senior",
+          "maturity": "2031-12-20",
+          "quote_type": "CLEAN_UPFRONT_PCT",
+          "convention": "demo-usd-quarterly",
+          "bid": 3.0,
+          "ask": 4.0,
+          "recovery": 0.4,
+          "source": "vendorA",
+          "quality": "synthetic",
+          "mid": 3.5,
+          "half_width": 0.5,
+          "quote_id": "C0",
+          "revision": 0,
+          "available_at": "2026-12-07T09:57:00+00:00",
+          "series": [
+            "Aster",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "CLEAN_UPFRONT_PCT",
+            "demo-usd-quarterly",
+            "vendorA"
+          ]
+        },
+        {
+          "as_of": "2026-12-07T09:55:00+00:00",
+          "reference": "Aster",
+          "currency": "USD",
+          "seniority": "senior",
+          "maturity": "2031-12-20",
+          "quote_type": "PAR_SPREAD_BP",
+          "convention": "demo-usd-quarterly",
+          "bid": 103.0,
+          "ask": 105.0,
+          "recovery": 0.4,
+          "source": "vendorA",
+          "quality": "synthetic",
+          "mid": 104.0,
+          "half_width": 1.0,
+          "quote_id": "A1",
+          "revision": 0,
+          "available_at": "2026-12-07T09:58:00+00:00",
+          "series": [
+            "Aster",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "PAR_SPREAD_BP",
+            "demo-usd-quarterly",
+            "vendorA"
+          ]
+        },
+        {
+          "as_of": "2026-12-07T09:58:00+00:00",
+          "reference": "Aster",
+          "currency": "USD",
+          "seniority": "senior",
+          "maturity": "2031-12-20",
+          "quote_type": "PAR_SPREAD_BP",
+          "convention": "demo-usd-quarterly",
+          "bid": 200.0,
+          "ask": 208.0,
+          "recovery": 0.4,
+          "source": "vendorB",
+          "quality": "synthetic",
+          "mid": 204.0,
+          "half_width": 4.0,
+          "quote_id": "D0",
+          "revision": 0,
+          "available_at": "2026-12-07T09:59:00+00:00",
+          "series": [
+            "Aster",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "PAR_SPREAD_BP",
+            "demo-usd-quarterly",
+            "vendorB"
+          ]
+        },
+        {
+          "as_of": "2026-12-07T09:52:00+00:00",
+          "reference": "Birch",
+          "currency": "USD",
+          "seniority": "senior",
+          "maturity": "2031-12-20",
+          "quote_type": "PAR_SPREAD_BP",
+          "convention": "demo-usd-quarterly",
+          "bid": 130.0,
+          "ask": 132.0,
+          "recovery": 0.4,
+          "source": "vendorA",
+          "quality": "synthetic",
+          "mid": 131.0,
+          "half_width": 1.0,
+          "quote_id": "B0",
+          "revision": 0,
+          "available_at": "2026-12-07T09:54:00+00:00",
+          "series": [
+            "Birch",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "PAR_SPREAD_BP",
+            "demo-usd-quarterly",
+            "vendorA"
+          ]
+        }
+      ],
+      "missing": [],
+      "chain_errors": [],
+      "complete_required": true,
+      "split": "train"
+    },
+    {
+      "decision_utc": "2026-12-07T10:20:00+00:00",
+      "selected": [
+        {
+          "as_of": "2026-12-07T09:51:00+00:00",
+          "reference": "Aster",
+          "currency": "USD",
+          "seniority": "senior",
+          "maturity": "2031-12-20",
+          "quote_type": "CLEAN_UPFRONT_PCT",
+          "convention": "demo-usd-quarterly",
+          "bid": 3.0,
+          "ask": 4.0,
+          "recovery": 0.4,
+          "source": "vendorA",
+          "quality": "synthetic",
+          "mid": 3.5,
+          "half_width": 0.5,
+          "quote_id": "C0",
+          "revision": 0,
+          "available_at": "2026-12-07T09:57:00+00:00",
+          "series": [
+            "Aster",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "CLEAN_UPFRONT_PCT",
+            "demo-usd-quarterly",
+            "vendorA"
+          ]
+        },
+        {
+          "as_of": "2026-12-07T09:55:00+00:00",
+          "reference": "Aster",
+          "currency": "USD",
+          "seniority": "senior",
+          "maturity": "2031-12-20",
+          "quote_type": "PAR_SPREAD_BP",
+          "convention": "demo-usd-quarterly",
+          "bid": 120.0,
+          "ask": 122.0,
+          "recovery": 0.4,
+          "source": "vendorA",
+          "quality": "synthetic",
+          "mid": 121.0,
+          "half_width": 1.0,
+          "quote_id": "A1",
+          "revision": 1,
+          "available_at": "2026-12-07T10:10:00+00:00",
+          "series": [
+            "Aster",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "PAR_SPREAD_BP",
+            "demo-usd-quarterly",
+            "vendorA"
+          ]
+        },
+        {
+          "as_of": "2026-12-07T09:58:00+00:00",
+          "reference": "Aster",
+          "currency": "USD",
+          "seniority": "senior",
+          "maturity": "2031-12-20",
+          "quote_type": "PAR_SPREAD_BP",
+          "convention": "demo-usd-quarterly",
+          "bid": 200.0,
+          "ask": 208.0,
+          "recovery": 0.4,
+          "source": "vendorB",
+          "quality": "synthetic",
+          "mid": 204.0,
+          "half_width": 4.0,
+          "quote_id": "D0",
+          "revision": 0,
+          "available_at": "2026-12-07T09:59:00+00:00",
+          "series": [
+            "Aster",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "PAR_SPREAD_BP",
+            "demo-usd-quarterly",
+            "vendorB"
+          ]
+        },
+        {
+          "as_of": "2026-12-07T10:04:00+00:00",
+          "reference": "Birch",
+          "currency": "USD",
+          "seniority": "senior",
+          "maturity": "2031-12-20",
+          "quote_type": "PAR_SPREAD_BP",
+          "convention": "demo-usd-quarterly",
+          "bid": 136.0,
+          "ask": 138.0,
+          "recovery": 0.4,
+          "source": "vendorA",
+          "quality": "synthetic",
+          "mid": 137.0,
+          "half_width": 1.0,
+          "quote_id": "B1",
+          "revision": 0,
+          "available_at": "2026-12-07T10:08:00+00:00",
+          "series": [
+            "Birch",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "PAR_SPREAD_BP",
+            "demo-usd-quarterly",
+            "vendorA"
+          ]
+        }
+      ],
+      "missing": [],
+      "chain_errors": [],
+      "complete_required": true,
+      "split": "validation"
+    },
+    {
+      "decision_utc": "2026-12-07T10:40:00+00:00",
+      "selected": [
+        {
+          "as_of": "2026-12-07T09:51:00+00:00",
+          "reference": "Aster",
+          "currency": "USD",
+          "seniority": "senior",
+          "maturity": "2031-12-20",
+          "quote_type": "CLEAN_UPFRONT_PCT",
+          "convention": "demo-usd-quarterly",
+          "bid": 3.0,
+          "ask": 4.0,
+          "recovery": 0.4,
+          "source": "vendorA",
+          "quality": "synthetic",
+          "mid": 3.5,
+          "half_width": 0.5,
+          "quote_id": "C0",
+          "revision": 0,
+          "available_at": "2026-12-07T09:57:00+00:00",
+          "series": [
+            "Aster",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "CLEAN_UPFRONT_PCT",
+            "demo-usd-quarterly",
+            "vendorA"
+          ]
+        },
+        {
+          "as_of": "2026-12-07T09:58:00+00:00",
+          "reference": "Aster",
+          "currency": "USD",
+          "seniority": "senior",
+          "maturity": "2031-12-20",
+          "quote_type": "PAR_SPREAD_BP",
+          "convention": "demo-usd-quarterly",
+          "bid": 200.0,
+          "ask": 208.0,
+          "recovery": 0.4,
+          "source": "vendorB",
+          "quality": "synthetic",
+          "mid": 204.0,
+          "half_width": 4.0,
+          "quote_id": "D0",
+          "revision": 0,
+          "available_at": "2026-12-07T09:59:00+00:00",
+          "series": [
+            "Aster",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "PAR_SPREAD_BP",
+            "demo-usd-quarterly",
+            "vendorB"
+          ]
+        },
+        {
+          "as_of": "2026-12-07T10:04:00+00:00",
+          "reference": "Birch",
+          "currency": "USD",
+          "seniority": "senior",
+          "maturity": "2031-12-20",
+          "quote_type": "PAR_SPREAD_BP",
+          "convention": "demo-usd-quarterly",
+          "bid": 136.0,
+          "ask": 138.0,
+          "recovery": 0.4,
+          "source": "vendorA",
+          "quality": "synthetic",
+          "mid": 137.0,
+          "half_width": 1.0,
+          "quote_id": "B1",
+          "revision": 0,
+          "available_at": "2026-12-07T10:08:00+00:00",
+          "series": [
+            "Birch",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "PAR_SPREAD_BP",
+            "demo-usd-quarterly",
+            "vendorA"
+          ]
+        }
+      ],
+      "missing": [
+        {
+          "series": [
+            "Aster",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "PAR_SPREAD_BP",
+            "demo-usd-quarterly",
+            "vendorA"
+          ],
+          "reason": "latest_cancelled",
+          "required": true
+        }
+      ],
+      "chain_errors": [],
+      "complete_required": false,
+      "split": "test"
+    },
+    {
+      "decision_utc": "2026-12-07T11:00:00+00:00",
+      "selected": [
+        {
+          "as_of": "2026-12-07T10:04:00+00:00",
+          "reference": "Birch",
+          "currency": "USD",
+          "seniority": "senior",
+          "maturity": "2031-12-20",
+          "quote_type": "PAR_SPREAD_BP",
+          "convention": "demo-usd-quarterly",
+          "bid": 136.0,
+          "ask": 138.0,
+          "recovery": 0.4,
+          "source": "vendorA",
+          "quality": "synthetic",
+          "mid": 137.0,
+          "half_width": 1.0,
+          "quote_id": "B1",
+          "revision": 0,
+          "available_at": "2026-12-07T10:08:00+00:00",
+          "series": [
+            "Birch",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "PAR_SPREAD_BP",
+            "demo-usd-quarterly",
+            "vendorA"
+          ]
+        }
+      ],
+      "missing": [
+        {
+          "series": [
+            "Aster",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "CLEAN_UPFRONT_PCT",
+            "demo-usd-quarterly",
+            "vendorA"
+          ],
+          "reason": "stale_timestamp",
+          "required": false
+        },
+        {
+          "series": [
+            "Aster",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "PAR_SPREAD_BP",
+            "demo-usd-quarterly",
+            "vendorA"
+          ],
+          "reason": "latest_cancelled",
+          "required": true
+        },
+        {
+          "series": [
+            "Aster",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "PAR_SPREAD_BP",
+            "demo-usd-quarterly",
+            "vendorB"
+          ],
+          "reason": "stale_timestamp",
+          "required": false
+        }
+      ],
+      "chain_errors": [],
+      "complete_required": false,
+      "split": "test"
+    },
+    {
+      "decision_utc": "2026-12-07T11:20:00+00:00",
+      "selected": [
+        {
+          "as_of": "2026-12-07T10:58:00+00:00",
+          "reference": "Aster",
+          "currency": "USD",
+          "seniority": "senior",
+          "maturity": "2031-12-20",
+          "quote_type": "PAR_SPREAD_BP",
+          "convention": "demo-usd-quarterly",
+          "bid": 108.0,
+          "ask": 110.0,
+          "recovery": 0.4,
+          "source": "vendorA",
+          "quality": "synthetic",
+          "mid": 109.0,
+          "half_width": 1.0,
+          "quote_id": "A2",
+          "revision": 0,
+          "available_at": "2026-12-07T11:05:00+00:00",
+          "series": [
+            "Aster",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "PAR_SPREAD_BP",
+            "demo-usd-quarterly",
+            "vendorA"
+          ]
+        }
+      ],
+      "missing": [
+        {
+          "series": [
+            "Aster",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "CLEAN_UPFRONT_PCT",
+            "demo-usd-quarterly",
+            "vendorA"
+          ],
+          "reason": "stale_timestamp",
+          "required": false
+        },
+        {
+          "series": [
+            "Aster",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "PAR_SPREAD_BP",
+            "demo-usd-quarterly",
+            "vendorB"
+          ],
+          "reason": "stale_timestamp",
+          "required": false
+        },
+        {
+          "series": [
+            "Birch",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "PAR_SPREAD_BP",
+            "demo-usd-quarterly",
+            "vendorA"
+          ],
+          "reason": "stale_timestamp",
+          "required": true
+        }
+      ],
+      "chain_errors": [],
+      "complete_required": false,
+      "split": "test"
+    },
+    {
+      "decision_utc": "2026-12-07T11:25:00+00:00",
+      "selected": [
+        {
+          "as_of": "2026-12-07T10:58:00+00:00",
+          "reference": "Aster",
+          "currency": "USD",
+          "seniority": "senior",
+          "maturity": "2031-12-20",
+          "quote_type": "PAR_SPREAD_BP",
+          "convention": "demo-usd-quarterly",
+          "bid": 108.0,
+          "ask": 110.0,
+          "recovery": 0.4,
+          "source": "vendorA",
+          "quality": "synthetic",
+          "mid": 109.0,
+          "half_width": 1.0,
+          "quote_id": "A2",
+          "revision": 0,
+          "available_at": "2026-12-07T11:05:00+00:00",
+          "series": [
+            "Aster",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "PAR_SPREAD_BP",
+            "demo-usd-quarterly",
+            "vendorA"
+          ]
+        },
+        {
+          "as_of": "2026-12-07T11:14:00+00:00",
+          "reference": "Birch",
+          "currency": "USD",
+          "seniority": "senior",
+          "maturity": "2031-12-20",
+          "quote_type": "PAR_SPREAD_BP",
+          "convention": "demo-usd-quarterly",
+          "bid": 140.0,
+          "ask": 142.0,
+          "recovery": 0.4,
+          "source": "vendorA",
+          "quality": "synthetic",
+          "mid": 141.0,
+          "half_width": 1.0,
+          "quote_id": "B2",
+          "revision": 0,
+          "available_at": "2026-12-07T11:21:00+00:00",
+          "series": [
+            "Birch",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "PAR_SPREAD_BP",
+            "demo-usd-quarterly",
+            "vendorA"
+          ]
+        }
+      ],
+      "missing": [
+        {
+          "series": [
+            "Aster",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "CLEAN_UPFRONT_PCT",
+            "demo-usd-quarterly",
+            "vendorA"
+          ],
+          "reason": "stale_timestamp",
+          "required": false
+        },
+        {
+          "series": [
+            "Aster",
+            "USD",
+            "senior",
+            "2031-12-20",
+            "PAR_SPREAD_BP",
+            "demo-usd-quarterly",
+            "vendorB"
+          ],
+          "reason": "stale_timestamp",
+          "required": false
+        }
+      ],
+      "chain_errors": [],
+      "complete_required": true,
+      "split": "test"
+    }
+  ]
+}

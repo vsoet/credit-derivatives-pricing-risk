@@ -1,0 +1,113 @@
+{
+  "scope": "exact synthetic dealer-loss experiment conditional on reference survival; not market CVA",
+  "tree_leaves": 16,
+  "transition_days": [
+    1,
+    7,
+    13,
+    19
+  ],
+  "horizon_business_days": 24,
+  "p_stress_entry": 0.2,
+  "p_stress_persistence": 0.75,
+  "synthetic_dealer_hazard_annual": 0.02,
+  "dealer_recovery": 0.4,
+  "risk_free_rate": 0.03,
+  "independent_expected_pd": 0.001902948997040194,
+  "arms": {
+    "independent": {
+      "stress_dealer_multiplier": 1,
+      "max_daily_pd_error": 2.710505431213761e-20,
+      "default_probability": 0.0019029489970401943,
+      "fraction_of_defaults_in_stress": 0.32102875824446114,
+      "results": [
+        {
+          "closeout_lag_business_days": 0,
+          "expected_discounted_loss_usd": {
+            "separate_no_vm": 72.64801897496235,
+            "net_no_vm": 56.08878808325527,
+            "net_lagged_vm": 15.317578220406826
+          },
+          "conditional_discounted_loss_usd": {
+            "separate_no_vm": 38176.545502773595,
+            "net_no_vm": 29474.667040732333,
+            "net_lagged_vm": 8049.389786185261
+          }
+        },
+        {
+          "closeout_lag_business_days": 2,
+          "expected_discounted_loss_usd": {
+            "separate_no_vm": 75.81990938142053,
+            "net_no_vm": 58.577492003014775,
+            "net_lagged_vm": 20.482868158044784
+          },
+          "conditional_discounted_loss_usd": {
+            "separate_no_vm": 39843.374414842,
+            "net_no_vm": 30782.4813455983,
+            "net_lagged_vm": 10763.750468301248
+          }
+        },
+        {
+          "closeout_lag_business_days": 5,
+          "expected_discounted_loss_usd": {
+            "separate_no_vm": 80.56895133629794,
+            "net_no_vm": 62.30557417335366,
+            "net_lagged_vm": 27.321427666142263
+          },
+          "conditional_discounted_loss_usd": {
+            "separate_no_vm": 42338.99671594622,
+            "net_no_vm": 32741.589117870422,
+            "net_lagged_vm": 14357.414575292045
+          }
+        }
+      ]
+    },
+    "wrong_way": {
+      "stress_dealer_multiplier": 4,
+      "max_daily_pd_error": 1.3552527156068805e-20,
+      "default_probability": 0.0019029489970401937,
+      "fraction_of_defaults_in_stress": 0.6434734144438189,
+      "results": [
+        {
+          "closeout_lag_business_days": 0,
+          "expected_discounted_loss_usd": {
+            "separate_no_vm": 138.367324123166,
+            "net_no_vm": 106.28381346055164,
+            "net_lagged_vm": 25.594787070553906
+          },
+          "conditional_discounted_loss_usd": {
+            "separate_no_vm": 72712.05078978973,
+            "net_no_vm": 55852.16084396546,
+            "net_lagged_vm": 13450.064668240448
+          }
+        },
+        {
+          "closeout_lag_business_days": 2,
+          "expected_discounted_loss_usd": {
+            "separate_no_vm": 134.0824612042301,
+            "net_no_vm": 103.09409797900584,
+            "net_lagged_vm": 28.00650058960265
+          },
+          "conditional_discounted_loss_usd": {
+            "separate_no_vm": 70460.35464575198,
+            "net_no_vm": 54175.96485210912,
+            "net_lagged_vm": 14717.42050531221
+          }
+        },
+        {
+          "closeout_lag_business_days": 5,
+          "expected_discounted_loss_usd": {
+            "separate_no_vm": 127.66262085914536,
+            "net_no_vm": 98.31319361673481,
+            "net_lagged_vm": 29.906159596283207
+          },
+          "conditional_discounted_loss_usd": {
+            "separate_no_vm": 67086.72752538775,
+            "net_no_vm": 51663.598850862036,
+            "net_lagged_vm": 15715.691614856
+          }
+        }
+      ]
+    }
+  }
+}

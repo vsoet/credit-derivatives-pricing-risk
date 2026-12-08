@@ -1,0 +1,113 @@
+{
+  "scope": "matched intake/coverage only; no calibrated price, execution or profitability claim",
+  "quote_ledger_sha256": "9a14a2f78dc4e30845b2dc028ca9634bf3e23c005dba0f6d7d80a609592a3e5a",
+  "decision_plan_sha256": "260e7b73df27a99e2d0ef49d9d7edc002966010cb1236722ef21d02f5e6c9522",
+  "discount_source_sha256": "20041917afe16e16ab591ac91e7dbf193e56a930702d5eee34b99803f9414c84",
+  "coverage_buffer_calendar_days": 3,
+  "windows": [
+    {
+      "decision_utc": "2026-12-07T10:00:00+00:00",
+      "split": "train",
+      "quotes_complete": true,
+      "required_quote_ids": [
+        "A1",
+        "B0"
+      ],
+      "curve": {
+        "curve_id": "term0",
+        "observed_at": "2026-12-07T09:50:00+00:00",
+        "available_at": "2026-12-07T09:52:00+00:00",
+        "status": "ready",
+        "last_pillar": "2032-12-31",
+        "discount_factors": {
+          "2031-12-23": 0.837590861685319
+        }
+      },
+      "paired_inputs_ready": true
+    },
+    {
+      "decision_utc": "2026-12-07T10:20:00+00:00",
+      "split": "validation",
+      "quotes_complete": true,
+      "required_quote_ids": [
+        "A1",
+        "B1"
+      ],
+      "curve": {
+        "curve_id": "too_short",
+        "observed_at": "2026-12-07T10:09:00+00:00",
+        "available_at": "2026-12-07T10:15:00+00:00",
+        "status": "curve_does_not_cover_required_dates",
+        "last_pillar": "2031-12-20"
+      },
+      "paired_inputs_ready": false
+    },
+    {
+      "decision_utc": "2026-12-07T10:40:00+00:00",
+      "split": "test",
+      "quotes_complete": false,
+      "required_quote_ids": [
+        "B1"
+      ],
+      "curve": {
+        "curve_id": "too_short",
+        "observed_at": "2026-12-07T10:09:00+00:00",
+        "available_at": "2026-12-07T10:15:00+00:00",
+        "status": "curve_does_not_cover_required_dates",
+        "last_pillar": "2031-12-20"
+      },
+      "paired_inputs_ready": false
+    },
+    {
+      "decision_utc": "2026-12-07T11:00:00+00:00",
+      "split": "test",
+      "quotes_complete": false,
+      "required_quote_ids": [
+        "B1"
+      ],
+      "curve": {
+        "curve_id": "too_short",
+        "observed_at": "2026-12-07T10:09:00+00:00",
+        "available_at": "2026-12-07T10:15:00+00:00",
+        "status": "stale_curve"
+      },
+      "paired_inputs_ready": false
+    },
+    {
+      "decision_utc": "2026-12-07T11:20:00+00:00",
+      "split": "test",
+      "quotes_complete": false,
+      "required_quote_ids": [
+        "A2"
+      ],
+      "curve": {
+        "curve_id": "undelivered_fix",
+        "observed_at": "2026-12-07T11:17:00+00:00",
+        "available_at": "2026-12-07T11:19:00+00:00",
+        "status": "unsupported_curve_metadata"
+      },
+      "paired_inputs_ready": false
+    },
+    {
+      "decision_utc": "2026-12-07T11:25:00+00:00",
+      "split": "test",
+      "quotes_complete": true,
+      "required_quote_ids": [
+        "A2",
+        "B2"
+      ],
+      "curve": {
+        "curve_id": "term1",
+        "observed_at": "2026-12-07T11:20:00+00:00",
+        "available_at": "2026-12-07T11:24:00+00:00",
+        "status": "ready",
+        "last_pillar": "2033-12-31",
+        "discount_factors": {
+          "2031-12-23": 0.8343375823463262
+        }
+      },
+      "paired_inputs_ready": true
+    }
+  ],
+  "paired_ready": 2
+}

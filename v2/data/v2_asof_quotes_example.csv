@@ -1,0 +1,11 @@
+quote_id,revision,available_at,action,as_of,reference,currency,seniority,maturity,quote_type,convention,bid,ask,recovery,source,quality
+A0,0,2026-12-07T09:03:00Z,PUBLISH,2026-12-07T09:02:00Z,Aster,USD,senior,2031-12-20,PAR_SPREAD_BP,demo-usd-quarterly,99,101,.4,vendorA,synthetic
+A1,0,2026-12-07T09:58:00Z,PUBLISH,2026-12-07T09:55:00Z,Aster,USD,senior,2031-12-20,PAR_SPREAD_BP,demo-usd-quarterly,103,105,.4,vendorA,synthetic
+A1,1,2026-12-07T10:10:00Z,CORRECT,2026-12-07T09:55:00Z,Aster,USD,senior,2031-12-20,PAR_SPREAD_BP,demo-usd-quarterly,120,122,.4,vendorA,synthetic
+A1,2,2026-12-07T10:30:00Z,CANCEL,2026-12-07T09:55:00Z,Aster,USD,senior,2031-12-20,PAR_SPREAD_BP,demo-usd-quarterly,,,,vendorA,synthetic
+A2,0,2026-12-07T11:05:00Z,PUBLISH,2026-12-07T10:58:00Z,Aster,USD,senior,2031-12-20,PAR_SPREAD_BP,demo-usd-quarterly,108,110,.4,vendorA,synthetic
+B0,0,2026-12-07T09:54:00Z,PUBLISH,2026-12-07T09:52:00Z,Birch,USD,senior,2031-12-20,PAR_SPREAD_BP,demo-usd-quarterly,130,132,.4,vendorA,synthetic
+B1,0,2026-12-07T10:08:00Z,PUBLISH,2026-12-07T10:04:00Z,Birch,USD,senior,2031-12-20,PAR_SPREAD_BP,demo-usd-quarterly,136,138,.4,vendorA,synthetic
+C0,0,2026-12-07T09:57:00Z,PUBLISH,2026-12-07T09:51:00Z,Aster,USD,senior,2031-12-20,CLEAN_UPFRONT_PCT,demo-usd-quarterly,3,4,.4,vendorA,synthetic
+D0,0,2026-12-07T09:59:00Z,PUBLISH,2026-12-07T09:58:00Z,Aster,USD,senior,2031-12-20,PAR_SPREAD_BP,demo-usd-quarterly,200,208,.4,vendorB,synthetic
+B2,0,2026-12-07T11:21:00Z,PUBLISH,2026-12-07T11:14:00Z,Birch,USD,senior,2031-12-20,PAR_SPREAD_BP,demo-usd-quarterly,140,142,.4,vendorA,synthetic

@@ -1,0 +1,172 @@
+{
+  "scope": "Synthetic deterministic USD marks; recovery of par, no accrued coupon on default.",
+  "principal_usd": 1000000.0,
+  "maturity_years": 5.0,
+  "fixture": {
+    "rate_nodes_year": [
+      1.0,
+      3.25,
+      5.0
+    ],
+    "rates_decimal": [
+      0.025,
+      0.031,
+      0.036
+    ],
+    "issuer_nodes_year": [
+      1.5,
+      3.0,
+      5.0
+    ],
+    "issuer_hazard_decimal": [
+      0.006,
+      0.01,
+      0.017
+    ],
+    "reference_nodes_year": [
+      0.75,
+      3.5,
+      5.0
+    ],
+    "reference_hazard_decimal": [
+      0.011,
+      0.018,
+      0.023
+    ],
+    "common_nodes_year": [
+      2.0,
+      4.0,
+      5.0
+    ],
+    "common_hazard_decimal": [
+      0.0025,
+      0.0045,
+      0.007
+    ],
+    "issuer_recovery": 0.35,
+    "reference_recovery": 0.4
+  },
+  "corporate_bond": {
+    "scheduled_annuity": 4.501275774691474,
+    "survival_principal": 0.8059367608802747,
+    "discounted_default_by_cause": {
+      "issuer": 0.05153959110361637
+    },
+    "recoveries": {
+      "issuer": 0.35
+    },
+    "coupon": 0.045,
+    "pv_usd": 1026533.0276276567,
+    "independent_pv_error_per_dollar": 0.0
+  },
+  "cln_coupon": 0.051,
+  "cln_cases": {
+    "reference_only": {
+      "scheduled_annuity": 4.441503626116429,
+      "survival_principal": 0.7788007830714049,
+      "discounted_default_by_cause": {
+        "issuer_only": 0.0,
+        "reference_only": 0.08137122093554065,
+        "common": 0.0
+      },
+      "recoveries": {
+        "issuer_only": 0.35,
+        "reference_only": 0.4,
+        "common": 0.35
+      },
+      "pv_usd": 1037865.956377559,
+      "par_coupon": 0.042474518639385124,
+      "undiscounted_event_probability": {
+        "issuer_only": 0.0,
+        "reference_only": 0.08812284824138508,
+        "common": 0.0
+      },
+      "joint_survival_probability": 0.911877151758615,
+      "independent_pv_error_per_dollar": 0.0,
+      "independent_cause_max_error": 0.0
+    },
+    "independent_issuer_and_reference": {
+      "scheduled_annuity": 4.341683965440308,
+      "survival_principal": 0.7349153180090687,
+      "discounted_default_by_cause": {
+        "issuer_only": 0.04905001653605471,
+        "reference_only": 0.07941534282498948,
+        "common": 0.0
+      },
+      "recoveries": {
+        "issuer_only": 0.35,
+        "reference_only": 0.4,
+        "common": 0.35
+      },
+      "pv_usd": 1005274.8431641394,
+      "par_coupon": 0.049785069754932194,
+      "undiscounted_event_probability": {
+        "issuer_only": 0.053568253052812966,
+        "reference_only": 0.0859389206213525,
+        "common": 0.0
+      },
+      "joint_survival_probability": 0.8604928263258346,
+      "independent_pv_error_per_dollar": 0.0,
+      "independent_cause_max_error": 0.0
+    },
+    "dependent_issuer_priority": {
+      "scheduled_annuity": 4.377849902662779,
+      "survival_principal": 0.750511728837068,
+      "discounted_default_by_cause": {
+        "issuer_only": 0.031590102201941306,
+        "reference_only": 0.06216651285702592,
+        "common": 0.017953499691855328
+      },
+      "recoveries": {
+        "issuer_only": 0.35,
+        "reference_only": 0.4,
+        "common": 0.35
+      },
+      "pv_usd": 1015988.9396785089,
+      "par_coupon": 0.04734776430576485,
+      "undiscounted_event_probability": {
+        "issuer_only": 0.03452126207214033,
+        "reference_only": 0.06712485754609099,
+        "common": 0.019599630861924316
+      },
+      "joint_survival_probability": 0.8787542495198444,
+      "independent_pv_error_per_dollar": 0.0,
+      "independent_cause_max_error": 6.938893903907228e-18
+    },
+    "dependent_reference_write_down_first": {
+      "scheduled_annuity": 4.377849902662779,
+      "survival_principal": 0.750511728837068,
+      "discounted_default_by_cause": {
+        "issuer_only": 0.031590102201941306,
+        "reference_only": 0.06216651285702592,
+        "common": 0.017953499691855328
+      },
+      "recoveries": {
+        "issuer_only": 0.35,
+        "reference_only": 0.4,
+        "common": 0.13999999999999999
+      },
+      "pv_usd": 1012218.7047432192,
+      "par_coupon": 0.04820897129529558,
+      "undiscounted_event_probability": {
+        "issuer_only": 0.03452126207214033,
+        "reference_only": 0.06712485754609099,
+        "common": 0.019599630861924316
+      },
+      "joint_survival_probability": 0.8787542495198444,
+      "independent_pv_error_per_dollar": 0.0,
+      "independent_cause_max_error": 6.938893903907228e-18
+    }
+  },
+  "tie_rule_difference_usd": 3770.2349352897145,
+  "gates": {
+    "v1_riskfree_issuer_limit": true,
+    "independent_bond_quadrature": true,
+    "competing_clocks_joint_flat_closed_form": true,
+    "independent_piecewise_cln_quadrature": true,
+    "independent_piecewise_cause_integrals": true,
+    "no_double_counting_probability_mass": true,
+    "independence_has_zero_tie": true,
+    "tie_only_changes_common_leg": true
+  }
+}

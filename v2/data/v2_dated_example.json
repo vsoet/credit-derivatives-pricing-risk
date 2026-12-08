@@ -1,0 +1,70 @@
+{
+  "convention": "USD_SOFR_HISTORICAL_CONVERTER",
+  "trade_date": "2027-03-19",
+  "calendar": {
+    "source": "Fictional weekend calendar with an invented Monday closure; not a market calendar.",
+    "coverage_from": "2026-01-01",
+    "coverage_through": "2039-12-31",
+    "holidays": [
+      "2027-03-22"
+    ]
+  },
+  "ois_quotes": [
+    {
+      "months": 1,
+      "annual_decimal": 0.02
+    },
+    {
+      "months": 3,
+      "annual_decimal": 0.0205
+    },
+    {
+      "months": 6,
+      "annual_decimal": 0.021
+    },
+    {
+      "months": 12,
+      "annual_decimal": 0.0215
+    },
+    {
+      "months": 24,
+      "annual_decimal": 0.022
+    },
+    {
+      "months": 36,
+      "annual_decimal": 0.0225
+    },
+    {
+      "months": 60,
+      "annual_decimal": 0.023
+    },
+    {
+      "months": 84,
+      "annual_decimal": 0.024
+    },
+    {
+      "months": 120,
+      "annual_decimal": 0.025
+    }
+  ],
+  "contracts": [
+    {
+      "id": "fictional-a-5y",
+      "maturity": "2032-03-20",
+      "quote_type": "CONVENTIONAL_SPREAD_BP",
+      "spread_bp": 135,
+      "coupon_bp": 100,
+      "recovery": 0.4,
+      "notional_usd": 1000000
+    },
+    {
+      "id": "fictional-b-par",
+      "maturity": "2029-03-20",
+      "quote_type": "CONVENTIONAL_SPREAD_BP",
+      "spread_bp": 175,
+      "coupon_bp": 175,
+      "recovery": 0.35,
+      "notional_usd": 750000
+    }
+  ]
+}

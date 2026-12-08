@@ -1,0 +1,170 @@
+{
+  "currency": "USD",
+  "discount": {
+    "nodes_years": [
+      1,
+      3,
+      5
+    ],
+    "levels_annual": [
+      0.027,
+      0.031,
+      0.035
+    ]
+  },
+  "entities": {
+    "Aster": {
+      "hazard": {
+        "nodes_years": [
+          1,
+          3,
+          5
+        ],
+        "levels_annual": [
+          0.01,
+          0.015,
+          0.02
+        ]
+      },
+      "recovery": 0.4
+    },
+    "Birch": {
+      "hazard": {
+        "nodes_years": [
+          1,
+          3,
+          5
+        ],
+        "levels_annual": [
+          0.018,
+          0.022,
+          0.026
+        ]
+      },
+      "recovery": 0.25
+    },
+    "Dealer": {
+      "hazard": {
+        "nodes_years": [
+          1,
+          3,
+          5
+        ],
+        "levels_annual": [
+          0.009,
+          0.012,
+          0.017
+        ]
+      },
+      "recovery": 0.3
+    }
+  },
+  "positions": [
+    {
+      "id": "note_reference_only",
+      "kind": "cln",
+      "reference": "Aster",
+      "maturity_years": 5,
+      "signed_notional": 1000000,
+      "coupon": 0.039
+    },
+    {
+      "id": "ref_cds",
+      "kind": "cds",
+      "reference": "Aster",
+      "maturity_years": 5,
+      "signed_notional": 600000,
+      "coupon": 0.0095
+    },
+    {
+      "id": "note_vulnerable",
+      "kind": "vulnerable_cln",
+      "reference": "Aster",
+      "issuer": "Dealer",
+      "maturity_years": 5,
+      "signed_notional": 400000,
+      "coupon": 0.048,
+      "common_shock": {
+        "nodes_years": [
+          1,
+          3,
+          5
+        ],
+        "levels_annual": [
+          0.002,
+          0.003,
+          0.004
+        ]
+      },
+      "simultaneous_settlement": "issuer_priority"
+    },
+    {
+      "id": "birch_bond",
+      "kind": "corporate_bond",
+      "issuer": "Birch",
+      "maturity_years": 3,
+      "signed_notional": 200000,
+      "coupon": 0.05,
+      "payments_per_year": 2
+    },
+    {
+      "id": "birch_cds",
+      "kind": "cds",
+      "reference": "Birch",
+      "maturity_years": 3,
+      "signed_notional": -100000,
+      "coupon": 0.014
+    },
+    {
+      "id": "rate_overlay",
+      "kind": "risk_free_zcb",
+      "maturity_years": 3,
+      "signed_notional": -100000
+    },
+    {
+      "id": "dealer_cds",
+      "kind": "cds_vulnerable_seller",
+      "maturity_years": 5,
+      "signed_notional": 250000,
+      "reference": "Aster",
+      "dealer": "Dealer",
+      "coupon": 0.01,
+      "common_shock": {
+        "nodes_years": [
+          1,
+          3,
+          5
+        ],
+        "levels_annual": [
+          0.002,
+          0.003,
+          0.004
+        ]
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "unshocked"
+    },
+    {
+      "id": "issuer_stress",
+      "hazard_multipliers": {
+        "Dealer": 1.5
+      }
+    },
+    {
+      "id": "combined",
+      "discount_forward_shocks_bp": [
+        40,
+        90,
+        60
+      ],
+      "hazard_multipliers": {
+        "Aster": 1.5,
+        "Birch": 1.25,
+        "Dealer": 1.2
+      }
+    }
+  ]
+}

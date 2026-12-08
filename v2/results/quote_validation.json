@@ -1,0 +1,83 @@
+{
+  "as_of_utc": "2026-12-07T12:00:00+00:00",
+  "max_age_hours": 5.0,
+  "input_sha256": "4bfa8692ca1c265acedf216068eec47e6889e5af0d6b8c601fbc7f7f420a7cec",
+  "row_count": 7,
+  "accepted": [
+    {
+      "as_of": "2026-12-07T09:55:00+00:00",
+      "reference": "Aster",
+      "currency": "USD",
+      "seniority": "SENIOR",
+      "maturity": "2027-12-20",
+      "quote_type": "PAR_SPREAD_BP",
+      "convention": "SYNTH_USD_QTR",
+      "bid": 58.0,
+      "ask": 62.0,
+      "recovery": 0.4,
+      "source": "synthetic_demo",
+      "quality": "synthetic",
+      "mid": 60.0,
+      "half_width": 2.0,
+      "line": 2
+    },
+    {
+      "as_of": "2026-12-07T10:05:00+00:00",
+      "reference": "Aster",
+      "currency": "USD",
+      "seniority": "SENIOR",
+      "maturity": "2029-12-20",
+      "quote_type": "PAR_SPREAD_BP",
+      "convention": "SYNTH_USD_QTR",
+      "bid": 77.0,
+      "ask": 83.0,
+      "recovery": 0.4,
+      "source": "synthetic_demo",
+      "quality": "synthetic",
+      "mid": 80.0,
+      "half_width": 3.0,
+      "line": 3
+    },
+    {
+      "as_of": "2026-12-07T10:05:00+00:00",
+      "reference": "Aster",
+      "currency": "USD",
+      "seniority": "SENIOR",
+      "maturity": "2031-12-20",
+      "quote_type": "PAR_SPREAD_BP",
+      "convention": "SYNTH_USD_QTR",
+      "bid": 90.0,
+      "ask": 100.0,
+      "recovery": 0.4,
+      "source": "synthetic_demo",
+      "quality": "synthetic",
+      "mid": 95.0,
+      "half_width": 5.0,
+      "line": 4
+    }
+  ],
+  "rejected": [
+    {
+      "line": 5,
+      "reason": "crossed_market"
+    },
+    {
+      "line": 6,
+      "reason": "stale_timestamp"
+    },
+    {
+      "line": 7,
+      "reason": "future_timestamp"
+    },
+    {
+      "line": 8,
+      "reason": "missing_bid_or_ask"
+    }
+  ],
+  "reason_counts": {
+    "crossed_market": 1,
+    "future_timestamp": 1,
+    "missing_bid_or_ask": 1,
+    "stale_timestamp": 1
+  }
+}

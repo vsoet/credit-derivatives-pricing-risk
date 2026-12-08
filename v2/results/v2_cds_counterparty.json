@@ -1,0 +1,72 @@
+{
+  "scope": "Research-only unilateral seller credit risk, no collateral/netting or stochastic factors.",
+  "notional_for_display": 1000000.0,
+  "maturity_years": 5.0,
+  "contract_coupon": 0.012,
+  "reference_recovery": 0.4,
+  "dealer_recovery_base": 0.35,
+  "cases": {
+    "default_free_dealer": {
+      "riskfree_dealer_pv": 0.004796703865083525,
+      "unilateral_dealer_only": 0.0,
+      "unilateral_common": 0.0,
+      "total_adjustment": 0.0,
+      "protection_buyer_pv": 0.004796703865083525,
+      "stopped_cashflow_pv": 0.004796703865083518
+    },
+    "independent_dealer_and_reference": {
+      "riskfree_dealer_pv": 0.004796703865083525,
+      "unilateral_dealer_only": 0.00020507587989288743,
+      "unilateral_common": 0.0,
+      "total_adjustment": 0.00020507587989288743,
+      "protection_buyer_pv": 0.0045916279851906374,
+      "stopped_cashflow_pv": 0.004591627985190548
+    },
+    "shared_clock_fixed_marginals": {
+      "riskfree_dealer_pv": 0.004796703865083525,
+      "unilateral_dealer_only": 0.0001408187972323271,
+      "unilateral_common": 0.00954503314458993,
+      "total_adjustment": 0.009685851941822258,
+      "protection_buyer_pv": -0.004889148076738733,
+      "stopped_cashflow_pv": -0.004889148076738785
+    },
+    "full_dealer_recovery": {
+      "riskfree_dealer_pv": 0.004796703865083525,
+      "unilateral_dealer_only": 0.0,
+      "unilateral_common": 0.0,
+      "total_adjustment": 0.0,
+      "protection_buyer_pv": 0.004796703865083525,
+      "stopped_cashflow_pv": 0.004796703865083518
+    },
+    "no_positive_exposure": {
+      "riskfree_dealer_pv": -0.05560496996197436,
+      "unilateral_dealer_only": 0.0,
+      "unilateral_common": 0.0,
+      "total_adjustment": 0.0,
+      "protection_buyer_pv": -0.05560496996197436,
+      "stopped_cashflow_pv": -0.05560496996197436
+    }
+  },
+  "flat_zero_coupon": {
+    "direct": {
+      "riskfree_dealer_pv": 0.0556088652096153,
+      "unilateral_dealer_only": 0.0010183160412273284,
+      "unilateral_common": 0.010036413241435033,
+      "total_adjustment": 0.011054729282662362,
+      "protection_buyer_pv": 0.04455413592695294
+    },
+    "analytic_dealer_only": 0.001018316041227328,
+    "analytic_common": 0.010036413241435033,
+    "max_unit_error": 4.336808689942018e-19
+  },
+  "max_stopped_cashflow_unit_error": 8.933825901280557e-17,
+  "gates": {
+    "v1_limit": true,
+    "zero_loss_given_dealer_default": true,
+    "zero_positive_exposure": true,
+    "all_adjustments_nonnegative": true,
+    "same_reference_only_baseline_for_same_marginal": true,
+    "stopped_contract_cashflows_reconcile": true,
+    "flat_zero_coupon_closed_form": true
+  }
+}

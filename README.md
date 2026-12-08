@@ -1,5 +1,7 @@
 # Credit Derivatives Pricing & Risk
 
+**V2 research release:** [synthetic examples, downloads and results](https://vsoet.github.io/credit-derivatives-pricing-risk/v2/) · [V2 source and reproduction](v2/).
+
 How much of a five-year credit-linked note's risk can one credit default swap hedge? This project prices the CDS, infers a risk-neutral default curve from synthetic quotes, then prices and hedges a USD 1 million note. A 25 bp spread widening costs the unhedged note about USD 11,161. The fixed CDS hedge reduces that move to roughly two cents, while an immediate reference default leaves about USD 4,944 of hedged P&L.
 
 **Start here:** [Note and hedge results](CLN_Hedge_Report.md) · [Model and calibration](MODEL_AND_CALIBRATION.md) · [Reproduce the experiments](#reproduce-everything)

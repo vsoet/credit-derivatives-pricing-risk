@@ -1,0 +1,49 @@
+{
+  "max_age_hours": 1,
+  "required_series": [
+    {
+      "reference": "Aster",
+      "currency": "USD",
+      "seniority": "senior",
+      "maturity": "2031-12-20",
+      "quote_type": "PAR_SPREAD_BP",
+      "convention": "demo-usd-quarterly",
+      "source": "vendorA"
+    },
+    {
+      "reference": "Birch",
+      "currency": "USD",
+      "seniority": "senior",
+      "maturity": "2031-12-20",
+      "quote_type": "PAR_SPREAD_BP",
+      "convention": "demo-usd-quarterly",
+      "source": "vendorA"
+    }
+  ],
+  "decisions": [
+    {
+      "time": "2026-12-07T10:00:00Z",
+      "split": "train"
+    },
+    {
+      "time": "2026-12-07T10:20:00Z",
+      "split": "validation"
+    },
+    {
+      "time": "2026-12-07T10:40:00Z",
+      "split": "test"
+    },
+    {
+      "time": "2026-12-07T11:00:00Z",
+      "split": "test"
+    },
+    {
+      "time": "2026-12-07T11:20:00Z",
+      "split": "test"
+    },
+    {
+      "time": "2026-12-07T11:25:00Z",
+      "split": "test"
+    }
+  ]
+}

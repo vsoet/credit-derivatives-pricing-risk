@@ -1,0 +1,35 @@
+{
+  "convention": "USD_SOFR_HISTORICAL_CONVERTER",
+  "currency": "USD",
+  "trade_date": "2027-03-19",
+  "spot_date": "2027-03-24",
+  "calendar_source": "Fictional weekend calendar with an invented Monday closure; not a market calendar.",
+  "discount_last_knot": "2037-03-24",
+  "contracts": [
+    {
+      "id": "fictional-a-5y",
+      "maturity": "2032-03-20",
+      "step_in": "2027-03-20",
+      "settlement": "2027-03-25",
+      "accrued_days": 89,
+      "accrued": 2472.2222222222226,
+      "cash": 13387.095252566705,
+      "upfront": 0.015859317474788928,
+      "price": 98.4140682525211,
+      "flat_hazard": 0.022746396223021687
+    },
+    {
+      "id": "fictional-b-par",
+      "maturity": "2029-03-20",
+      "step_in": "2027-03-20",
+      "settlement": "2027-03-25",
+      "accrued_days": 89,
+      "accrued": 3244.791666666667,
+      "cash": -3244.791666666666,
+      "upfront": 8.673617379884035e-19,
+      "price": 100.0,
+      "flat_hazard": 0.02722222258063365
+    }
+  ],
+  "scope": "Constant hazard per contract; caller-supplied calendar; selected historical USD convention. No real-time coverage claim."
+}
