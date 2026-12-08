@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A synthetic study of tranche quote calibration, implied loss distributions, and credit-tail sensitivity to correlation shrinkage.">
+<title>Tranche Calibration and Correlation Shrinkage | Credit Derivatives Research</title>
+<style>
+:root {color-scheme:dark;--bg:#0a1420;--panel:#102236;--line:#30475f;--text:#edf2f8;--muted:#b2c3d4;--mint:#92e8cf;--focus:#ffe297}
+*,*::before,*::after {box-sizing:border-box}
+body {margin:0;background:var(--bg);color:var(--text);font:1rem/1.65 system-ui,sans-serif}
+main {max-width:72rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+nav,.actions {display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+a {color:var(--mint);text-underline-offset:.22em;overflow-wrap:anywhere}
+a:focus-visible,.table-scroll:focus-visible {outline:2px solid var(--focus);outline-offset:4px}
+header {padding:2.25rem 0 1.75rem;border-bottom:1px solid var(--line)}
+h1 {font-size:clamp(2rem,6vw,3.8rem);line-height:1.06;margin:.3rem 0 1rem;letter-spacing:-.035em}
+h2 {font-size:1.6rem;margin:2.3rem 0 .6rem;line-height:1.25}
+p {margin:.65em 0 1em}
+.eyebrow {color:var(--mint);text-transform:uppercase;font-size:.8rem;font-weight:750;letter-spacing:.09em}
+.lede,.caption,footer {color:var(--muted)}
+.actions a {display:inline-block;padding:.5rem .75rem;border:1px solid var(--line);border-radius:.45rem}
+.actions a:first-child {color:var(--bg);background:var(--mint);font-weight:700}
+.cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem;margin:1.3rem 0}
+.card {padding:1rem;border:1px solid var(--line);border-radius:.6rem;background:var(--panel)}
+.card b {display:block;color:var(--mint);font-size:1.85rem;font-variant-numeric:tabular-nums;line-height:1.1;margin-bottom:.3rem}
+.table-scroll {overflow-x:auto;border:1px solid var(--line);border-radius:.5rem;max-width:100%}
+table {width:100%;min-width:49rem;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td {padding:.45rem .75rem;border-bottom:1px solid var(--line)}
+th {background:var(--panel)}
+th:first-child,td:first-child {text-align:left}
+td:not(:first-child),th:not(:first-child) {text-align:right}
+pre {padding:1rem;background:var(--panel);border-radius:.5rem;overflow:auto}
+footer {margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line)}
+li+li {margin-top:.45em}
+
+header .lede {max-width:54rem}
+code {overflow-wrap:anywhere}
+.cards .card small {display:block;color:var(--muted)}
+</style></head><body><main>
+<nav aria-label="Breadcrumb"><a href="../../">Project home</a><a href="../">Research studies</a><a href="../#baskets">Original Study 02</a></nav>
+<header><p class="eyebrow">Study 02 companion · Synthetic index credit</p>
+<h1>Tranche calibration and correlation shrinkage</h1>
+<p class="lede">Five exact tranche prices do not identify the loss distribution. And a more accurate correlation matrix does not necessarily deliver a more accurate senior-tranche risk estimate.</p>
+<div class="cards"><div class="card"><b>1.36%–5.61%</b>Probability of losing more than 30%<small>Range across laws matching all five mids exactly within solver tolerance</small></div>
+<div class="card"><b>34% lower</b>Correlation error with MP clipping<small>125 names, short window; no improvement in senior ETL error</small></div></div>
+<div class="actions"><a href="../../sandbox/#tranche-tail">Compare the two exact fits</a>
+<a href="tranche-inverse-source.zip">Download code, tests and results</a>
+<a href="implied_laws.csv">Loss distributions (CSV)</a><a href="shrinkage_results.csv">Shrinkage trials (CSV)</a>
+<a href="SHA256SUMS.txt">Verify downloads</a>
+<a href="https://github.com/vsoet/credit-derivatives-pricing-risk/tree/main/research/tranche-inverse">View source on GitHub</a></div>
+</header><article><p><strong>The same five exact synthetic mid-quotes admit a 1.36%–5.61% probability of portfolio losses above 30%.</strong> Allowing prices anywhere in the quoted bid–ask bands widens that interval to <strong>1.28%–5.68%</strong>. The separate correlation experiment shows why fitting the correlation matrix alone is not enough: Marchenko–Pastur clipping improved correlation estimation in all four settings, without consistently improving senior expected tranche loss.</p>
+<p>No CDX or iTraxx observations, constituent data or dealer quotes are used. These are index-style synthetic contracts and controlled experiments. The original Study 02 pricing and existing sandbox pricers are unchanged.</p>
+<h2 id="1-five-synthetic-market-style-quotes">1. Five synthetic market-style quotes</h2>
+<p>The index contains 125 exchangeable equally weighted names with 40% fixed recovery, an annual constant marginal hazard of 1.6%, and a five-year default probability of 7.6884%. Discounting is flat at 3%. Protection and premiums settle quarterly; premium accrues on end-of-period remaining tranche notional, without accrued-on-default. This is not a complete street marking convention.</p>
+<p>The quote is the upfront paid by the protection buyer, in basis points of <strong>tranche</strong> notional, at the specified fixed running coupon. A negative upfront, as for the unfitted 30–60% tranche, means the protection buyer receives cash initially under that coupon.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Research results table"><table>
+<thead>
+<tr>
+<th>Tranche</th>
+<th style="text-align: right;">Running coupon (bp)</th>
+<th style="text-align: right;">Synthetic upfront mid (bp)</th>
+<th style="text-align: right;">Bid–ask half-width (bp)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3%</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">2542.09</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>3–7%</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">1896.25</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>7–10%</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">1108.32</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>10–15%</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">615.20</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>15–30%</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">54.62</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table></div>
+<p>The latent quote generator mixes Clayton parameters 0.33 and 1.45, with weight 0.32 on the larger parameter. The displayed mids add fixed perturbations of +4, −3, +1.5, −2 and +2 upfront bp. This tests calibration with bounded quote noise, not robustness on anonymized dealer data.</p>
+<h2 id="2-the-constrained-inverse-problem">2. The constrained inverse problem</h2>
+<p>Let K be the number of defaults by year five. Conditional on K=k, choose k names uniformly without replacement. Their default times are independently assigned from the marginal hazard distribution truncated at year five. At each earlier date t the conditional count is Binomial(k, F(t)/F(5)), nested in time on the same paths. Therefore E[K]/125=F(5) gives each name the specified survival curve on the modeled horizon. There are 126 terminal counts and only five quotes, normalization and the marginal moment condition.</p>
+<p>For attachment a and detachment d the fractional tranche loss is g(L)=clip((L−a)/(d−a),0,1), with L=0.60K/125. For each possible terminal count we compute the conditional expected tranche-loss curve and discount its increments for protection and the surviving notional for premium. Consequently every upfront quote is a linear map A_i p of the terminal probability vector p. We impose p≥0, normalization, the index marginal, and every bid–ask inequality. These conditions construct one positive joint law for the modeled cash flows: expected losses are nondecreasing across dates, equity loss is increasing and concave in detachment, and tranche prices are additive when expressed as same-coupon portfolio-notional cash flows. This is not an arbitrage certificate for arbitrary maturities, discounting or conventions outside this model.</p>
+<p>The selected regularized law minimizes squared mid errors in units of quote half-widths plus a weighted quadratic distance to a prior, with penalty 0.04 and positive prior floor 0.001 in the weights. We use low- and high-dependence Clayton priors. A separate feasible linear minimization of the gradient bounds the convex objective gaps by 3.3×10⁻⁶ under the numerical constraints. Neither prior is treated as observed data.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Research results table"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Max mid error (upfront bp)</th>
+<th style="text-align: center;">Fits all quoted bands?</th>
+<th style="text-align: right;">P(portfolio loss &gt;30%)</th>
+<th style="text-align: right;">Held-out 30–60% upfront (bp)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Synthetic truth</td>
+<td style="text-align: right;">4.00</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: right;">3.208%</td>
+<td style="text-align: right;">−337.74</td>
+</tr>
+<tr>
+<td>Regularized, mild prior</td>
+<td style="text-align: right;">0.0015</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: right;">3.373%</td>
+<td style="text-align: right;">−338.91</td>
+</tr>
+<tr>
+<td>Regularized, systemic prior</td>
+<td style="text-align: right;">0.0030</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: right;">3.169%</td>
+<td style="text-align: right;">−338.41</td>
+</tr>
+<tr>
+<td>Single Clayton</td>
+<td style="text-align: right;">86.22</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: right;">3.090%</td>
+<td style="text-align: right;">−380.78</td>
+</tr>
+<tr>
+<td>Two-regime Clayton</td>
+<td style="text-align: right;">3.84</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: right;">3.219%</td>
+<td style="text-align: right;">−337.94</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Clayton default indicator law at the horizon uses shared gamma frailty V with shape 1/θ and scale one. Conditional on V, each name defaults independently with probability exp(−V(p₅^(−θ)−1)). The resulting joint k-name default probability is (k p₅^(−θ)−k+1)^(−1/θ). The fitted ordered mixture uses θ=0.322 and 1.376 with 33.9% weight on the latter. All four starts attained nearly identical objectives; the scaled Jacobian singular values were about 626, 57, and 2.14. This is a local sensitivity diagnostic, not a global uniqueness proof. The mixture is deliberately well specified against the synthetic generator. Frailty is used for the terminal indicators; the binomial-thinning clock, not a Clayton copula on the entire time-to-default vector, generates the time grid.</p>
+<h3 id="what-the-five-quotes-actually-identify">What the five quotes actually identify</h3>
+<p>Each bound is a linear-program endpoint with a nonnegative probability witness, saved in <code>results/implied_laws.csv</code>. This is a scenario identification range, not a statistical confidence interval.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Research results table"><table>
+<thead>
+<tr>
+<th>Unfitted risk</th>
+<th style="text-align: right;">Exact observed mids</th>
+<th style="text-align: right;">Quote bands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P(portfolio loss &gt;30%)</td>
+<td style="text-align: right;">1.364% to 5.612%</td>
+<td style="text-align: right;">1.284% to 5.685%</td>
+</tr>
+<tr>
+<td>30–60% upfront at 100 bp coupon</td>
+<td style="text-align: right;">−339.24 to −337.24 bp</td>
+<td style="text-align: right;">−346.45 to −330.04 bp</td>
+</tr>
+</tbody>
+</table></div>
+<p>The held-out tranche price is much better pinned than the digital tail probability. Near-identical mids do not resolve where beyond 30% the losses sit. An adverse fixture raises the 15–30% quote to 702.84 bp, below that tranche’s standalone feasible maximum; it is infeasible <em>jointly</em> at the original bands. The least common half-width multiplier in this model is 32.22. The solver reports infeasibility rather than forcing a curve.</p>
+<h2 id="3-standalone-gaussian-base-correlation-diagnostic">3. Standalone Gaussian base-correlation diagnostic</h2>
+<p>At each date, Gaussian equity expected loss at detachment d is integrated over a standard-normal factor with fixed marginal F(t). Bootstrap the next detachment using the difference between its equity leg and the already-pinned attachment equity leg, under the <strong>coupon of the tranche being calibrated</strong>. Bracket price roots on [0, .98] and retain the lowest bracketed root if multiple appear; roots not crossing the grid are not certified absent. The base correlations at 3/7/10/15/30% are <strong>.5715/.5754/.5796/.5892/.6223</strong>. The bootstrapped quote residual on the calibration quadrature is below 3×10⁻¹⁰ upfront bp; doubling its quadrature order changes implied prices by at most <strong>0.163 bp</strong>, still well inside every bid–ask band. The five nodes pass strike concavity and calendar ETL checks at the modeled dates. That does not validate a continuous correlation interpolation or turn the skew into one joint copula. The coherent count-law fit above provides the joint-law guarantee in this study.</p>
+<h2 id="4-random-matrix-link-correlation-error-is-not-tail-error">4. Random-matrix link: correlation error is not tail error</h2>
+<p>A separate Gaussian market-plus-five-sector data generator supplies a known population correlation for 50- and 125-name indexes. Each estimator sees only its finite training sample; no terminal credit path is used for fitting. Five-year PDs range from 4% to 12% (mean 8%) and stay fixed across methods, with 40% recovery. There are 12 training repeats per cell and 65,536 fresh common-random-number credit paths per repeat; all estimates are compared with the oracle using the same paths. Short-window raw sample matrices are rank deficient, which a symmetric square root handles without a ridge.</p>
+<ul>
+<li><strong>Sample:</strong> demean and standardize columns on the training window.</li>
+<li><strong>MP clipping:</strong> retain eigenvalues above (1+√(N/(T−1)))², replace the rest including numerical zeros by their average, and restore unit diagonal by congruence. This applies the white-noise MP edge as a heuristic, not as a theorem for the heterogeneous factor generator.</li>
+<li><strong>Ledoit–Wolf:</strong> estimate shrinkage of the standardized sample covariance toward scaled identity, then normalize to correlation. This target can shrink genuine market dependence along with estimation noise.</li>
+</ul>
+<p>Values below are averaged over training repeats. ETL errors are bp of <strong>tranche</strong> notional at year five, not upfront prices.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Research results table"><table>
+<thead>
+<tr>
+<th>Names / observations</th>
+<th style="text-align: right;">Off-diagonal RMSE: Sample / MP / LW</th>
+<th style="text-align: right;">15–30% ETL mean absolute error: Sample / MP / LW</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50 / 38</td>
+<td style="text-align: right;">.1534 / .0953 / .1351</td>
+<td style="text-align: right;">49.10 / 43.34 / 94.03</td>
+</tr>
+<tr>
+<td>50 / 150</td>
+<td style="text-align: right;">.0777 / .0588 / .0724</td>
+<td style="text-align: right;">29.41 / 26.34 / 29.58</td>
+</tr>
+<tr>
+<td>125 / 94</td>
+<td style="text-align: right;">.0955 / .0633 / .0916</td>
+<td style="text-align: right;">19.61 / 20.23 / 51.07</td>
+</tr>
+<tr>
+<td>125 / 375</td>
+<td style="text-align: right;">.0494 / .0372 / .0485</td>
+<td style="text-align: right;">18.15 / 17.42 / 18.35</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 125 names and 94 observations, MP reduces correlation RMSE by 0.0322 (repeat SE 0.0006), but its ETL mean absolute error is 0.62 bp worse (repeat SE 2.96 bp): no clear improvement in that tail metric. Ledoit–Wolf in this setting has a <strong>−50.46 bp signed ETL bias</strong>; its error on P(loss &gt;30%) is 0.124 percentage points versus 0.055 (sample) and 0.054 (MP). This is a counterexample to selecting a risk estimator by matrix RMSE alone, not a claim that a particular shrinkage method always wins. Return correlation can be studied as a regularizer or prior, but this simulation assumes it equals latent credit dependence by construction; observed equity/credit correlations cannot be substituted for risk-neutral tranche dependence without a model and out-of-sample checks.</p>
+<h2 id="reproduce-and-validate">Reproduce and validate</h2>
+<p>Tested on Windows, Python 3.13.5, NumPy 2.1.3, SciPy 1.15.3. Fourteen unit tests cover exact cash-flow reconstruction, Clayton marginal and bivariate checks, the positive-law constraints, quote infeasibility, Gaussian recovery of known base correlation, and the shrinkage estimators. Both calculation groups reproduced their generated JSON and CSV byte for byte on the test environment. The optional scikit-learn cross-check is not a runtime dependency.</p>
+<pre><code class="language-powershell">python -m pip install -r requirements.txt
+$env:OPENBLAS_NUM_THREADS='1'
+python -B -m unittest -v
+python -B inverse.py
+$env:OPENBLAS_NUM_THREADS='2'
+python -B shrinkage.py
+</code></pre>
+<p>Methodology: <a href="https://www.mathnet.ru/eng/msb4101">Marchenko–Pastur (1967)</a>; <a href="https://arxiv.org/abs/cond-mat/9810255">Laloux et al., spectral cleaning of financial correlations</a>; <a href="https://doi.org/10.1016/S0047-259X(03)00096-4">Ledoit–Wolf (2004)</a>; <a href="https://doi.org/10.1080/01621459.1988.10478671">Marshall &amp; Olkin (1988), multivariate frailty-mixture construction</a>. The frailty reference does not mean a Marshall–Olkin common-shock copula was fitted.</p></article>
+<footer>Synthetic research only. No observed CDX/iTraxx quotes or licensed data.</footer>
+</main></body></html>

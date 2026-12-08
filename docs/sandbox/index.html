@@ -2,13 +2,13 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="An in-browser synthetic CDS, CLN, hedge and copula risk engine.">
 <title>Credit Risk Sandbox | Credit Derivatives Pricing &amp; Risk</title>
-<link rel="stylesheet" href="sandbox.css"><script src="engine.js" defer></script><script src="app.js" defer></script><script src="replay.js" defer></script><script src="collateral.js" defer></script></head>
+<link rel="stylesheet" href="sandbox.css"><script src="engine.js" defer></script><script src="app.js" defer></script><script src="replay.js" defer></script><script src="collateral.js" defer></script><script src="tranche-tail.js" defer></script></head>
 <body><main><header>
 <nav aria-label="Project pages"><a href="../">Project overview</a><a href="../v2/">V2 toolkit</a><a href="../research/">Research studies</a><span aria-current="page">Sandbox</span></nav>
 <p class="kicker">Credit Derivatives Pricing &amp; Risk <span class="pill">Synthetic · runs in your browser</span></p>
 <h1>Credit Risk Sandbox</h1>
 <p class="lede">Build a CDS curve from live inputs, shock a CLN hedge, and see how the same default probabilities produce different tranche losses.</p>
-<nav aria-label="Sandbox sections"><a href="#curve">01 Curve &amp; hedge</a><a href="#basket">02 Basket &amp; tranches</a><a href="#recovery-lock">03 Recovery lock</a><a href="#jump-replay">04 Jump-CIR replay</a><a href="#collateral-gap-risk">05 Collateral &amp; gap risk</a><a href="#methods">Model notes</a></nav></header>
+<nav aria-label="Sandbox sections"><a href="#curve">01 Curve &amp; hedge</a><a href="#basket">02 Basket &amp; tranches</a><a href="#recovery-lock">03 Recovery lock</a><a href="#jump-replay">04 Jump-CIR replay</a><a href="#collateral-gap-risk">05 Collateral &amp; gap risk</a><a href="#tranche-tail">06 Same quotes, different tail risk</a><a href="#methods">Model notes</a></nav></header>
 <noscript>This sandbox needs JavaScript to calculate. The <a href="../research/">research studies</a> have static results.</noscript>
 <section id="curve"><p class="kicker">01 · Single-name credit</p><h2>Curve, shocks and hedge</h2>
 <div class="layout">
@@ -122,6 +122,39 @@
 <a href="../research/bilateral-xva/">Read the bilateral XVA study</a> · <a href="../research/bilateral-xva/scenarios.csv">Download all 30 scenarios</a>
 </div></div></div>
 <noscript><p>JavaScript is needed to switch scenarios. See the <a href="../research/bilateral-xva/#results">published results table</a>.</p></noscript>
+</section>
+<section id="tranche-tail" aria-labelledby="tail-title">
+<p class="kicker">06 · Exact-fit comparison</p><h2 id="tail-title">Same quotes, different tail risk</h2>
+<p class="lede">Both five-year loss distributions match the same five synthetic tranche quotes exactly within solver tolerance. Move the threshold to see how differently they describe severe portfolio losses.</p>
+<div class="layout">
+<div class="panel">
+<div class="panelhead"><h3>Portfolio loss threshold</h3><button id="tail-reset" disabled>Reset to 30%</button></div>
+<label for="tail-threshold">Loss as a share of portfolio notional: <strong id="tail-cut">30.0%</strong></label>
+<input id="tail-threshold" type="range" min="1500" max="6000" step="10" value="3000" aria-valuetext="30.0% portfolio loss" disabled>
+<p class="note">Shows the probability that losses <strong>exceed</strong> the threshold, not that they equal or exceed it. The two distributions minimize and maximize that probability at 30% only; they are not bounds at other thresholds.</p>
+<a href="../research/tranche-inverse/">Methods, quote data and shrinkage results</a>
+</div>
+<div>
+<div class="tiles tail-tiles" aria-label="Probability of exceeding the selected threshold">
+<article><span>Low-tail fit at 30%</span><strong id="tail-low">—</strong><small>Five-year exceedance probability</small></article>
+<article><span>High-tail fit at 30%</span><strong id="tail-high">—</strong><small>Five-year exceedance probability</small></article>
+</div>
+<div class="panel chart">
+<svg id="tail-plot" role="img" aria-labelledby="tail-chart-title tail-chart-desc" viewBox="0 0 460 220">
+<title id="tail-chart-title">Portfolio loss exceedance curves</title>
+<desc id="tail-chart-desc">Two exact quote fits and a marker for the selected portfolio loss threshold. Numeric results are displayed above.</desc></svg>
+<div class="legend"><span class="swatch">Low-tail fit at 30%</span><span class="swatch stress">High-tail fit at 30% (dashed)</span></div>
+</div>
+<p class="status" role="status" id="tail-status">Loading verified loss distributions.</p>
+<details class="panel"><summary>Show the five exact-fit quotes</summary>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Same quoted and repriced upfront premiums">
+<table><thead><tr><th scope="col">Tranche</th><th scope="col">Quoted mid</th><th scope="col">Low-tail fit</th><th scope="col">High-tail fit</th></tr></thead><tbody id="tail-quotes"></tbody></table>
+</div>
+<p class="note">Upfront bp of tranche notional. The study uses a 500 bp running coupon for the 0–3% tranche and 100 bp for the others.</p>
+</details>
+</div>
+</div>
+<noscript><p>At the 30% cutoff: 1.36% versus 5.61%. <a href="../research/tranche-inverse/">Read the full study</a>.</p></noscript>
 </section>
 <section id="methods"><h2>What the engine assumes</h2>
 <div class="method-grid">

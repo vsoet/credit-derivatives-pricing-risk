@@ -24,3 +24,9 @@ From the repository root, run `node tests/sandbox-recovery.test.cjs` to verify s
 The explorer projects all 30 first-seed scenarios from the published bilateral XVA study. Changing correlation, margin window or policy selects a stored result, independently of live pricing. Only tested combinations are offered. CVA attributable to reference default in the window is a subset of total CDS CVA. Collateral funding adds VM financing and posted IM carry, excluding CLN funding benefits.
 
 Run python -B tests/export_collateral_scenarios.py to regenerate the projection and node tests/sandbox-collateral.test.cjs to verify it against the study.
+
+## Exact-fit tranche tail comparison
+
+The two stored distributions reproduce the same five synthetic Study 02 companion quote mids. They are extremal for strict exceedance of a 30% loss, not for all cutoffs. The browser sums probability mass above the selected threshold in integer portfolio-loss basis points, independently of the live tranche pricer.
+
+Regenerate with python -B tests/export_tranche_tail.py and check with node tests/sandbox-tranche-tail.test.cjs.

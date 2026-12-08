@@ -13,3 +13,11 @@ h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.05;margin:.35rem 0
 .xva-current {display:inline-block;font-size:.7rem;font-weight:700;color:var(--teal);border:1px solid var(--edge);border-radius:.25rem;padding:0 .3em}
 #collateral-gap-risk .tablewrap:focus-visible {outline-offset:-3px}
 #collateral-gap-risk .layout > div {min-width:0}
+
+#tranche-tail .layout > div {min-width:0}
+#tranche-tail .tail-tiles {grid-template-columns:repeat(2,minmax(0,1fr))}
+#tranche-tail .tail-dash {stroke-dasharray:6 3}
+#tranche-tail .tail-marker {stroke:#597477;stroke-dasharray:3 2}
+#tranche-tail .tail-low-dot {fill:var(--teal);stroke:white}
+#tranche-tail .tail-high-dot {fill:var(--rust);stroke:white}
+#tranche-tail .tablewrap:focus-visible {outline-offset:-3px}
