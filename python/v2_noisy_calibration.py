@@ -287,6 +287,7 @@ def simulate(seed=SEED, trials=TRIALS):
                 rows.append(item)
     summaries = []
     paired = []
+    paired_tie_bp = 1e-4
     for scenario in scenarios:
         for method in methods:
             selected = [r for r in rows if r["scenario"]==scenario and r["method"]==method]
@@ -304,12 +305,16 @@ def simulate(seed=SEED, trials=TRIALS):
                      and r["method"]==baseline and r["status"]=="pass"}
             d = np.array([huber[k]-other[k] for k in sorted(huber.keys() & other.keys())])
             paired.append({"scenario":scenario,"comparison":f"width_huber minus {baseline}",
-                           "both_success":len(d),"huber_better":int(np.count_nonzero(d<0)),
+                           "both_success":len(d),
+                           "huber_better":int(np.count_nonzero(d < -paired_tie_bp)),
+                           "huber_worse":int(np.count_nonzero(d > paired_tie_bp)),
+                           "ties":int(np.count_nonzero(np.abs(d) <= paired_tie_bp)),
                            "mean_heldout_rmse_delta_bp":float(np.mean(d)) if len(d) else None,
                            "median_heldout_rmse_delta_bp":float(np.median(d)) if len(d) else None})
     return {"seed":seed,"trials_per_scenario":trials,"knots":NODES,"training_tenors":OBSERVED,
             "heldout_tenors":HELD_OUT,"huber_k":HUBER_K,"roughness_weight":SMOOTHING,
-            "quote_width_floor_bp":MIN_SCALE_BP,"summaries":summaries,"paired":paired,
+            "quote_width_floor_bp":MIN_SCALE_BP,"paired_tie_bp":paired_tie_bp,
+            "summaries":summaries,"paired":paired,
             "fixtures":fixtures,"trials":rows,"conditional_recovery_check":recovery_sensitivity()}
 
 

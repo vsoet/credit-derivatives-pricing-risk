@@ -43,6 +43,21 @@ def fit_tolerance(path):
     return 2e-8
 
 
+def comparison_values(value):
+    """Keep solver iteration counts in the audit but check their contract, not equality."""
+    if isinstance(value, list):
+        return [comparison_values(item) for item in value]
+    if isinstance(value, dict):
+        output = {key: comparison_values(item) for key, item in value.items()}
+        if "iterations" in output:
+            count = output["iterations"]
+            if type(count) is not int or not 1 <= count <= 250:
+                raise ValueError(f"Invalid solver iteration count: {count!r}")
+            output["iterations"] = "within solver limit"
+        return output
+    return value
+
+
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--out",type=Path,required=True,help="new output directory")
@@ -83,8 +98,8 @@ def main():
         if reference.suffix == ".csv":
             compare(read_csv(reference), read_csv(generated), reference.name)
         else:
-            compare(json.loads(reference.read_text(encoding="utf-8")),
-                    json.loads(generated.read_text(encoding="utf-8")), reference.name,
+            compare(comparison_values(json.loads(reference.read_text(encoding="utf-8"))),
+                    comparison_values(json.loads(generated.read_text(encoding="utf-8"))), reference.name,
                     abs_tolerance=fit_tolerance)
     print(f"Matched {len(frozen)} frozen V2 outputs.")
     meta=dict(scope="V2 offline research prototypes; not a market-validation certificate",

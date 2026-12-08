@@ -22,9 +22,11 @@ This is a seeded synthetic model experiment. It uses the same risk-neutral align
 | missing | 6/24 | 24/24 | 24/24 | 3.04 | 2.85 | 2.85 |
 | contaminated | 23/24 | 24/24 | 24/24 | 5.17 | 9.26 | 4.64 |
 
-- With ordinary noise, Huber improves on exact bootstrap in **20 of 24** paired trials, but is essentially tied with WLS. Exact calibration is better on clean in-model prices.
+- With ordinary noise, Huber improves on exact bootstrap in **20 of 24** paired trials, but 19 of 24 Huber/WLS pairs are ties. Exact calibration is better on clean in-model prices.
 - With missing quotes, the exact calibration baseline fails **18 of 24** cases because a calibration node is absent. The regularized methods fit all 24. Among the six directly comparable successes, Huber wins three; comparing the unpaired missing-regime medians would not establish superiority.
 - With contamination, Huber beats WLS in **19 of 24** paired cases, and exact bootstrap in **17 of 23** common successes. The 90th-percentile held-out RMSE on success is **9.52 bp** for Huber, **17.56 bp** for WLS and **31.74 bp** for exact bootstrap, whose other attempt is explicitly inadmissible.
+
+A paired RMSE difference within ±0.0001 bp is counted as a tie. This avoids awarding a win for solver rounding. The report keeps the raw signed differences in the means and medians.
 
 The exact synthetic quotes, independently generated held-out marks, per-fit metrics and paired denominators are archived in `results/v2_noisy_calibration.json`. The distributions are descriptive: no inference about live liquidity, recovery or unseen data-generating mechanisms is implied.
 
