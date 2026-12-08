@@ -26,23 +26,24 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def compare(a, b, name="output"):
+def compare(a, b, name="output", *, abs_tolerance=None):
     # This replay checks archived outputs; the financial gates remain in each audit.
     if type(a) is not type(b):
         raise ValueError(f"type differs: {name}")
     if isinstance(a, float):
-        if not math.isclose(a, b, rel_tol=2e-11, abs_tol=2e-8):
+        atol = 2e-8 if abs_tolerance is None else abs_tolerance(name)
+        if not (math.isfinite(a) and math.isfinite(b) and math.isclose(a, b, rel_tol=2e-11, abs_tol=atol)):
             raise ValueError(f"number differs: {name}: {a} vs {b}")
     elif isinstance(a, dict):
         if a.keys() != b.keys():
             raise ValueError(f"fields differ: {name}")
         for k in a:
-            compare(a[k], b[k], f"{name}.{k}")
+            compare(a[k], b[k], f"{name}.{k}", abs_tolerance=abs_tolerance)
     elif isinstance(a, list):
         if len(a) != len(b):
             raise ValueError(f"row count differs: {name}")
         for idx, (u, v) in enumerate(zip(a, b)):
-            compare(u, v, f"{name}[{idx}]")
+            compare(u, v, f"{name}[{idx}]", abs_tolerance=abs_tolerance)
     elif a != b:
         raise ValueError(f"value differs: {name}: {a!r} vs {b!r}")
 

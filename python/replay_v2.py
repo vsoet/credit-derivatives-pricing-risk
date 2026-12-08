@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import platform
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -19,6 +20,26 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def hashes(items, base):
     return {p.relative_to(base).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(items)}
+
+
+def fit_tolerance(path):
+    """Scale numerical replay tolerances by the units of fitted outputs."""
+    report, _, field = path.partition(".json.")
+    parts = re.split(r"[.\[]", field)
+    if report == "v2_noisy_calibration":
+        if "fitted_hazard" in parts:
+            return 1e-8
+        if any("rmse" in key and key.endswith("_bp") for key in parts):
+            return 1e-4
+    if report == "v2_curve_challenge" and "thresholds" not in parts:
+        if any("rmse" in key and "_bp" in key for key in parts):
+            return 1e-4
+    if report == "v2_calibration_example":
+        if "hazards" in parts or "levels_annual" in parts:
+            return 1e-8
+        if "fitted_par_bp" in parts:
+            return 1e-4
+    return 2e-8
 
 
 def main():
@@ -62,7 +83,8 @@ def main():
             compare(read_csv(reference), read_csv(generated), reference.name)
         else:
             compare(json.loads(reference.read_text(encoding="utf-8")),
-                    json.loads(generated.read_text(encoding="utf-8")), reference.name)
+                    json.loads(generated.read_text(encoding="utf-8")), reference.name,
+                    abs_tolerance=fit_tolerance)
     print(f"Matched {len(frozen)} frozen V2 outputs.")
     meta=dict(scope="V2 offline research prototypes; not a market-validation certificate",
               python=platform.python_version(),numpy=numpy.__version__,os=platform.system(),
