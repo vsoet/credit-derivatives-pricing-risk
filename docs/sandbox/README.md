@@ -18,3 +18,9 @@ The recovery-lock calculator links to the existing shocked book and keeps its he
 The Jump-CIR display steps through three selected, precomputed paths from the published companion study. It is not a new live simulation. The data include sampled daily marks (every four model days), exact simulated jump times/states, observed same-time hedge mark changes, and a terminal default marker if applicable. The model-implied running coupon comes from pricing the remaining fixed-payout CDS on either side of the jump. Replay is deliberately independent of all live controls.
 
 From the repository root, run `node tests/sandbox-recovery.test.cjs` to verify settlement identities and replay provenance against the public ledger. To regenerate the replay, install the dependencies in `research/jump-recovery/requirements.txt` and run `python -B tests/export_jump_replay.py`.
+
+## Collateral & Gap Risk
+
+The explorer projects all 30 first-seed scenarios from the published bilateral XVA study. Changing correlation, margin window or policy selects a stored result, independently of live pricing. Only tested combinations are offered. CVA attributable to reference default in the window is a subset of total CDS CVA. Collateral funding adds VM financing and posted IM carry, excluding CLN funding benefits.
+
+Run python -B tests/export_collateral_scenarios.py to regenerate the projection and node tests/sandbox-collateral.test.cjs to verify it against the study.

@@ -2,13 +2,13 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="An in-browser synthetic CDS, CLN, hedge and copula risk engine.">
 <title>Credit Risk Sandbox | Credit Derivatives Pricing &amp; Risk</title>
-<link rel="stylesheet" href="sandbox.css"><script src="engine.js" defer></script><script src="app.js" defer></script><script src="replay.js" defer></script></head>
+<link rel="stylesheet" href="sandbox.css"><script src="engine.js" defer></script><script src="app.js" defer></script><script src="replay.js" defer></script><script src="collateral.js" defer></script></head>
 <body><main><header>
 <nav aria-label="Project pages"><a href="../">Project overview</a><a href="../v2/">V2 toolkit</a><a href="../research/">Research studies</a><span aria-current="page">Sandbox</span></nav>
 <p class="kicker">Credit Derivatives Pricing &amp; Risk <span class="pill">Synthetic · runs in your browser</span></p>
 <h1>Credit Risk Sandbox</h1>
 <p class="lede">Build a CDS curve from live inputs, shock a CLN hedge, and see how the same default probabilities produce different tranche losses.</p>
-<nav aria-label="Sandbox sections"><a href="#curve">01 Curve &amp; hedge</a><a href="#basket">02 Basket &amp; tranches</a><a href="#recovery-lock">03 Recovery lock</a><a href="#jump-replay">04 Jump-CIR replay</a><a href="#methods">Model notes</a></nav></header>
+<nav aria-label="Sandbox sections"><a href="#curve">01 Curve &amp; hedge</a><a href="#basket">02 Basket &amp; tranches</a><a href="#recovery-lock">03 Recovery lock</a><a href="#jump-replay">04 Jump-CIR replay</a><a href="#collateral-gap-risk">05 Collateral &amp; gap risk</a><a href="#methods">Model notes</a></nav></header>
 <noscript>This sandbox needs JavaScript to calculate. The <a href="../research/">research studies</a> have static results.</noscript>
 <section id="curve"><p class="kicker">01 · Single-name credit</p><h2>Curve, shocks and hedge</h2>
 <div class="layout">
@@ -92,6 +92,36 @@
 <article><span>Weekly matched-lock hedge mark change</span><strong id="replay-locked">—</strong></article>
 </div>
 <p class="note">Values show the immediate mark change at a jump with time, rates and each strategy’s holdings frozen. They are not default cash flows. The replay always uses the saved scenario, not the live curve or recovery sliders. See <a href="../research/jump-recovery/">the Jump-CIR study and source</a>.</p>
+</section>
+<section id="collateral-gap-risk" aria-labelledby="xva-title">
+<p class="kicker">05 · Precomputed scenarios</p><h2 id="xva-title">Collateral &amp; Gap Risk</h2>
+<p class="lede">Compare how collateral changes CDS counterparty loss and what it costs to fund. These are published Monte Carlo results, not a new simulation in the browser.</p>
+<div class="layout"><div class="panel controls">
+<div class="panelhead"><h3>Scenario controls</h3><button id="xva-reset" disabled>Reset</button></div>
+<label class="choice" for="xva-rho">Reference–dealer latent correlation
+<select id="xva-rho" disabled><option value="0">0.0</option><option value="0.2">0.2</option><option value="0.7" selected>0.7</option></select></label>
+<label class="choice" for="xva-days">Margin period of risk
+<select id="xva-days" disabled><option value="0">Same-day closeout</option><option value="10" selected>10 business days</option><option value="20">20 business days</option></select></label>
+<label class="choice" for="xva-case">Netting and collateral
+<select id="xva-case" disabled><option>Loading scenarios</option></select></label>
+<p class="note">Only tested combinations are available. Same-day means close at the end of the default day.</p>
+</div><div>
+<p class="status" role="status" id="xva-status">Loading published scenarios.</p>
+<div class="tiles" aria-label="Selected scenario results">
+<article><span>CDS CVA</span><strong id="xva-cva">—</strong><small id="xva-se">Counterparty credit loss</small></article>
+<article><span>Collateral funding cost</span><strong id="xva-funding">—</strong><small>VM funding plus IM carry</small></article>
+<article><span>CVA from reference default in the window</span><strong id="xva-gap">—</strong><small>Included in CDS CVA, not an extra charge</small></article>
+</div>
+<div class="panel">
+<h3 id="xva-comparison">Compare published policies</h3>
+<p class="note" id="xva-delta"></p>
+<div class="tablewrap" tabindex="0" role="region" aria-labelledby="xva-comparison">
+<table aria-labelledby="xva-comparison"><thead><tr><th scope="col">Policy</th><th scope="col">CDS CVA</th><th scope="col">CDS DVA</th><th scope="col">VM funding</th><th scope="col">IM carry</th></tr></thead><tbody id="xva-rows"></tbody></table>
+</div>
+<p class="note">Present-value dollars per $1 million of CDS protection bought. VM = variation margin; IM = initial margin. CDS DVA is the issuer desk’s own-default benefit on the CDS. The funded CLN is outside this netting set; its issuer risk and funding benefit are excluded here.</p>
+<a href="../research/bilateral-xva/">Read the bilateral XVA study</a> · <a href="../research/bilateral-xva/scenarios.csv">Download all 30 scenarios</a>
+</div></div></div>
+<noscript><p>JavaScript is needed to switch scenarios. See the <a href="../research/bilateral-xva/#results">published results table</a>.</p></noscript>
 </section>
 <section id="methods"><h2>What the engine assumes</h2>
 <div class="method-grid">
