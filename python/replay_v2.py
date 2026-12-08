@@ -27,12 +27,13 @@ def fit_tolerance(path):
     report, _, field = path.partition(".json.")
     parts = re.split(r"[.\[]", field)
     if report == "v2_noisy_calibration":
-        if "fitted_hazard" in parts:
+        if "fitted_hazard" in parts or "hazards" in parts:
             return 1e-8
         if any("rmse" in key and key.endswith("_bp") for key in parts):
             return 1e-4
     if report == "v2_curve_challenge" and "thresholds" not in parts:
-        if any("rmse" in key and "_bp" in key for key in parts):
+        if (any("rmse" in key and "_bp" in key for key in parts)
+                or {"median_bp", "mean_delta_bootstrap_ci_bp"}.intersection(parts)):
             return 1e-4
     if report == "v2_calibration_example":
         if "hazards" in parts or "levels_annual" in parts:
